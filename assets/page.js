@@ -5,7 +5,7 @@ var st0=document.getElementById('steps');
 if(st0){var rv=function(){var s=st0.getBoundingClientRect(),h=innerHeight;st0.style.setProperty('--p',Math.min(1,Math.max(0,(h*.8-s.top)/(h*.5))))};addEventListener('scroll',rv,{passive:true});rv()}
 var chat=document.getElementById('chat'),st=document.getElementById('st');
 if(!chat)return;
-var S=[["c","Boa tarde! Queria marcar a vacina anual da Luna."],["a","Olá! Com todo o gosto. Tenho amanhã às 11h00 ou sexta às 16h30. Qual prefere?"],["c","Sexta às 16h30, por favor."],["a","Marcado ✓ Sexta, 16h30, vacina da Luna. Envio um lembrete na véspera."]];
+var S=window.CHAT||[["c","Boa tarde! Queria marcar a vacina anual da Luna."],["a","Olá! Com todo o gosto. Tenho amanhã às 11h00 ou sexta às 16h30. Qual prefere?"],["c","Sexta às 16h30, por favor."],["a","Marcado ✓ Sexta, 16h30: vacina da Luna. Envio um lembrete na véspera."]];
 function add(k,t){var d=document.createElement('div');d.className='m '+k;d.textContent=t;chat.appendChild(d);while(chat.children.length>6)chat.removeChild(chat.firstChild)}
 function run(i){
  if(i>=S.length){setTimeout(function(){chat.innerHTML='';st.textContent='a aguardar';run(0)},4200);return}
