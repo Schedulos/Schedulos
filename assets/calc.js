@@ -18,7 +18,7 @@ function calc(){
  $('o-ano').textContent=eur(mes*12);
  $('o-prud').textContent=eur(mes/4);
  var t='Olá! Usei a calculadora da Schedulos: cerca de '+fmt(num(c))+' contactos por semana sem resposta, o que dá perto de '+fmt(marc)+' marcações por mês em jogo. Tenho uma clínica veterinária e gostava de marcar uma demo gratuita.';
- $('o-wa').setAttribute('href','https://wa.me/351962502079?text='+encodeURIComponent(t));
+ $('o-wa').setAttribute('href','https://wa.me/351938317522?text='+encodeURIComponent(t));
 }
 [c,p,v].forEach(function(el){el.addEventListener('input',calc)});
 calc();
