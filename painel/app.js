@@ -247,11 +247,11 @@ function aplicarMarca() {
   desenharAviso();
 }
 const AVISOS_TXT = {
-  trial_a_terminar: (c) => [`O período de teste termina a ${dataSimples(c.trial_fim)}. Escolha um plano para o assistente não parar.`, 'av', 'Ver planos'],
-  trial_terminado: (c) => [`O período de teste terminou a ${dataSimples(c.trial_fim)}. Escolha um plano para continuar.`, 'mal', 'Ver planos'],
+  trial_a_terminar: (c) => [`O período de teste termina a ${dataSimples(c.trial_fim)}. Escolha o seu pacote para o assistente não parar.`, 'av', 'Ver pacote'],
+  trial_terminado: (c) => [`O período de teste terminou a ${dataSimples(c.trial_fim)}. Escolha o seu pacote para continuar.`, 'mal', 'Ver pacote'],
   em_atraso: () => ['Tem pagamentos em atraso. Regularize para evitar a suspensão do serviço.', 'mal', 'Ver cobranças'],
-  suspensa: () => ['A subscrição desta clínica está suspensa. Fale com a Schedulos para a reativar.', 'mal', 'Ver plano'],
-  cancelada: () => ['A subscrição desta clínica foi cancelada.', 'mal', 'Ver plano'],
+  suspensa: () => ['A subscrição desta clínica está suspensa. Fale com a Schedulos para a reativar.', 'mal', 'Ver pacote'],
+  cancelada: () => ['A subscrição desta clínica foi cancelada.', 'mal', 'Ver pacote'],
 };
 function desenharAviso() {
   const el = $('#aviso-fat'); const c = S.clinica; const fn = c?.aviso && ehAdmin() ? AVISOS_TXT[c.aviso] : null;
@@ -928,7 +928,7 @@ async function verChamada(id) {
 
 /* ---------- Definições ---------- */
 const TABS = [['clinica', 'Clínica'], ['marca', 'Marca'], ['horario', 'Horário'], ['servicos', 'Serviços'], ['profissionais', 'Profissionais'], ['assistente', 'Assistente'], ['faqs', 'Perguntas frequentes'],
-  ['mensagens', 'Mensagens automáticas'], ['fechos', 'Fechos e ausências'], ['equipa', 'Equipa'], ['plano', 'Plano e faturação'], ['ligacoes', 'Ligações']];
+  ['mensagens', 'Mensagens automáticas'], ['fechos', 'Fechos e ausências'], ['equipa', 'Equipa'], ['plano', 'Pacote e faturação'], ['ligacoes', 'Ligações']];
 let tabAtual = 'clinica';
 VISTAS.definicoes = async (v, ativo) => {
   const cfg = await api('config'); if (!ativo()) return;
@@ -1224,41 +1224,64 @@ const cEur = (cents) => euros((cents ?? 0) / 100);
 const etqSub = (e) => `<span class="etq ${SUB_CLASSE[e] ?? ''}">${esc(SUB_ESTADOS[e] ?? e)}</span>`;
 const etqCob = (c) => (c.vencida ? '<span class="etq mal">Em atraso</span>' : `<span class="etq ${{ paga: 'confirmada', emitida: 'pendente' }[c.estado] ?? ''}">${esc(COB_ESTADOS[c.estado] ?? c.estado)}</span>`);
 const periodoTxt = (c) => (c.periodo_inicio ? mesLabel(c.periodo_inicio.slice(0, 7)) : '—');
+/* módulos: base + extras, cada um com preço */
+const GRUPOS = { base: 'Base', whatsapp: 'Assistente de WhatsApp', voz: 'Assistente de voz', extra: 'Extras' };
+const GRUPOS_ORDEM = ['base', 'whatsapp', 'voz', 'extra'];
+const unidade = (m) => (m.grupo === 'voz' ? 'minuto' : 'mensagem');
+function incluidoTxt(m) {
+  const t = [];
+  if (m.limite_mensagens != null) t.push(`até ${m.limite_mensagens.toLocaleString('pt-PT')} mensagens por mês`);
+  if (m.limite_minutos_voz != null) t.push(`${m.limite_minutos_voz.toLocaleString('pt-PT')} minutos de chamadas por mês`);
+  if (m.extra_unidade_cents != null) t.push(`acima disso ${cEur(m.extra_unidade_cents)} por ${unidade(m)}`);
+  return t.join(' · ');
+}
+const precoSel = (cat, cods) => cat.filter((m) => cods.includes(m.codigo)).reduce((t, m) => t + m.preco_cents, 0);
+// opções de módulos: base (caixa), WhatsApp e voz (escolher uma), extras (caixas)
+function seletorModulos(cat, sel, { baseFixa = false } = {}) {
+  const linha = (m, tipo, nome, marcado, extra = '') => `<label class="op"><input type="${tipo}" ${nome ? `name="${nome}"` : ''} data-cod="${esc(m.codigo)}" ${marcado ? 'checked' : ''} ${extra}>
+    <span class="op-t"><b>${esc(m.nome)}</b>${m.descricao ? `<span class="dim">${esc(m.descricao)}</span>` : ''}${incluidoTxt(m) ? `<span class="dim">${esc(incluidoTxt(m))}</span>` : ''}${m.ativo ? '' : '<span class="etq">Escondido</span>'}</span>
+    <span class="op-p num">${cEur(m.preco_cents)}<small class="dim"> /mês</small></span></label>`;
+  return GRUPOS_ORDEM.map((g) => {
+    const ms = cat.filter((m) => m.grupo === g); if (!ms.length) return '';
+    let corpo;
+    if (g === 'whatsapp' || g === 'voz') {
+      corpo = `<label class="op"><input type="radio" name="g_${g}" data-cod="" ${ms.some((m) => sel.includes(m.codigo)) ? '' : 'checked'}><span class="op-t"><b>Sem ${g === 'voz' ? 'assistente de voz' : 'assistente de WhatsApp'}</b></span><span class="op-p num dim">—</span></label>`
+        + ms.map((m) => linha(m, 'radio', 'g_' + g, sel.includes(m.codigo))).join('');
+    } else corpo = ms.map((m) => linha(m, 'checkbox', '', g === 'base' && baseFixa ? true : sel.includes(m.codigo), g === 'base' && baseFixa ? 'disabled' : '')).join('');
+    return `<div class="grelha" style="gap:8px"><h4 class="dim" style="margin:6px 0 0;font-size:13px;font-weight:600">${GRUPOS[g]}</h4>${corpo}</div>`;
+  }).join('');
+}
+const lerSelecao = (raiz) => $$('input[data-cod]', raiz).filter((i) => i.checked && i.dataset.cod).map((i) => i.dataset.cod);
 function medidor(rotulo, usado, limite, un = '') {
   if (limite == null) return `<div class="med"><div class="med-l"><span>${rotulo}</span><b class="num">${usado}${un} <span class="dim">· sem limite</span></b></div><div class="med-b"><i style="width:0"></i></div></div>`;
-  if (limite === 0) return `<div class="med ${usado ? 'mal' : ''}"><div class="med-l"><span>${rotulo}</span><b class="num">${usado ? `${usado}${un} usados · ` : ''}<span class="dim">não incluído no plano</span></b></div><div class="med-b"><i style="width:${usado ? 100 : 0}%"></i></div></div>`;
+  if (limite === 0) return `<div class="med ${usado ? 'mal' : ''}"><div class="med-l"><span>${rotulo}</span><b class="num">${usado ? `${usado}${un} usados · ` : ''}<span class="dim">não incluído no pacote</span></b></div><div class="med-b"><i style="width:${usado ? 100 : 0}%"></i></div></div>`;
   const p = Math.round((usado * 100) / limite); const cl = usado > limite ? 'mal' : p >= 80 ? 'av' : '';
-  return `<div class="med ${cl}"><div class="med-l"><span>${rotulo}</span><b class="num">${usado}${un} de ${limite}${un}${usado > limite ? ' · acima do limite' : ''}</b></div><div class="med-b"><i style="width:${Math.min(100, p)}%"></i></div></div>`;
+  return `<div class="med ${cl}"><div class="med-l"><span>${rotulo}</span><b class="num">${usado}${un} de ${limite}${un}${usado > limite ? ' · acima do incluído' : ''}</b></div><div class="med-b"><i style="width:${Math.min(100, p)}%"></i></div></div>`;
 }
-const limitesPlano = (p) => [
-  p.limite_mensagens == null ? 'Mensagens sem limite' : `${p.limite_mensagens} mensagens do assistente por mês`,
-  p.limite_minutos_voz === 0 ? 'Sem chamadas de voz' : p.limite_minutos_voz == null ? 'Chamadas de voz sem limite' : `${p.limite_minutos_voz} minutos de chamadas por mês`,
-  p.limite_profissionais == null ? 'Profissionais sem limite' : `Até ${p.limite_profissionais} profissionais`,
-  p.limite_utilizadores == null ? 'Utilizadores sem limite' : `Até ${p.limite_utilizadores} utilizadores`,
-];
-function blocoConsumo(cons, pl) {
-  return `<div class="grelha" style="gap:14px">${medidor('Mensagens do assistente', cons.mensagens, pl ? pl.limite_mensagens : null)}
-    ${medidor('Minutos de chamadas', cons.minutos_voz, pl ? pl.limite_minutos_voz : null, ' min')}
-    ${medidor('Profissionais ativos', cons.profissionais, pl ? pl.limite_profissionais : null)}
-    ${medidor('Utilizadores do painel', cons.utilizadores, pl ? pl.limite_utilizadores : null)}</div>
-    <p class="nota">Conta as mensagens enviadas pelo assistente e pelos lembretes automáticos. As respostas da equipa não contam. Este mês: ${cons.conversas} conversas, ${cons.chamadas} chamadas, ${cons.marcacoes_assistente} marcações feitas pelo assistente.</p>`;
+function blocoConsumo(cons, lim) {
+  return `<div class="grelha" style="gap:14px">${medidor('Mensagens do assistente', cons.mensagens, lim?.mensagens ?? null)}
+    ${medidor('Minutos de chamadas', cons.minutos_voz, lim?.minutos_voz ?? null, ' min')}</div>
+    <p class="nota">Conta as mensagens enviadas pelo assistente e pelos lembretes automáticos. As respostas da equipa não contam. Este mês: ${cons.conversas} conversas, ${cons.chamadas} chamadas, ${cons.marcacoes_assistente} marcações feitas pelo assistente. ${cons.profissionais} profissionais ativos e ${cons.utilizadores} utilizadores do painel.</p>`;
 }
 DEF.plano = async function (c) {
   c.innerHTML = '<div class="carregar"></div>';
   let f; try { f = await api('faturacao'); } catch (x) { c.innerHTML = `<div class="cartao vazio"><p>${esc(x.message)}</p></div>`; return; }
   if (tabAtual !== 'plano') return;
-  const sub = f.subscricao ?? { estado: 'trial' }; const pl = f.plano; const cons = f.consumo;
+  const sub = f.subscricao ?? { estado: 'trial' }; const cons = f.consumo; const cat = f.modulos;
+  const escolhidos = cat.filter((m) => f.selecionados.includes(m.codigo));
   const dias = sub.estado === 'trial' && sub.trial_fim ? Math.ceil((new Date(sub.trial_fim + 'T23:59:59Z') - Date.now()) / 864e5) : null;
   const iva = Number(sub.iva_pct ?? 23);
   const preco = f.preco_efetivo_cents > 0 ? `<div class="grande">${cEur(f.preco_efetivo_cents)} <span class="dim" style="font-size:15px;font-weight:400">/ mês + IVA (${iva} %)</span></div>` : '<div class="dim">Ainda sem mensalidade definida.</div>';
-  const contactar = (assunto) => `mailto:${CONTACTO_SCHEDULOS}?subject=${encodeURIComponent(assunto + ' · ' + (S.clinica?.nome ?? ''))}`;
+  const contactar = (assunto, corpo = '') => `mailto:${CONTACTO_SCHEDULOS}?subject=${encodeURIComponent(assunto + ' · ' + (S.clinica?.nome ?? ''))}${corpo ? '&body=' + encodeURIComponent(corpo) : ''}`;
+  const base = cat.find((m) => m.grupo === 'base');
+  const inicial = f.selecionados.length ? f.selecionados : (base ? [base.codigo] : []);
   c.innerHTML = `<div class="grelha" style="gap:16px">
-    <div class="cartao grelha" style="gap:12px"><div class="sec-t"><div><h2>O seu plano</h2><p class="nota" style="margin:2px 0 0">${pl ? esc(pl.nome) + (pl.descricao ? ' · ' + esc(pl.descricao) : '') : 'Sem plano atribuído'}</p></div>${etqSub(sub.estado)}</div>
+    <div class="cartao grelha" style="gap:12px"><div class="sec-t"><div><h2>O seu pacote</h2><p class="nota" style="margin:2px 0 0">${escolhidos.length ? escolhidos.map((m) => esc(m.nome)).join(' + ') : 'Ainda sem pacote escolhido'}</p></div>${etqSub(sub.estado)}</div>
       ${preco}
       ${Number(sub.desconto_pct) > 0 ? `<p class="nota" style="margin:0">Inclui um desconto de ${Number(sub.desconto_pct)} %.</p>` : ''}
       ${dias != null ? `<p style="margin:0">${dias >= 0 ? `O período de teste termina a <b>${dataSimples(sub.trial_fim)}</b> (${dias === 0 ? 'hoje' : dias === 1 ? 'falta 1 dia' : `faltam ${dias} dias`}).` : `O período de teste terminou a <b>${dataSimples(sub.trial_fim)}</b>.`}</p>` : ''}
-      <div class="linha"><a class="btn" href="${contactar('Plano e faturação')}">Falar com a Schedulos</a></div></div>
-    <div class="cartao grelha" style="gap:12px"><h2>Consumo de ${esc(mesLabel(cons.mes))}</h2>${blocoConsumo(cons, pl)}
+      <div class="linha"><a class="btn" href="${contactar('Pacote e faturação')}">Falar com a Schedulos</a></div></div>
+    <div class="cartao grelha" style="gap:12px"><h2>Consumo de ${esc(mesLabel(cons.mes))}</h2>${blocoConsumo(cons, f.limites)}
       <div class="scroll"><table class="tabela stack"><thead><tr><th>Mês</th><th class="dir">Mensagens</th><th class="dir">Chamadas</th><th class="dir">Minutos</th><th class="dir">Marcações do assistente</th></tr></thead><tbody>
         ${[cons, ...f.historico].map((h) => `<tr><td>${esc(mesLabel(h.mes))}</td><td class="num dir">${h.mensagens}</td><td class="num dir">${h.chamadas}</td><td class="num dir">${h.minutos_voz}</td><td class="num dir">${h.marcacoes_assistente}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="cartao grelha" style="gap:10px"><h2>Cobranças</h2>
@@ -1267,40 +1290,50 @@ DEF.plano = async function (c) {
           <td>${etqCob(x)}</td><td>${x.fatura_ref ? esc(x.fatura_ref) : '<span class="dim">—</span>'}</td>
           <td>${x.estado === 'emitida' && x.link_pagamento ? `<a class="btn pequeno primario" href="${esc(x.link_pagamento)}" target="_blank" rel="noopener noreferrer">Pagar</a>` : ''}</td></tr>`).join('')}</tbody></table></div>
         <p class="nota">Esta lista mostra os pedidos de pagamento. A fatura oficial, quando já emitida, aparece identificada na coluna Fatura.</p>` : '<div class="vazio">Ainda não há cobranças.</div>'}</div>
-    <div class="cartao grelha" style="gap:12px"><h2>Planos disponíveis</h2><div class="planos-g">
-      ${f.planos.map((p) => `<div class="plano-c ${p.codigo === sub.plano_codigo ? 'atual' : ''}"><h3>${esc(p.nome)} ${p.codigo === sub.plano_codigo ? '<span class="etq confirmada">O seu plano</span>' : ''}</h3>
-        <b class="preco">${cEur(p.preco_cents)} <span class="dim" style="font-size:13px;font-weight:400">/ mês + IVA</span></b>${p.descricao ? `<span class="dim">${esc(p.descricao)}</span>` : ''}
-        <ul>${limitesPlano(p).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        ${p.codigo !== sub.plano_codigo ? `<a class="btn pequeno" style="margin-top:6px" href="${contactar('Quero o plano ' + p.nome)}">Pedir este plano</a>` : ''}</div>`).join('') || '<div class="vazio">Sem planos disponíveis.</div>'}</div></div></div>`;
+    <div class="cartao grelha" style="gap:12px" id="configurador"><h2>Personalizar o pacote</h2>
+      <p class="nota" style="margin:0">Escolha só o que precisa. Cada extra tem o seu preço e pode mudar quando quiser, com 30 dias de aviso.</p>
+      <div id="cfg-sel" class="grelha" style="gap:10px">${seletorModulos(cat.filter((m) => m.ativo || f.selecionados.includes(m.codigo)), inicial, { baseFixa: true })}</div>
+      <div class="linha entre" style="align-items:center"><div><div class="grande" id="cfg-total"></div><span class="dim" id="cfg-iva"></span></div><a class="btn primario" id="cfg-pedir" href="#">Pedir esta configuração</a></div>
+      <p class="nota" style="margin:0">Valores sem IVA. As alterações entram em vigor depois de confirmadas pela Schedulos. O custo das mensagens de modelo cobrado pela Meta (WhatsApp) é pago pela clínica, à parte.</p></div></div>`;
+  const raiz = $('#cfg-sel', c); const total = $('#cfg-total', c); const pedir = $('#cfg-pedir', c);
+  const calc = () => {
+    const cods = [...(base ? [base.codigo] : []), ...lerSelecao(raiz)];
+    const t = precoSel(cat, cods); total.innerHTML = `${cEur(t)} <span class="dim" style="font-size:15px;font-weight:400">/ mês</span>`;
+    $('#cfg-iva', c).textContent = `Com IVA (${iva} %): ${cEur(Math.round(t * (1 + iva / 100)))}`;
+    const linhas = cat.filter((m) => cods.includes(m.codigo)).map((m) => `- ${m.nome}: ${cEur(m.preco_cents)}`);
+    pedir.href = contactar('Pedido de alteração do pacote', `Olá! Gostava de ter este pacote:\n\n${linhas.join('\n')}\n\nTotal: ${cEur(t)} por mês, sem IVA.\n`);
+  };
+  raiz.addEventListener('change', calc); calc();
 };
 
 /* ---------- Faturação (Schedulos) ---------- */
 const METODOS = ['Transferência bancária', 'MB Way', 'Multibanco', 'Cartão', 'Numerário', 'Outro'];
-function editarPlano(p, depois) {
-  const novo = !p; p = p ?? { ativo: true, ordem: 10 };
-  const inn = modal({ id: 'modal2', titulo: novo ? 'Novo plano' : 'Editar plano', corpo: `<form id="f-pl" class="grelha" novalidate>
-    <div class="grelha g2"><label>Código (interno)<input name="codigo" value="${esc(p.codigo ?? '')}" ${novo ? '' : 'readonly'} placeholder="ex.: essencial"></label><label>Nome<input name="nome" value="${esc(p.nome ?? '')}"></label>
-      <label>Preço mensal em € (sem IVA)<input name="preco" inputmode="decimal" value="${p.preco_cents != null ? esc(String(p.preco_cents / 100)) : ''}"></label><label>Ordem<input name="ordem" type="number" min="0" max="1000" value="${esc(p.ordem ?? 10)}"></label></div>
+function editarModulo(p, depois) {
+  const novo = !p; p = p ?? { ativo: true, ordem: 10, grupo: 'extra' };
+  const inn = modal({ id: 'modal2', titulo: novo ? 'Novo módulo' : 'Editar módulo', corpo: `<form id="f-pl" class="grelha" novalidate>
+    <div class="grelha g2"><label>Código (interno)<input name="codigo" value="${esc(p.codigo ?? '')}" ${novo ? '' : 'readonly'} placeholder="ex.: voz-300"></label><label>Nome<input name="nome" value="${esc(p.nome ?? '')}"></label>
+      <label>Grupo<select name="grupo">${GRUPOS_ORDEM.map((g) => `<option value="${g}" ${g === p.grupo ? 'selected' : ''}>${GRUPOS[g]}</option>`).join('')}</select></label>
+      <label>Preço mensal em € (sem IVA)<input name="preco" inputmode="decimal" value="${p.preco_cents != null ? esc(String(p.preco_cents / 100)) : ''}"></label></div>
     <label>Descrição<input name="descricao" value="${esc(p.descricao ?? '')}"></label>
-    <fieldset style="border:1px solid var(--linha);border-radius:8px;padding:12px" class="grelha g2"><legend class="dim" style="font-size:13px">Limites por mês (vazio = sem limite; 0 = não incluído)</legend>
+    <fieldset style="border:1px solid var(--linha);border-radius:8px;padding:12px" class="grelha g2"><legend class="dim" style="font-size:13px">Incluído por mês (só nos grupos WhatsApp e voz)</legend>
       <label>Mensagens do assistente<input name="limite_mensagens" type="number" min="0" value="${esc(p.limite_mensagens ?? '')}"></label><label>Minutos de chamadas<input name="limite_minutos_voz" type="number" min="0" value="${esc(p.limite_minutos_voz ?? '')}"></label>
-      <label>Profissionais ativos<input name="limite_profissionais" type="number" min="0" value="${esc(p.limite_profissionais ?? '')}"></label><label>Utilizadores do painel<input name="limite_utilizadores" type="number" min="0" value="${esc(p.limite_utilizadores ?? '')}"></label></fieldset>
+      <label>Preço de cada mensagem ou minuto acima do incluído (€)<input name="extra_unidade" inputmode="decimal" value="${p.extra_unidade_cents != null ? esc(String(p.extra_unidade_cents / 100)) : ''}"></label><label>Ordem<input name="ordem" type="number" min="0" max="1000" value="${esc(p.ordem ?? 10)}"></label></fieldset>
     <label class="chk"><input type="checkbox" name="ativo" ${p.ativo ? 'checked' : ''}> Disponível para as clínicas escolherem</label>
-    <p class="nota" style="margin:0">Os limites servem para acompanhar o consumo e avisar. O assistente não pára por os ultrapassar.</p><p class="erro" id="pl-erro"></p></form>`,
+    <p class="nota" style="margin:0">O que está incluído serve para acompanhar o consumo e avisar. O assistente não pára por o ultrapassar, e o excedente cobra-se à mão em Nova cobrança.</p><p class="erro" id="pl-erro"></p></form>`,
     pe: '<button class="btn" data-fechar>Cancelar</button><button class="btn primario" form="f-pl" id="pl-ok">Guardar</button>' });
   $('#f-pl', inn).addEventListener('submit', async (e) => {
     e.preventDefault();
-    await ocupado($('#pl-ok', inn), async () => { try { await api('plano_guardar', lerForm(e.target), false); fecharModal('modal2'); aviso('Plano guardado.'); depois(); } catch (x) { $('#pl-erro', inn).textContent = x.message; } });
+    await ocupado($('#pl-ok', inn), async () => { try { await api('modulo_guardar', lerForm(e.target), false); fecharModal('modal2'); aviso('Módulo guardado.'); depois(); } catch (x) { $('#pl-erro', inn).textContent = x.message; } });
   });
 }
-function listaPlanos(planos, depois) {
-  const inn = modal({ titulo: 'Planos', largura: 'largo', corpo: `<div class="linha entre"><p class="nota" style="margin:0">Catálogo de planos. As alterações de preço só se aplicam às cobranças criadas daí em diante.</p><button class="btn primario" id="pl-novo">Novo plano</button></div>
-    <div class="scroll"><table class="tabela stack"><thead><tr><th>Plano</th><th class="dir">Preço / mês</th><th>Limites</th><th>Estado</th></tr></thead><tbody>
-    ${planos.map((p) => `<tr class="clicavel" data-pl="${esc(p.codigo)}"><td><b>${esc(p.nome)}</b><br><span class="dim">${esc(p.codigo)}</span></td><td class="num dir">${cEur(p.preco_cents)}</td>
-      <td><span class="dim">${limitesPlano(p).map(esc).join(' · ')}</span></td><td>${p.ativo ? '<span class="etq confirmada">Ativo</span>' : '<span class="etq">Escondido</span>'}</td></tr>`).join('')}</tbody></table></div>`, pe: '<button class="btn" data-fechar>Fechar</button>' });
-  const reabrir = async () => { const j = await api('plataforma', {}, false); listaPlanos(j.planos, depois); depois(); };
-  $('#pl-novo', inn).onclick = () => editarPlano(null, reabrir);
-  $$('[data-pl]', inn).forEach((tr) => (tr.onclick = () => editarPlano(planos.find((p) => p.codigo === tr.dataset.pl), reabrir)));
+function listaModulos(mods, depois) {
+  const inn = modal({ titulo: 'Pacotes e extras', largura: 'largo', corpo: `<div class="linha entre"><p class="nota" style="margin:0">Cada clínica monta o pacote com a base e os extras que precisar. As alterações de preço só se aplicam às cobranças criadas daí em diante.</p><button class="btn primario" id="pl-novo">Novo módulo</button></div>
+    <div class="scroll"><table class="tabela stack"><thead><tr><th>Módulo</th><th>Grupo</th><th class="dir">Preço / mês</th><th>Incluído</th><th>Estado</th></tr></thead><tbody>
+    ${mods.map((p) => `<tr class="clicavel" data-pl="${esc(p.codigo)}"><td><b>${esc(p.nome)}</b><br><span class="dim">${esc(p.codigo)}</span></td><td>${esc(GRUPOS[p.grupo])}</td><td class="num dir">${cEur(p.preco_cents)}</td>
+      <td><span class="dim">${esc(incluidoTxt(p)) || '—'}</span></td><td>${p.ativo ? '<span class="etq confirmada">Ativo</span>' : '<span class="etq">Escondido</span>'}</td></tr>`).join('')}</tbody></table></div>`, pe: '<button class="btn" data-fechar>Fechar</button>' });
+  const reabrir = async () => { const j = await api('plataforma', {}, false); listaModulos(j.modulos, depois); depois(); };
+  $('#pl-novo', inn).onclick = () => editarModulo(null, reabrir);
+  $$('[data-pl]', inn).forEach((tr) => (tr.onclick = () => editarModulo(mods.find((p) => p.codigo === tr.dataset.pl), reabrir)));
 }
 function editarCobranca(cid, cb, sub, depois) {
   const novo = !cb; cb = cb ?? { estado: 'rascunho', iva_pct: sub?.iva_pct ?? 23 }; const congelado = cb.estado !== 'rascunho' && !novo; const bloq = congelado ? 'disabled' : '';
@@ -1323,19 +1356,19 @@ function editarCobranca(cid, cb, sub, depois) {
 }
 async function abrirFaturacao(cid, nome, reabrir = false) {
   let f; try { f = await api('faturacao', { clinica_id: cid }, false); } catch (x) { aviso(x.message, 'mal'); return; }
-  const sub = f.subscricao; const pl = f.plano; let sujo = S.fatSujo && reabrir;
+  const sub = f.subscricao; let sujo = S.fatSujo && reabrir;
   const inn = modal({ titulo: `Faturação · ${nome}`, largura: 'largo', corpo: `
     <form id="f-sub" class="grelha" novalidate><div class="sec-t"><h3>Subscrição</h3>${etqSub(sub.estado)}</div>
-      <div class="grelha g3"><label>Plano<select name="plano_codigo"><option value="">— sem plano —</option>${f.planos.map((p) => `<option value="${esc(p.codigo)}" ${p.codigo === sub.plano_codigo ? 'selected' : ''}>${esc(p.nome)} · ${cEur(p.preco_cents)}${p.ativo ? '' : ' (escondido)'}</option>`).join('')}</select></label>
-        <label>Estado<select name="estado">${Object.entries(SUB_ESTADOS).map(([k, t]) => `<option value="${k}" ${k === sub.estado ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <div id="sub-mods" class="grelha" style="gap:10px">${seletorModulos(f.modulos, f.selecionados)}</div>
+      <div class="grelha g3"><label>Estado<select name="estado">${Object.entries(SUB_ESTADOS).map(([k, t]) => `<option value="${k}" ${k === sub.estado ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
         <label>Fim do período de teste<input name="trial_fim" type="date" value="${esc(sub.trial_fim ?? '')}"></label>
-        <label>Preço acordado em € (vazio = o do plano)<input name="preco" inputmode="decimal" value="${sub.preco_cents != null ? esc(String(sub.preco_cents / 100)) : ''}"></label>
+        <label>Preço acordado em € (vazio = soma dos módulos)<input name="preco" inputmode="decimal" value="${sub.preco_cents != null ? esc(String(sub.preco_cents / 100)) : ''}"></label>
         <label>Desconto (%)<input name="desconto_pct" inputmode="decimal" value="${esc(Number(sub.desconto_pct))}"></label><label>IVA (%)<input name="iva_pct" inputmode="decimal" value="${esc(Number(sub.iva_pct))}"></label>
         <label>Dia do mês da cobrança<input name="dia_cobranca" type="number" min="1" max="28" value="${esc(sub.dia_cobranca)}"></label></div>
       <label>Notas internas<textarea name="notas" rows="2">${esc(sub.notas ?? '')}</textarea></label>
-      <p class="nota" style="margin:0">Mensalidade efetiva: <b>${cEur(f.preco_efetivo_cents)}</b> + IVA. Só as subscrições “Ativa” geram rascunhos de cobrança. Suspender ou cancelar a subscrição não desliga o assistente; para isso use Desativar na lista de clínicas.</p>
+      <p class="nota" style="margin:0">Mensalidade efetiva: <b id="sub-efetivo">${cEur(f.preco_efetivo_cents)}</b> + IVA (soma dos módulos escolhidos: <b id="sub-soma">${cEur(f.preco_modulos_cents)}</b>). Só as subscrições “Ativa” geram rascunhos de cobrança. Suspender ou cancelar a subscrição não desliga o assistente; para isso use Desativar na lista de clínicas.</p>
       <p class="erro" id="sub-erro"></p><div class="linha fim"><button class="btn primario" id="sub-ok">Guardar subscrição</button></div></form>
-    <div class="grelha" style="gap:12px"><h3>Consumo de ${esc(mesLabel(f.consumo.mes))}</h3>${blocoConsumo(f.consumo, pl)}</div>
+    <div class="grelha" style="gap:12px"><h3>Consumo de ${esc(mesLabel(f.consumo.mes))}</h3>${blocoConsumo(f.consumo, f.limites)}</div>
     <div class="grelha" style="gap:10px"><div class="sec-t"><h3>Cobranças</h3><button class="btn" id="cb-nova">Nova cobrança</button></div>
       ${f.cobrancas.length ? `<div class="scroll"><table class="tabela stack"><thead><tr><th>Número</th><th>Período</th><th class="dir">Total</th><th>Vencimento</th><th>Estado</th><th></th></tr></thead><tbody>
         ${f.cobrancas.map((x) => `<tr><td><b>${esc(x.numero)}</b><br><span class="dim">${esc(x.descricao)}</span></td><td>${esc(periodoTxt(x))}</td><td class="num dir">${cEur(x.total_cents)}</td>
@@ -1354,8 +1387,9 @@ async function abrirFaturacao(cid, nome, reabrir = false) {
   const refrescar = () => { S.fatSujo = true; abrirFaturacao(cid, nome, true); };
   $('#f-sub', inn).addEventListener('submit', async (e) => {
     e.preventDefault();
-    await ocupado($('#sub-ok', inn), async () => { try { await api('subscricao_guardar', { clinica_id: cid, ...lerForm(e.target) }, false); aviso('Subscrição guardada.'); refrescar(); } catch (x) { $('#sub-erro', inn).textContent = x.message; } });
+    await ocupado($('#sub-ok', inn), async () => { try { await api('subscricao_guardar', { clinica_id: cid, ...lerForm(e.target), modulos: lerSelecao($('#sub-mods', inn)) }, false); aviso('Subscrição guardada.'); refrescar(); } catch (x) { $('#sub-erro', inn).textContent = x.message; } });
   });
+  $('#sub-mods', inn).addEventListener('change', () => { $('#sub-soma', inn).textContent = cEur(precoSel(f.modulos, lerSelecao($('#sub-mods', inn)))); });
   $('#cb-nova', inn).onclick = () => editarCobranca(cid, null, sub, refrescar);
   const mudar = async (id, para, extra = {}) => { try { await api('cobranca_estado', { clinica_id: cid, id, para, ...extra }, false); refrescar(); } catch (x) { aviso(x.message, 'mal'); } };
   $$('[data-a]', inn).forEach((b) => (b.onclick = async () => {
@@ -1384,14 +1418,14 @@ VISTAS.plataforma = async (v, ativo) => {
   const j = await api('plataforma', {}, false); if (!ativo()) return;
   const at = j.clinicas.filter((c) => c.ativa);
   const tot = (k) => j.clinicas.reduce((s, c) => s + c[k], 0);
-  const sub = (c) => `${c.plano_nome ? esc(c.plano_nome) : '<span class="dim">Sem plano</span>'}<br>${etqSub(c.sub_estado)}${c.sub_estado === 'trial' && c.trial_fim ? `<br><span class="dim">até ${dataSimples(c.trial_fim)}</span>` : ''}${c.cobrancas_vencidas ? '<br><span class="etq mal">Em atraso</span>' : ''}`;
-  v.innerHTML = `<div class="cab"><div><h1>Plataforma</h1><p>Todas as clínicas Schedulos.</p></div><div class="linha"><button class="btn" id="b-planos">Planos</button><button class="btn" id="b-gerar">Gerar cobranças do mês</button><button class="btn primario" id="b-clin">Nova clínica</button></div></div>
+  const sub = (c) => `${c.modulos_nomes ? esc(c.modulos_nomes) : '<span class="dim">Sem pacote</span>'}<br>${etqSub(c.sub_estado)}${c.sub_estado === 'trial' && c.trial_fim ? `<br><span class="dim">até ${dataSimples(c.trial_fim)}</span>` : ''}${c.cobrancas_vencidas ? '<br><span class="etq mal">Em atraso</span>' : ''}`;
+  v.innerHTML = `<div class="cab"><div><h1>Plataforma</h1><p>Todas as clínicas Schedulos.</p></div><div class="linha"><button class="btn" id="b-planos">Pacotes e extras</button><button class="btn" id="b-gerar">Gerar cobranças do mês</button><button class="btn primario" id="b-clin">Nova clínica</button></div></div>
     <div class="kpis"><div class="kpi destaque"><span>Clínicas ativas</span><b>${at.length}</b></div><div class="kpi"><span>Receita mensal (sem IVA)</span><b>${cEur(j.fin.mrr_cents)}</b></div>
       <div class="kpi"><span>A receber</span><b>${cEur(j.fin.a_receber_cents)}</b></div><div class="kpi"><span>Em atraso</span><b style="${j.fin.vencido_cents ? 'color:var(--mal)' : ''}">${cEur(j.fin.vencido_cents)}</b></div></div>
     ${j.fin.rascunhos || j.fin.trials_a_acabar ? `<p class="nota" style="margin:-6px 0 14px">${[j.fin.rascunhos ? `${j.fin.rascunhos} rascunho(s) de cobrança por emitir` : '', j.fin.trials_a_acabar ? `${j.fin.trials_a_acabar} período(s) de teste a acabar nos próximos 7 dias` : ''].filter(Boolean).join(' · ')}</p>` : ''}
     <div class="kpis"><div class="kpi"><span>Marcações (30 dias)</span><b>${tot('marcacoes_30d')}</b></div><div class="kpi"><span>Pelo assistente (30 dias)</span><b>${tot('assistente_30d')}</b></div>
       <div class="kpi"><span>Conversas (30 dias)</span><b>${tot('conversas_30d')}</b></div><div class="kpi"><span>Chamadas (30 dias)</span><b>${tot('chamadas_30d')}</b></div></div>
-    <div class="cartao">${j.clinicas.length ? `<div class="scroll"><table class="tabela stack"><thead><tr><th>Clínica</th><th>Números</th><th>Plano</th><th class="dir">Mensalidade</th><th>Marcações 30 d</th><th>Estado</th><th></th></tr></thead><tbody>
+    <div class="cartao">${j.clinicas.length ? `<div class="scroll"><table class="tabela stack"><thead><tr><th>Clínica</th><th>Números</th><th>Pacote</th><th class="dir">Mensalidade</th><th>Marcações 30 d</th><th>Estado</th><th></th></tr></thead><tbody>
       ${j.clinicas.map((c) => `<tr><td><b>${esc(c.nome)}</b><br><span class="dim">${esc(TIPOS[c.tipo] ?? c.tipo)}${c.cidade ? ' · ' + esc(c.cidade) : ''}</span></td>
         <td>${(c.canais ?? []).map((k) => `<span class="etq ${k.ativo ? 'aberta' : ''}">${k.tipo === 'whatsapp' ? 'WA' : 'Voz'} ${esc(k.numero)}</span>`).join(' ') || '<span class="dim">Nenhum</span>'}</td>
         <td>${sub(c)}</td><td class="num dir">${c.preco_cents ? cEur(c.preco_cents) : '<span class="dim">—</span>'}</td>
@@ -1400,7 +1434,7 @@ VISTAS.plataforma = async (v, ativo) => {
         <td><div class="linha fim" style="flex-wrap:wrap;gap:6px"><button class="btn pequeno" data-abrir="${esc(c.id)}">Abrir</button><button class="btn pequeno" data-fat="${esc(c.id)}" data-nome="${esc(c.nome)}">Faturação</button><button class="btn pequeno fantasma" data-ativa="${esc(c.id)}" data-v="${c.ativa ? '0' : '1'}">${c.ativa ? 'Desativar' : 'Ativar'}</button></div></td></tr>`).join('')}
       </tbody></table></div>` : '<div class="vazio">Ainda não há clínicas. Crie a primeira.</div>'}</div>`;
   $('#b-clin', v).onclick = novaClinica;
-  $('#b-planos', v).onclick = () => listaPlanos(j.planos, () => rota());
+  $('#b-planos', v).onclick = () => listaModulos(j.modulos, () => rota());
   $('#b-gerar', v).onclick = async (e) => {
     await ocupado(e.target, async () => { try { const r = await api('cobrancas_gerar', {}, false); aviso(r.criadas ? `${r.criadas} rascunho(s) criado(s). Reveja e emita em Faturação.` : 'Não há cobranças novas para gerar.'); rota(); } catch (x) { aviso(x.message, 'mal'); } });
   };

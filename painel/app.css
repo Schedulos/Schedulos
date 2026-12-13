@@ -262,3 +262,14 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--acc)
 .tabela th.dir,.tabela td.dir,.dir{text-align:right}
 @media(max-width:900px){.aviso-fat{padding:10px 14px}}
 .login-marca.marca-clinica{display:flex;align-items:center;gap:12px}
+
+/* pacote modular: opções com preço */
+.op{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;border:1px solid var(--linha);border-radius:10px;cursor:pointer;background:var(--sup)}
+.op:hover{border-color:var(--acc)}
+.op input{width:18px;height:18px;min-width:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+.op:has(input:checked){border-color:var(--acc);background:var(--acc-s)}
+.op:has(input:disabled){cursor:default;opacity:.92}
+.op-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.op-t .dim{font-size:12.5px}
+.op-p{white-space:nowrap;font-weight:600}
+.op-p small{font-weight:400}
