@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Assistente de WhatsApp para oficinas", "serviceType": "Assistente de WhatsApp com IA", "description": "Assistente de WhatsApp para oficinas: marca revisões e diagnósticos, envia lembretes de inspeção e avisa o cliente quando a viatura está pronta.", "provider": {"@type": "ProfessionalService", "name": "Schedulos", "url": "https://schedulos.com/"}, "areaServed": {"@type": "Country", "name": "Portugal"}, "inLanguage": "pt-PT", "url": "https://schedulos.com/oficinas"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://schedulos.com/"}, {"@type": "ListItem", "position": 2, "name": "Oficinas", "item": "https://schedulos.com/oficinas"}]}, {"@type": "FAQPage", "inLanguage": "pt-PT", "mainEntity": [{"@type": "Question", "name": "O assistente dá orçamentos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Recolhe o pedido e passa para a equipa, que dá o orçamento. Decisões técnicas ficam sempre consigo."}}, {"@type": "Question", "name": "Funciona com o meu software de oficina?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do sistema. No diagnóstico vemos o que usa hoje e propomos a ligação mais simples, ou uma agenda alternativa."}}, {"@type": "Question", "name": "Substitui um funcionário?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Assume o trabalho repetitivo de atender e marcar, e passa para uma pessoa o que exige atenção humana."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Os projetos começam em 290 € de arranque, mais uma mensalidade a partir de 79 €. O valor final depende do seu caso e é apresentado por escrito depois do diagnóstico, que é gratuito."}}]}]}</script>
 <style>
-:root{--bg:#000;--tx:#dcdcde;--ghost:#26262a;--dim:#8a8a90;--line:#2a2a2e;--amb:#ff8a1f;--amb2:#ff5a1f;
+:root{--bg:#000;--tx:#dcdcde;--ghost:#26262a;--ghost-tx:#66666d;--dim:#8a8a90;--line:#2a2a2e;--amb:#ff8a1f;--amb2:#ff5a1f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -46,7 +46,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;padding:20
 /* hero */
 .hero{position:relative;min-height:840px;text-align:center;padding-top:20px}
 .hero h1{font-weight:400;letter-spacing:-.065em;line-height:.88;font-size:clamp(60px,15vw,200px);position:relative;z-index:1}
-.hero h1 .a{display:block}.hero h1 .b{display:block;color:var(--ghost)}
+.hero h1 .a{display:block}.hero h1 .b{display:block;color:var(--ghost-tx)}
 .hero h1 .a::before,.hero h1 .a::after{content:"";display:inline-block;width:.18em;height:.035em;background:var(--tx);vertical-align:middle;margin:0 .12em}
 .orbwrap{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:min(680px,100%);aspect-ratio:1;z-index:2;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
@@ -76,7 +76,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;padding:20
 /* sections */
 .sec{padding:100px 28px}
 .sec h2,.feat h2{font-size:clamp(38px,6.4vw,86px);font-weight:400;letter-spacing:-.06em;line-height:.95;margin-bottom:54px}
-.sec h2 span,.feat h2 span,.cta h2 span{color:var(--ghost)}
+.sec h2 span,.feat h2 span,.cta h2 span{color:var(--ghost-tx)}
 /* demo */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:100px 28px;max-width:1240px;margin:0 auto}
 .feat p.lead{font-size:14px;color:var(--dim);max-width:46ch;margin-bottom:30px}
@@ -120,7 +120,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;padding:20
 .sg div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px;font-size:14.5px;color:#cfcfd3;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .sg svg{color:var(--amb)}
 @media(max-width:900px){.tabs{grid-template-columns:repeat(2,1fr)}.tab{padding:16px;gap:12px}.tab:nth-child(2n){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--line)}.sg{grid-template-columns:1fr 1fr}.sg div{min-height:120px;padding:18px 16px;font-size:13.5px}}
-.lead2{font-size:clamp(24px,3.4vw,42px);letter-spacing:-.045em;line-height:1.05;margin:-18px 0 54px;max-width:760px;color:#fff}.lead2 span{color:var(--ghost)}
+.lead2{font-size:clamp(24px,3.4vw,42px);letter-spacing:-.045em;line-height:1.05;margin:-18px 0 54px;max-width:760px;color:#fff}.lead2 span{color:var(--ghost-tx)}
 .pg.t3{grid-template-columns:repeat(3,1fr)}.t3 .pl p{max-width:38ch}
 .tabs{grid-template-columns:repeat(3,1fr)}
 .tab[aria-selected=true]::after{animation:none;transform:scaleX(1)}
@@ -176,7 +176,7 @@ footer a:hover{color:#fff}.fl{display:flex;gap:22px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .sh{padding:70px 28px 40px}.sh .k{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:8px 18px;font-size:12px;color:#c8c8cc;margin-bottom:28px}
-.sh h1{font-weight:400;letter-spacing:-.06em;line-height:.95;font-size:clamp(44px,8.6vw,120px);margin-bottom:28px}.sh h1 span{color:var(--ghost)}
+.sh h1{font-weight:400;letter-spacing:-.06em;line-height:.95;font-size:clamp(44px,8.6vw,120px);margin-bottom:28px}.sh h1 span{color:var(--ghost-tx)}
 .sh p{font-size:clamp(16px,1.6vw,19px);color:var(--dim);max-width:56ch;margin-bottom:32px}.sh .row{display:flex;gap:12px;flex-wrap:wrap}
 .pg.t3 .pl:nth-child(3n){border-right:0}
 @media(max-width:900px){.sh{padding-top:30px}.sh .row .btn{flex:1;text-align:center}}
