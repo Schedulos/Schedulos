@@ -332,6 +332,18 @@ $('#f-login').addEventListener('submit', async (e) => {
   } catch (x) { erro.textContent = x.message; }
   finally { btn.disabled = false; btn.textContent = 'Entrar'; }
 });
+$('#pedir-cod').addEventListener('click', async (e) => {
+  const f = $('#f-login'); const email = f.email.value.trim().toLowerCase(); const erro = $('#login-erro'); erro.textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { erro.textContent = 'Indique primeiro o seu email.'; return; }
+  const b = e.currentTarget; b.disabled = true; const txt0 = b.textContent; b.textContent = 'A enviar…';
+  try {
+    await Auth.pedido('otp', { email, create_user: false });
+    erro.textContent = ''; b.textContent = 'Enviado. Veja o seu email'; setTimeout(() => { b.disabled = false; b.textContent = txt0; }, 30000);
+  } catch (x) {
+    b.disabled = false; b.textContent = txt0;
+    erro.textContent = /rate|seconds|limit/i.test(x.message) ? 'Aguarde um minuto antes de pedir outro código.' : 'Não foi possível enviar o código. Peça-o à equipa Schedulos ou ao responsável da clínica.';
+  }
+});
 function pedirPassword(obrigatorio = true) {
   const inn = modal({ titulo: obrigatorio ? 'Defina a sua palavra-passe' : 'Mudar palavra-passe', largura: 'pequeno',
     corpo: `<p style="margin:0" class="dim">${obrigatorio ? 'Para as próximas vezes, entre com o seu email e esta palavra-passe.' : 'Escolha uma palavra-passe nova.'}</p>
