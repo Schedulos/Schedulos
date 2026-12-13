@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Schedulos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Painel das clínicas Schedulos: agenda, pacientes, conversas do assistente de WhatsApp e chamadas.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/painel/app.css">
+</head>
+<body>
+<div id="arranque" class="arranque"><span class="logo">schedulos<i>.</i></span></div>
+
+<section id="login" class="login" hidden>
+  <div class="login-arte" aria-hidden="true">
+    <div class="login-marca"><span class="logo">schedulos<i>.</i></span></div>
+    <div class="login-frase">A receção da sua clínica,<br>a funcionar 24 horas por dia.</div>
+    <ul class="login-lista">
+      <li>Agenda e marcações num só sítio</li>
+      <li>Assistente de WhatsApp e de chamadas</li>
+      <li>Lembretes automáticos aos pacientes</li>
+    </ul>
+  </div>
+  <div class="login-caixa">
+    <span class="logo logo-mob">schedulos<i>.</i></span>
+    <h1>Entrar no painel</h1>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" data-modo="pass" aria-selected="true">Palavra-passe</button>
+      <button type="button" role="tab" data-modo="codigo" aria-selected="false">Tenho um código</button>
+    </div>
+    <form id="f-login" novalidate>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label data-so="pass">Palavra-passe<input name="password" type="password" autocomplete="current-password"></label>
+      <label data-so="codigo" hidden>Código de acesso<input name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Ex.: 123456"></label>
+      <p class="nota" data-so="codigo" hidden>O código é enviado pela equipa Schedulos ou pelo responsável da clínica e vale durante 1 hora.</p>
+      <p class="erro" id="login-erro" role="alert"></p>
+      <button class="btn primario largo" type="submit">Entrar</button>
+    </form>
+    <p class="nota">Esqueceu-se da palavra-passe? Peça um código novo ao responsável da sua clínica.</p>
+  </div>
+</section>
+
+<section id="app" class="app" hidden>
+  <header class="topo">
+    <button class="icone so-mob" id="b-menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" id="logo-topo" href="#inicio">schedulos<i>.</i></a>
+    <div class="topo-clinica">
+      <select id="sel-clinica" aria-label="Clínica"></select>
+    </div>
+    <div class="topo-dir">
+      <span id="topo-user" class="topo-user"></span>
+      <button class="btn fantasma pequeno" id="b-sair">Sair</button>
+    </div>
+  </header>
+  <div id="aviso-fat" class="aviso-fat" role="status" hidden></div>
+  <nav class="lado" id="lado" aria-label="Navegação"></nav>
+  <main id="vista" class="vista" tabindex="-1"></main>
+</section>
+
+<dialog id="modal" class="modal"><div class="modal-in" id="modal-in"></div></dialog>
+<dialog id="modal2" class="modal pequeno"><div class="modal-in" id="modal2-in"></div></dialog>
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<script src="/painel/app.js" defer></script>
+</body>
+</html>
