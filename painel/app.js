@@ -9,6 +9,7 @@ const API = SB + '/functions/v1/painel-api';
 /* ---------- utilitários ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.addEventListener('click', (e) => { if (e.target.closest('[data-recarregar]')) location.reload(); });
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -422,7 +423,7 @@ function rota() {
   $$('#lado a').forEach((a) => { if (a.dataset.rota === nome) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const id = ++S.rota; const v = $('#vista');
   v.innerHTML = '<div class="carregar"></div>'; v.scrollTop = 0;
-  VISTAS[nome](v, () => id === S.rota).catch((x) => { if (id === S.rota) v.innerHTML = `<div class="cartao vazio"><h3>Não foi possível carregar</h3><p>${esc(x.message)}</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; });
+  VISTAS[nome](v, () => id === S.rota).catch((x) => { if (id === S.rota) v.innerHTML = `<div class="cartao vazio"><h3>Não foi possível carregar</h3><p>${esc(x.message)}</p><button class="btn" data-recarregar>Tentar de novo</button></div>`; });
 }
 window.addEventListener('hashchange', rota);
 async function atualizarBadges() {
