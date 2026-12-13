@@ -273,11 +273,14 @@ footer a:hover{color:#fff}.fl{display:flex;gap:22px;flex-wrap:wrap}
 .pk-tot ul{list-style:none;margin:18px 0;font-size:13px;color:var(--dim)}.pk-tot li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
 .pk-tot p{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.5}
 .pk-tot .btn{display:block;text-align:center;margin-top:18px}
+.pk-mini{display:none}
+@media(max-width:900px){.pk-mini{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:64px;z-index:20;margin:0 -28px 18px;padding:12px 28px;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}.pk-mini b{font-size:22px;font-weight:400;letter-spacing:-.03em;color:#fff}.pk-mini a{background:#fff;color:#000;padding:9px 16px;font-weight:500}}
 .pk-ex{margin-top:26px;font-size:13px;color:var(--dim);max-width:760px}.pk-ex strong{color:#e6e6e8;font-weight:500}
 @media(max-width:900px){.pk{grid-template-columns:1fr}.pk-tot{position:static}}
 </style>
 <section class="sec wrap" id="pacote">
   <h2>Monte o seu pacote.<br><span>Pague só o que usa.</span></h2>
+  <div class="pk-mini"><span>O seu pacote</span><b id="pk-m">29 €/mês</b><a href="#pk-b">Pedir</a></div>
   <div class="pk">
     <div>
       <fieldset><legend>Base</legend>
@@ -320,7 +323,7 @@ footer a:hover{color:#fff}.fl{display:flex;gap:22px;flex-wrap:wrap}
     if(lem.checked)it.push([lem.dataset.n,19]);
     if(vz.value!=='0')it.push([vz.dataset.n,+vz.value]);
     var t=0,h='';it.forEach(function(x){t+=x[1];h+='<li><span>'+x[0]+'</span><span>'+x[1]+' €</span></li>'});
-    r.querySelector('#pk-l').innerHTML=h;r.querySelector('#pk-v').textContent=f(t);
+    r.querySelector('#pk-l').innerHTML=h;r.querySelector('#pk-v').textContent=f(t);r.querySelector('#pk-m').textContent=t+' €/mês';
     var m='Olá! Tenho uma clínica e gostava deste pacote da Schedulos: '+it.map(function(x){return x[0]}).join(' + ')+' ('+t+' €/mês sem IVA).';
     r.querySelector('#pk-w').href='https://wa.me/351938317522?text='+encodeURIComponent(m);
   }
