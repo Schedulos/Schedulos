@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Gil Vicente FC · App de sócio e bilheteira 3D · Schedulos</title>
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="A app do Gil Vicente, com o Estádio Cidade de Barcelos em 3D">
+<meta property="og:description" content="Um minuto com a app de sócio e a bilheteira 3D preparadas para o Gil Vicente FC.">
+<meta property="og:image" content="https://schedulos.com/assets/v/gilvicente-email.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='46' cy='44' r='7' fill='%23ff8a1f'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{--bg:#000;--tx:#dcdcde;--ghost-tx:#66666d;--dim:#8a8a90;--line:#2a2a2e;--amb:#ff8a1f;--amb2:#ff5a1f;--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:30;background:linear-gradient(#000 55%,transparent)}
+nav .in{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1240px;margin:0 auto}
+.logo{font-size:22px;font-weight:500;letter-spacing:-.04em}.logo i{font-style:normal;color:var(--amb)}
+.btn{display:inline-block;background:#fff;color:#000;font-size:13px;font-weight:500;padding:13px 26px;border:0;cursor:pointer;transition:background .2s,transform .2s,border-color .2s,color .2s;font-family:inherit}
+.btn:hover{background:var(--amb);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--amb);color:#fff}
+.k{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:7px 16px 7px 8px;font-size:12px;color:#c8c8cc;background:rgba(255,255,255,.02)}
+.k img{height:22px;width:auto}
+.sh{padding:40px 0 36px}
+.sh h1{font-weight:400;letter-spacing:-.06em;line-height:.95;font-size:clamp(42px,7.4vw,104px);margin:26px 0 24px}
+.sh h1 span{display:block;color:var(--ghost-tx)}
+.sh p{font-size:clamp(16px,1.5vw,19px);color:var(--dim);max-width:58ch}
+.player{position:relative;border:1px solid var(--line);background:linear-gradient(170deg,#101012,#030303);padding:14px;margin-bottom:24px}
+.player::before{content:"";position:absolute;inset:auto 12% -60px;height:140px;background:radial-gradient(ellipse,rgba(255,110,20,.5),transparent 70%);filter:blur(30px);z-index:-1}
+.vb{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vb video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:26px;background:linear-gradient(transparent 40%,rgba(0,0,0,.45));border:0;cursor:pointer;transition:opacity .4s}
+.play span{display:flex;align-items:center;gap:16px;background:var(--amb);color:#000;font:500 17px 'Inter Tight',sans-serif;letter-spacing:-.01em;padding:10px 28px 10px 10px;border-radius:60px;box-shadow:0 10px 50px rgba(255,120,20,.55);transition:transform .3s var(--ease)}
+.play span i{width:54px;height:54px;border-radius:50%;background:#000;display:grid;place-items:center}
+.play span i::before{content:"";border-left:16px solid var(--amb);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.play:hover span{transform:scale(1.05)}
+.play.off{opacity:0;pointer-events:none}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--dim);padding-top:12px}
+.meta em{font-style:normal;color:var(--amb)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:70px}
+.pl{position:relative;padding:30px 26px 34px;border-right:1px solid var(--line);transition:background .3s}
+.pl:last-child{border-right:0}
+.pl::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--amb);box-shadow:0 0 14px var(--amb);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.pl:hover{background:linear-gradient(180deg,transparent,rgba(255,120,20,.1))}.pl:hover::after{transform:scaleX(1)}
+.pl svg{color:var(--amb);display:block;margin-bottom:30px}
+.pl h3{font-size:clamp(22px,2.2vw,28px);font-weight:400;letter-spacing:-.045em;color:#fff;margin-bottom:8px}
+.pl p{font-size:13.5px;color:var(--dim);max-width:34ch}
+.cta{padding:110px 28px;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:90px}
+.cta::before{content:"";position:absolute;left:50%;bottom:-260px;width:800px;height:440px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,110,20,.55),transparent 65%);filter:blur(30px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.cta h2{position:relative;font-size:clamp(40px,7.4vw,104px);font-weight:400;letter-spacing:-.065em;line-height:.92;margin-bottom:30px}
+.cta h2 span{color:var(--ghost-tx)}
+.sub{position:relative;font-size:15px;color:var(--dim);max-width:50ch;margin:0 auto 34px}
+.row{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.row .btn{padding:16px 28px}
+.sig{position:relative;margin-top:44px;font-size:13px;color:var(--dim)}.sig b{color:#fff;font-weight:500}
+footer{max-width:1240px;margin:0 auto;padding:30px 28px 40px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer p{width:100%;max-width:80ch}
+@media(max-width:900px){
+  .wrap{padding:0 20px}nav .in{padding:16px 20px}
+  .sh{padding:24px 0 26px}.player{padding:8px}
+  .play{padding:12px}.play span{font-size:14px;padding:6px 18px 6px 6px}.play span i{width:38px;height:38px}
+  .pg{grid-template-columns:1fr;margin-top:50px}.pl{border-right:0;border-bottom:1px solid var(--line)}.pl:last-child{border-bottom:0}
+  .cta{padding:70px 20px;margin-top:60px}.row .btn{flex:1 1 100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="/">schedulos<i>.</i></a>
+  <a class="btn" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião</a>
+</div></nav>
+<main class="wrap">
+  <header class="sh">
+    <span class="k"><img src="/assets/v/gilvicente-crest.png" alt="">Preparado para o Gil Vicente FC</span>
+    <h1>A app do Gil Vicente.<span>Com Barcelos em 3D.</span></h1>
+    <p>Um minuto com a app de sócio e a bilheteira 3D que preparámos para o Gil Vicente Futebol Clube. É um protótipo funcional, pronto a ser adaptado aos dados e à identidade do clube.</p>
+  </header>
+  <div class="player">
+    <div class="vb">
+      <video id="v" src="/assets/v/gilvicente.mp4" poster="/assets/v/gilvicente-poster.jpg" playsinline preload="metadata"></video>
+      <button class="play" id="pl" aria-label="Ver o vídeo"><span><i></i>Ver o vídeo · 1 min</span></button>
+    </div>
+    <div class="meta"><span>App de sócio + bilheteira 3D · Estádio Cidade de Barcelos</span><em>Com som</em></div>
+  </div>
+  <section class="pg" aria-label="O que está no vídeo">
+    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l9 4 9-4"/><path d="M3 12l9 4 9-4"/><path d="M12 3l9 4-9 4-9-4z"/></svg><h3>Bilheteira 3D</h3><p>O Estádio Cidade de Barcelos cadeira a cadeira. O adepto escolhe o lugar e vê o jogo dali antes de pagar.</p></div>
+    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h6"/><circle cx="17" cy="12" r="2"/></svg><h3>Cartão de sócio</h3><p>Cartão digital com QR de entrada, quotas por MB WAY e o lugar anual à mão.</p></div>
+    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><h3>O clube</h3><p>Próximo jogo, história dos Galos de Barcelos e loja oficial, com a marca do Gil Vicente.</p></div>
+  </section>
+</main>
+<section class="cta">
+  <h2>Gostava de ver isto<br><span>ao vivo?</span></h2>
+  <p class="sub">Mostramos a app numa conversa de 15 minutos, presencial em Barcelos ou por videochamada, e explicamos como se liga ao que o clube já usa.</p>
+  <div class="row">
+    <a class="btn" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião de 15 min</a>
+    <a class="btn ghost" href="https://wa.me/351938317522?text=Ol%C3%A1%20Jo%C3%A3o%2C%20vi%20o%20v%C3%ADdeo%20da%20app%20do%20Gil%20Vicente." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <a class="btn ghost" href="mailto:joao@schedulos.com?subject=App%20do%20Gil%20Vicente%20FC">Responder por email</a>
+  </div>
+  <p class="sig"><b>João Ferreira</b> · Fundador, Schedulos · joao@schedulos.com · +351 938 317 522</p>
+</section>
+<footer><span>schedulos. © 2026</span><a href="/">schedulos.com</a>
+<p>Demonstração conceptual. O nome, o emblema e as fotografias do Gil Vicente FC e do Estádio Cidade de Barcelos pertencem aos respetivos titulares e são usados apenas para ilustrar a proposta, sem qualquer afiliação.</p></footer>
+
+<script>
+(function(){var v=document.getElementById('v'),p=document.getElementById('pl');
+p.addEventListener('click',function(){p.classList.add('off');v.controls=true;v.play().catch(function(){})});
+v.addEventListener('play',function(){p.classList.add('off');v.controls=true});
+v.addEventListener('ended',function(){p.classList.remove('off')});})();
+</script>
+</body>
+</html>
