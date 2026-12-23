@@ -1305,9 +1305,7 @@ const store = { get(k, d) {
 const LANGS = [["pt", "Português", "PT"], ["en", "English", "EN"], ["es", "Español", "ES"]];
 window.__lang = (() => {
   const s = store.get("lang", null);
-  if (s) return s;
-  const n = ((navigator.language || "pt") + "").slice(0, 2);
-  return n === "en" || n === "es" ? n : "pt";
+  return s || "pt";
 })();
 const tr = (pt, en, es) => {
   const l = window.__lang;
