@@ -181,10 +181,28 @@ const hm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+'
 /* ---------- reservas partilhadas (base de dados quando existe; senão, este dispositivo) ---------- */
 const LS={g(k,d){try{const v=localStorage.getItem('e3_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},s(k,v){try{localStorage.setItem('e3_'+k,JSON.stringify(v));}catch(e){}}};
 const net={mode:'local',bk:LS.g('bk',{}),dy:LS.g('dy',{}),v:0,subs:new Set(),_db:null,
+  peers:0,code:null,seen:{},
   bump(){net.v++;LS.s('bk',net.bk);LS.s('dy',net.dy);net.subs.forEach(f=>f(net.v));},
-  async put(c,id,data){net[c]={...net[c],[id]:data};net.bump();if(net._db){try{await net._db.doc((c==='bk'?'bookings/':'days/')+id).set(data);}catch(e){}}},
-  used(d){return Object.values(net.bk).filter(b=>b.d===d&&b.st!=='cred').reduce((s,b)=>s+b.a+b.c,0);},
+  async put(c,id,data){data={...data,_t:Date.now()};net[c]={...net[c],[id]:data};net.bump();tx('put',{c,id,data});if(net._db){try{await net._db.doc((c==='bk'?'bookings/':'days/')+id).set(data);}catch(e){}}},
+  used(d){return Object.values(net.bk).filter(b=>b&&b.d===d&&b.st!=='cred').reduce((s,b)=>s+b.a+b.c,0);},
   dayOf(d){return net.dy[d]||{};},cap(d){return net.dayOf(d).lift===false?RULE.cap[0]:RULE.cap[1];}};
+/* ligação entre aparelhos: canal temporário, sem gravar nada no servidor */
+const RT=window.E360_RT||null;let ws=null,ref=0,hb=null,back=1500,topic='';const me=rid(6);
+const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({ref:String(++ref),...o}));};
+function tx(ev,p){if(topic)send({topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:{...p,from:me}}});}
+function merge(c,m){let ch=false;const n={...net[c]};for(const k in m)if(!n[k]||(m[k]._t||0)>(n[k]._t||0)){n[k]=m[k];ch=true;}if(ch){net[c]=n;net.bump();}}
+net.wipe=quiet=>{net.bk={};net.dy={};net.gen=(net.gen||0)+1;net.bump();if(!quiet)tx('wipe',{});};
+net.link=code=>{if(!RT||!code)return;code=code.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(net.code===code&&ws)return;net.code=code;LS.s('code',code);topic='realtime:e360-'+code;try{ws&&ws.close();}catch(e){}open();};
+net.unlink=()=>{net.code=null;LS.s('code',null);topic='';net.peers=0;net.mode='local';try{ws&&ws.close();}catch(e){}net.bump();};
+net.can=!!RT;
+function open(){const w=ws=new WebSocket('wss://'+RT.ref+'.supabase.co/realtime/v1/websocket?apikey='+RT.key+'&vsn=1.0.0');
+  w.onopen=()=>{send({topic,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}}});clearInterval(hb);hb=setInterval(()=>{send({topic:'phoenix',event:'heartbeat',payload:{}});tx('here',{});const t=Date.now();let c=0;for(const k in net.seen)if(t-net.seen[k]<32000)c++;if(c!==net.peers){net.peers=c;net.bump();}},12000);};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}if(m.topic!==topic)return;
+    if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'&&net.mode!=='shared'){back=1500;net.mode='shared';net.bump();tx('hello',{});tx('state',{bk:net.bk,dy:net.dy});}
+    if(m.event!=='broadcast')return;const v=m.payload.event,p=m.payload.payload||{};if(p.from===me)return;if(!net.seen[p.from]||Date.now()-net.seen[p.from]>32000){net.seen[p.from]=Date.now();net.peers=Object.values(net.seen).filter(t=>Date.now()-t<32000).length;net.bump();}net.seen[p.from]=Date.now();
+    if(v==='hello'){tx('state',{bk:net.bk,dy:net.dy});}else if(v==='state'){merge('bk',p.bk||{});merge('dy',p.dy||{});}else if(v==='put'&&(p.c==='bk'||p.c==='dy')&&typeof p.id==='string'&&p.data)merge(p.c,{[p.id]:p.data});else if(v==='wipe')net.wipe(true);};
+  w.onclose=()=>{if(ws!==w)return;clearInterval(hb);if(net.mode==='shared'){net.mode='local';net.peers=0;net.bump();}if(net.code){setTimeout(()=>ws===w&&net.code&&open(),back);back=Math.min(20000,back*2);}};}
+if(RT&&LS.g('code',null))setTimeout(()=>net.link(LS.g('code',null)),1200);
 try{window.addEventListener('storage',e=>{if(e.key==='e3_bk'||e.key==='e3_dy'){net.bk=LS.g('bk',{});net.dy=LS.g('dy',{});net.v++;net.subs.forEach(f=>f(net.v));}});}catch(e){}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db');if(!db)return;net._db=db;
   const sub=(col,k)=>db.collection(col).onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());net[k]=s.metadata&&s.metadata.fromCache?{...net[k],...m}:{...m};net.mode='shared';net.bump();},()=>{});sub('bookings','bk');sub('days','dy');}catch(e){}})();

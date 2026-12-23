@@ -61,7 +61,8 @@ function buildSerra(){
   const scene=new T.Scene(),fog=new T.Fog(0xbcd2ea,430,1150);scene.fog=fog;
   const hemi=new T.HemisphereLight(0xdbe9ff,0x6c7b94,1);scene.add(hemi);
   const sun=new T.DirectionalLight(0xfff4e0,1.2);scene.add(sun);
-  const U=4,X0=-34,X1=42,Z0=-46,Z1=22,NX=228,NZ=204,VS2=.0165,A0=250;
+  const DEM=window.SERRA_DEM||null;const U=4,X0=DEM?-62:-34,X1=DEM?70:42,Z0=DEM?-70:-46,Z1=DEM?48:22,NX=DEM?360:228,NZ=DEM?330:204,VS2=DEM?.0112:.0165,A0=250;
+  const kLo=proj(E.LON0+1,E.LAT0)[0],kLa=proj(E.LON0,E.LAT0+1)[1];
   /* relevo: modelo + correção RBF por âncoras reais */
   const pk=(lon,lat)=>proj(lon,lat);
   const anchors=[];
@@ -90,13 +91,15 @@ function buildSerra(){
   const W=new Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=R[i];for(let j=i+1;j<n;j++)s-=M[i][j]*W[j];W[i]=s/M[i][i];}
   function elev(X,Z){let e=model(X,Z);for(let i=0;i<n;i++)e+=W[i]*Math.exp(-((X-anchors[i][0])**2+(Z-anchors[i][1])**2)/(2*sig*sig));
     const u=(X-X0)/(X1-X0)*2-1,v=(Z-Z0)/(Z1-Z0)*2-1,f=smooth(.86,1,Math.max(Math.abs(u),Math.abs(v)));return Math.max(240,mix(e,230,f));}
-  const H=new Float32Array((NX+1)*(NZ+1));
-  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)H[j*(NX+1)+i]=elev(X0+i/NX*(X1-X0),Z0+j/NZ*(Z1-Z0));
-  const altK=(X,Z)=>{const fx=clamp((X-X0)/(X1-X0)*NX,0,NX-.001),fz=clamp((Z-Z0)/(Z1-Z0)*NZ,0,NZ-.001),i=Math.floor(fx),j=Math.floor(fz),tx=fx-i,tz=fz-j;
-    const a=H[j*(NX+1)+i],b=H[j*(NX+1)+i+1],c=H[(j+1)*(NX+1)+i],d=H[(j+1)*(NX+1)+i+1];return a+(b-a)*tx+(c-a)*tz+(a-b-c+d)*tx*tz;};
+  let altK,tw=null;
   const yK=(X,Z)=>(altK(X,Z)-A0)*VS2;
   const HYP=[[200,.18,.34,.22],[600,.36,.5,.26],[900,.6,.6,.34],[1200,.68,.53,.33],[1500,.58,.43,.32],[1800,.74,.7,.68],[2000,.98,.98,.99]];
   function hyp(a){for(let i=1;i<HYP.length;i++)if(a<=HYP[i][0]){const p=HYP[i-1],q=HYP[i],k=clamp((a-p[0])/(q[0]-p[0]),0,1);return [mix(p[1],q[1],k),mix(p[2],q[2],k),mix(p[3],q[3],k)];}return HYP[HYP.length-1].slice(1);}
+  function synGeo(){
+  const H=new Float32Array((NX+1)*(NZ+1));
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)H[j*(NX+1)+i]=elev(X0+i/NX*(X1-X0),Z0+j/NZ*(Z1-Z0));
+  altK=(X,Z)=>{const fx=clamp((X-X0)/(X1-X0)*NX,0,NX-.001),fz=clamp((Z-Z0)/(Z1-Z0)*NZ,0,NZ-.001),i=Math.floor(fx),j=Math.floor(fz),tx=fx-i,tz=fz-j;
+    const a=H[j*(NX+1)+i],b=H[j*(NX+1)+i+1],c=H[(j+1)*(NX+1)+i],d=H[(j+1)*(NX+1)+i+1];return a+(b-a)*tx+(c-a)*tz+(a-b-c+d)*tx*tz;};
   /* malha */
   const pos=new Float32Array((NX+1)*(NZ+1)*3),colW=new Float32Array(pos.length),colS=new Float32Array(pos.length),colH=new Float32Array(pos.length),ind=[];
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i,X=X0+i/NX*(X1-X0),Z=Z0+j/NZ*(Z1-Z0);
@@ -122,10 +125,18 @@ function buildSerra(){
   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;ind.push(a,c,b,b,c,d);}
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(ind);geo.computeVertexNormals();
   geo.setAttribute('color',new T.BufferAttribute(new Float32Array(colW),3));
-  const cU={value:0},uTw={value:0},uSL={value:2200},tMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.97,metalness:0});tMat.extensions={derivatives:true};
-  tMat.onBeforeCompile=sh=>{sh.uniforms.uC=cU;sh.uniforms.uTw=uTw;sh.uniforms.uSL=uSL;
-    sh.vertexShader='varying float vAlt;varying vec2 vXZ;varying float vUp;varying vec3 vN0;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvXZ=position.xz;vUp=normal.y;vN0=normal;vAlt=position.y/'+VS2.toFixed(5)+'+'+A0.toFixed(1)+';');
-    sh.fragmentShader=`uniform float uC,uTw,uSL;varying float vAlt;varying vec2 vXZ;varying float vUp;varying vec3 vN0;
+  return {geo,colW,colS,colH};}
+  /* relevo real: malha mais densa junto ao maciço central */
+  function demGeo(){altK=(X,Z)=>DEM.at(E.LON0+X/kLo,E.LAT0+Z/kLa);const cx=1,cz=-6,n=(NX+1)*(NZ+1),pos=new Float32Array(n*3),uv=new Float32Array(n*2),one=new Float32Array(n*3).fill(1),colH=new Float32Array(n*3),ind=[];
+    const wp=(t,c,lo,hi)=>{const u=t*2-1,k=.4*u+.6*u*u*u;return k<0?c+(c-lo)*k:c+(hi-c)*k;};const o={z:11},V=window.serraUV;
+    for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i,X=wp(i/NX,cx,X0,X1),Z=wp(j/NZ,cz,Z0,Z1),h=altK(X,Z);pos[k*3]=X*U;pos[k*3+1]=(h-A0)*VS2;pos[k*3+2]=Z*U;uv[k*2]=V.tx(E.LON0+X/kLo,0);uv[k*2+1]=V.ty(E.LAT0+Z/kLa,0);const q=hyp(h);colH[k*3]=q[0];colH[k*3+1]=q[1];colH[k*3+2]=q[2];}
+    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;ind.push(a,c,b,b,c,d);}
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('uvm',new T.BufferAttribute(uv,2));geo.setIndex(ind);geo.computeVertexNormals();geo.setAttribute('color',new T.BufferAttribute(new Float32Array(one),3));return {geo,colW:one,colS:one,colH};}
+  const {geo,colW,colS,colH}=DEM?demGeo():synGeo();
+  const cU={value:0},uTw={value:0},uSL={value:DEM?1420:2200},uSn={value:1},uHy={value:0},uS=[{value:null},{value:null}],uM=[{value:new T.Vector4(1,1,0,0)},{value:new T.Vector4(1,1,0,0)}],uOn={value:new T.Vector2(0,0)},tMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.97,metalness:0});tMat.extensions={derivatives:true};
+  tMat.onBeforeCompile=sh=>{sh.uniforms.uC=cU;sh.uniforms.uTw=uTw;sh.uniforms.uSL=uSL;if(DEM){sh.uniforms.uSn=uSn;sh.uniforms.uHy=uHy;sh.uniforms.uS0=uS[0];sh.uniforms.uS1=uS[1];sh.uniforms.uM0=uM[0];sh.uniforms.uM1=uM[1];sh.uniforms.uOn=uOn;}
+    sh.vertexShader=(DEM?'attribute vec2 uvm;varying highp vec2 vM;\n':'')+'varying float vAlt;varying vec2 vXZ;varying float vUp;varying vec3 vN0;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvXZ=position.xz;'+(DEM?'vM=uvm;':'')+'vUp=normal.y;vN0=normal;vAlt=position.y/'+VS2.toFixed(5)+'+'+A0.toFixed(1)+';');
+    sh.fragmentShader=(DEM?'uniform float uSn,uHy;uniform sampler2D uS0,uS1;uniform highp vec4 uM0,uM1;uniform vec2 uOn;varying highp vec2 vM;\n':'')+`uniform float uC,uTw,uSL;varying float vAlt;varying vec2 vXZ;varying float vUp;varying vec3 vN0;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return n2(p)*.5+n2(p*2.1+3.)*.27+n2(p*4.3+9.)*.15+n2(p*9.1)*.08;}
@@ -136,10 +147,18 @@ float hg(vec2 p){float r=1.-abs(2.*n2(p*.42+11.)-1.);float r2=1.-abs(2.*n2(p*1.0
  c=mix(c,vec3(.40,.39,.385)*(.55+.9*nf),smoothstep(.16,.5,sl)*.55*(1.-white*.55));
  vec3 g=vec3(dot(c,vec3(.31)))*vec3(1.06,1.0,.88);vec3 tw=mix(c*vec3(.86,.9,.86),g,.6*smoothstep(700.,1500.,vAlt));
  float s=smoothstep(-60.,120.,vAlt-uSL+(nz-.5)*430.+(nf-.5)*160.)*(1.-smoothstep(.3,.62,sl)*.7);
- tw=mix(tw,vec3(.90,.94,1.)*(.93+.12*nf),s);diffuseColor.rgb=mix(c,tw,uTw);}
+ tw=mix(tw,vec3(.90,.94,1.)*(.93+.12*nf),s);`+(DEM?`
+ highp vec2 q0=(vM-uM0.zw)*uM0.xy,q1=(vM-uM1.zw)*uM1.xy;vec3 b0=mix(vec3(.25,.28,.19),vec3(.42,.40,.35),smoothstep(700.,1700.,vAlt));vec3 t0=texture2D(uS0,q0).rgb;float k0=uOn.x*step(.012,t0.r+t0.g+t0.b);vec3 st=mix(b0,t0,k0);
+ vec3 t1=texture2D(uS1,q1).rgb;vec2 e1=smoothstep(0.,.06,q1)*(1.-smoothstep(.94,1.,q1));st=mix(st,t1,uOn.y*e1.x*e1.y*step(.012,t1.r+t1.g+t1.b));
+ float lu=dot(st,vec3(.3,.59,.11));st=mix(vec3(lu),st,1.18);st=pow(max(st,0.),vec3(.82))*1.22;st*=.9+.2*nf;
+ float ss=smoothstep(-70.,130.,vAlt-uSL+(nz-.5)*330.+(nf-.5)*190.)*(1.-smoothstep(.34,.68,sl)*.75)*uSn;st=mix(st,vec3(.91,.95,1.)*(.92+.13*nf),ss);
+ diffuseColor.rgb=mix(st,diffuseColor.rgb*dt,uHy);}`:`diffuseColor.rgb=mix(c,tw,uTw);}`)+`
 if(uC>0.5){float f=vAlt/100.0;float w=max(fwidth(f),1e-4);float l=1.0-smoothstep(0.0,w*1.4,abs(fract(f+0.5)-0.5));float f5=vAlt/500.0;float w5=max(fwidth(f5),1e-4);float l5=1.0-smoothstep(0.0,w5*2.0,abs(fract(f5+0.5)-0.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.07,0.06,0.05),max(l*0.42,l5*0.8));}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-{float hi=smoothstep(600.,1500.,vAlt);float e=.09;vec2 g2=vec2(hg(vXZ+vec2(e,0.)),hg(vXZ+vec2(0.,e)))-hg(vXZ);g2/=e;vec3 wn=normalize(vN0+vec3(-g2.x,0.,-g2.y)*(.10+.36*hi));normal=normalize(mat3(viewMatrix)*wn);}`);};
+{float hi=smoothstep(600.,1500.,vAlt);float e=.09;vec2 g2=vec2(hg(vXZ+vec2(e,0.)),hg(vXZ+vec2(0.,e)))-hg(vXZ);g2/=e;vec3 wn=normalize(vN0+vec3(-g2.x,0.,-g2.y)*(`+(DEM?'.05+.12*hi':'.10+.36*hi')+`));normal=normalize(mat3(viewMatrix)*wn);}`);};
   const terrain=new T.Mesh(geo,tMat);scene.add(terrain);let hypOn=false,winS=true;
+  if(DEM&&window.loadSat){const last=[0,0];window.loadSat((i,o,first)=>{if(first){const t=new T.CanvasTexture(o.c);t.flipY=false;t.anisotropy=8;t.minFilter=T.LinearMipmapLinearFilter;uS[i].value=t;const n=Math.pow(2,o.z);uM[i].value.set(n/o.w,n/o.h,o.x0/n,o.y0/n);}
+    const nw=performance.now();if(nw-last[i]>350||first){last[i]=nw;uS[i].value.needsUpdate=true;}clearTimeout(last['t'+i]);last['t'+i]=setTimeout(()=>{uS[i].value.needsUpdate=true;},400);if(i===0)uOn.value.x=1;else uOn.value.y=1;});}
+  const snowU=()=>{if(!DEM)return;uSn.value=tw||winS?1:0;if(!tw)uSL.value=1420;uHy.value=hypOn&&!tw?1:0;};
   const floor=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.MeshBasicMaterial({color:0x0a111d}));floor.rotation.x=-Math.PI/2;floor.position.y=-4;scene.add(floor);
 
   const picks=[],ent={},labels={},groups={roads:new T.Group(),towns:new T.Group(),stays:new T.Group(),nature:new T.Group(),clouds:new T.Group(),est:new T.Group()};
@@ -152,12 +171,12 @@ if(uC>0.5){float f=vAlt/100.0;float w=max(fwidth(f),1e-4);float l=1.0-smoothstep
   /* estradas */
   const roadMeta={},cars=[];
   const roadMats={autoestrada:new T.MeshBasicMaterial({color:0xffc857,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide}),nacional:new T.MeshBasicMaterial({color:0xf1f5fb,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide}),local:new T.MeshBasicMaterial({color:0xa8b6cc,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide})};
-  const roadW={autoestrada:.5,nacional:.36,local:.22};const caseMat=new T.MeshBasicMaterial({color:0x0b1220,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:T.DoubleSide});
+  if(DEM)Object.values(roadMats).forEach(m=>{m.transparent=true;m.opacity=.72;});const roadW=DEM?{autoestrada:.3,nacional:.22,local:.13}:{autoestrada:.5,nacional:.36,local:.22};const caseMat=new T.MeshBasicMaterial({color:0x0b1220,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:T.DoubleSide});
   ROADS.forEach(r=>{
     const ctrl=r.pts.map(p=>{const [X,Z]=pk(p[0],p[1]);return new T.Vector3(X*U,0,Z*U);});
     const c0=new T.CatmullRomCurve3(ctrl,false,'catmullrom',.5);const len0=c0.getLength();const N=Math.max(40,Math.round(len0*1.6));
     const pts=[];for(let i=0;i<=N;i++){const v=c0.getPoint(i/N);pts.push(new T.Vector3(v.x,yK(v.x/U,v.z/U)+.25,v.z/U*U));}
-    const curve=new T.CatmullRomCurve3(pts);groups.roads.add(ribbon(pts,roadW[r.t]+.13,caseMat,.04));const m=ribbon(pts,roadW[r.t],roadMats[r.t],.08);groups.roads.add(m);
+    const curve=new T.CatmullRomCurve3(pts);groups.roads.add(ribbon(pts,roadW[r.t]+(DEM?.05:.13),caseMat,.04));const m=ribbon(pts,roadW[r.t],roadMats[r.t],.08);groups.roads.add(m);
     const hit=new T.Mesh(new T.TubeGeometry(curve,Math.min(120,N),1.6,4,false),hitMat());groups.roads.add(hit);addPick(hit,'r:'+r.id);
     roadMeta[r.id]={curve,len:curve.getLength(),pts,name:r.n,t:r.t};
     const lp=curve.getPoint(r.id==='en339'?.62:.5).clone();lp.y+=3.2;
@@ -215,8 +234,8 @@ void main(){vec2 p=w.xz*.045+vec2(t*.02,t*.008);float d=n(p)*.5+n(p*2.3+4.)*.28+
   const orb=c=>{const s=new T.Sprite(new T.SpriteMaterial({map:ctxOrb(),color:c,transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending}));fx.add(s);return s;};
   function ctxOrb(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.14,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c);}
   const glows=PLACES.map(p=>{const [X,Z]=pk(p[2],p[3]);const s=new T.Sprite(new T.SpriteMaterial({map:cloudTex(),color:0xffb45e,transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false,blending:T.AdditiveBlending}));const k=p[5]==='cidade'?26:p[5]==='vila'?15:9;s.scale.set(k,k*.42,1);s.position.set(X*U,yK(X,Z)+1.2,Z*U);s.visible=false;fx.add(s);return s;});
-  const sunO=orb(0xffe2ad),moonO=orb(0xdfe8ff);let tw=null;
-  function setTwin(o,sunDir,moonDir){const sw=!!o!==!!tw;tw=o;if(sw){Object.values(poiGroups).forEach(g=>{g.userData.t=g.visible;});groups.stays.visible=!o;}
+  const sunO=orb(0xffe2ad),moonO=orb(0xdfe8ff);
+  function setTwin(o,sunDir,moonDir){const sw=!!o!==!!tw;tw=o;snowU();if(sw){Object.values(poiGroups).forEach(g=>{g.userData.t=g.visible;});groups.stays.visible=!o;}
     floor.visible=!o;labels['g:estancia'].hide=!!o;glows.forEach(g=>{g.visible=!!o&&o.light<.45;g.material.opacity=o?(1-o.light/.45)*.75*(1-.6*o.inC):0;});fx.visible=!!o;uTw.value=o?1:0;if(sw){geo.attributes.color.array.set(o?colS:(hypOn?colH:(winS?colW:colS)));geo.attributes.color.needsUpdate=true;}
     clouds.forEach((c,i)=>{const cc=o?o.cc/100:0;c.sp.visible=!o||i<Math.round(cc*clouds.length+.2);c.sp.material.opacity=o?.2+.5*cc:(winS?.5:.38);c.sp.material.color.setScalar(o?(1-.35*cc)*(.35+.65*o.light):1);c.sp.position.y=(o?44:32)+(i%7)*1.6;});
     if(!o)return;uSL.value=o.line;seaU.op.value=o.sea;seaU.col.value.copy(o.seaCol);const y=(o.seaAlt-A0)*VS2;seaL.forEach((q,i)=>{q.position.y=y-2.6+i*1.15;q.visible=o.sea>.03;});
@@ -256,11 +275,11 @@ void main(){vec2 p=w.xz*.045+vec2(t*.02,t*.008);float d=n(p)*.5+n(p*2.3+4.)*.28+
     for(let i=0;i<5;i++){const s=new T.Mesh(new T.SphereGeometry(.6,10,10),new T.MeshBasicMaterial({color:0xffffff}));routeGroup.add(s);pulses.push({s,t:i/5});}
     routeObj={curve:cv,len:cv.getLength()};return routeObj;}
   const api={scene,fog,hemi,sun,picks,ent,labels,groups,U,yK,altK,pk,roadMeta,H:{NX,NZ,X0,X1,Z0,Z1},setPois,setCats,setUser,showPlan,setTwin,
-    setContours(on){cU.value=on?1:0;},setHypso(on){hypOn=!!on;geo.attributes.color.array.set(hypOn?colH:(winS?colW:colS));geo.attributes.color.needsUpdate=true;},
-    home:{th:.5,ph:1.02,r:215,tx:8,tz:-22},bounds:[-150,160,-190,75],rmin:22,rmax:560,
+    setContours(on){cU.value=on?1:0;},setHypso(on){hypOn=!!on;snowU();geo.attributes.color.array.set(hypOn?colH:(winS?colW:colS));geo.attributes.color.needsUpdate=true;},
+    home:DEM?{th:.55,ph:1.08,r:170,tx:6,tz:-14}:{th:.5,ph:1.02,r:215,tx:8,tz:-22},bounds:[-150,160,-190,75],rmin:22,rmax:560,
     onTod(P){windows.forEach(m=>m.color.set(P.night>.5?0xffd479:P.night>0?0xc9a860:0x6a5d44));
       carMesh.visible=true;},
-    setSeason(winter){winS=winter;geo.attributes.color.array.set(hypOn?colH:(winter?colW:colS));geo.attributes.color.needsUpdate=true;rockNone();
+    setSeason(winter){winS=winter;snowU();geo.attributes.color.array.set(hypOn?colH:(winter?colW:colS));geo.attributes.color.needsUpdate=true;rockNone();
       floor.material.color.set(winter?0x0a111d:0x5d8cb8);clouds.forEach(c=>c.sp.material.opacity=winter?.5:.38);},
     setLayers(l){groups.roads.visible=!!l.roads;groups.towns.visible=!!l.towns;groups.stays.visible=!!l.stays;groups.nature.visible=!!l.nature;groups.clouds.visible=!!l.clouds;},
     showRoute,
@@ -494,7 +513,7 @@ window.createWorld=function(container,o){
       s.sun.color.set(day?0xfff4e0:0x9fb8ff).lerp(cB.set(0xff9a55),day?low*.8:0);s.sun.intensity=day?(1.15*smooth(-3,10,o.el)+.1)*(1-.72*o.cc/100)*(1-.6*o.inC):.12+.34*ml;s.sun.position.copy(day?sd:md).multiplyScalar(160);if(s.sun.position.y<12)s.sun.position.y=12;
       s.night=1-li;if(s.onTod)s.onTod({night:o.el<-3?1:o.el<4?.3:0},season);});
     S.resort.setTwin(o);S.serra.setTwin({...o,light:li,stars:smooth(-6,-13,o.el)*(1-smooth(15,80,o.cc))*(1-.55*ml),seaCol:sea,hz:hz.clone().multiplyScalar(k0)},sd,md);}
-  function applyAll(){if(twin){applyTwin();return;}S.serra.fog.near=430;S.serra.fog.far=1150;S.resort.fog.near=240;S.resort.fog.far=640;['serra','resort'].forEach(k=>applyTod(S[k],season,tod));setBg();}
+  function applyAll(){if(twin){applyTwin();return;}S.serra.fog.near=window.SERRA_DEM?230:430;S.serra.fog.far=window.SERRA_DEM?640:1150;S.resort.fog.near=240;S.resort.fog.far=640;['serra','resort'].forEach(k=>applyTod(S[k],season,tod));setBg();}
   function groundY(){const s=S[view];return view==='serra'?s.yK(cam().cur.tx/s.U,cam().cur.tz/s.U)+2:yR(cam().cur.tx,cam().cur.tz)+4;}
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});
@@ -560,7 +579,7 @@ window.createWorld=function(container,o){
   const ro=new ResizeObserver(()=>{const w=container.clientWidth,h=container.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();});ro.observe(container);
 
   const api={
-    get view(){return view;},
+    get view(){return view;},get real(){return !!window.SERRA_DEM;},
     altKm(X,Z){return S.serra.altK(X,Z);},
     setActive(a){active=a;},
     setSeason(s){season=s;const w=s==='inverno';S.serra.setSeason(w);S.resort.setSeason(w);if(twin)S.serra.setTwin(null);tod=w?'manha':'dia';applyAll();},

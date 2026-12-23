@@ -536,38 +536,64 @@ function World({ ctx }) {
   const box = useRef(null);
   const cb = useRef(ctx);
   cb.current = ctx;
+  const [need, setNeed] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    let w2;
-    try {
-      w2 = window.createWorld(box.current, {
-        onPick: (id) => cb.current.setSel(id),
-        onView: (v) => cb.current.setViewState(v),
-        onFade: (a) => cb.current.setFade(a),
-        onRide: (r) => cb.current.setRide(r),
-        onRideEnd: (r) => cb.current.setRideEnd(r),
-        onCam: (d) => {
-          const f = cb.current.onCamRef.current;
-          f && f(d);
-        }
-      });
-      ctx.worldRef.current = w2;
-      w2.setPois(cb.current.enginePois);
-      w2.setSeason(cb.current.season);
-      w2.setTod(cb.current.tod);
-      w2.setLabels(cb.current.labels);
-      w2.setStatus(cb.current.statusMap);
-      w2.setLayers(cb.current.layers);
-      w2.setCats(cb.current.layers);
-      w2.setWeather({ wind: cb.current.wx.wind || 0, flake: cb.current.wx.flake || 0 });
-    } catch (e) {
-      console.error(e);
-      ctx.setWebglErr(String(e && e.message || e));
+    if (need) return;
+    if (ctx.tab === "mapa" || ctx.panel === "horizon") {
+      setNeed(true);
+      return;
     }
+    if ((window.location.hash || "").toLowerCase() === "#operador") return;
+    const t = setTimeout(() => setNeed(true), 3600);
+    return () => clearTimeout(t);
+  }, [ctx.tab, ctx.panel, need]);
+  useEffect(() => {
+    if (!need) return;
+    let w2, dead = false;
+    const init = () => {
+      if (dead) return;
+      try {
+        w2 = window.createWorld(box.current, {
+          onPick: (id) => cb.current.setSel(id),
+          onView: (v) => cb.current.setViewState(v),
+          onFade: (a) => cb.current.setFade(a),
+          onRide: (r) => cb.current.setRide(r),
+          onRideEnd: (r) => cb.current.setRideEnd(r),
+          onCam: (d) => {
+            const f = cb.current.onCamRef.current;
+            f && f(d);
+          }
+        });
+        ctx.worldRef.current = w2;
+        w2.setPois(cb.current.enginePois);
+        w2.setSeason(cb.current.season);
+        w2.setTod(cb.current.tod);
+        w2.setLabels(cb.current.labels);
+        w2.setStatus(cb.current.statusMap);
+        w2.setLayers(cb.current.layers);
+        w2.setCats(cb.current.layers);
+        w2.setWeather({ wind: cb.current.wx.wind || 0, flake: cb.current.wx.flake || 0 });
+        w2.setActive(cb.current.tab === "mapa");
+        if (cb.current.tms != null) w2.setTwin(B.twin(cb.current.F, cb.current.tms));
+        setReady(true);
+        cb.current.setWReady(true);
+      } catch (e) {
+        console.error(e);
+        ctx.setWebglErr(String(e && e.message || e));
+      }
+    };
+    const go = window.loadSerra ? Promise.race([window.loadSerra(), new Promise((_, n) => setTimeout(() => n(new Error("tempo")), 9e3))]) : Promise.reject();
+    go.then(init, () => {
+      window.SERRA_DEM = null;
+      init();
+    });
     return () => {
+      dead = true;
       w2 && w2.dispose();
       ctx.worldRef.current = null;
     };
-  }, []);
+  }, [need]);
   const w = () => ctx.worldRef.current;
   useEffect(() => {
     w() && (w().setSeason(ctx.season), w().setTod(ctx.tod), w().setLabels(ctx.labels));
@@ -595,7 +621,7 @@ function World({ ctx }) {
     w().select(ctx.sel);
     if (ctx.sel && !ctx.ride) w().flyTo(ctx.sel);
   }, [ctx.sel]);
-  return /* @__PURE__ */ React.createElement("div", { ref: box, className: "absolute inset-0" });
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { ref: box, className: "absolute inset-0" }), !ready && !ctx.webglErr && /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 grid place-items-center pointer-events-none" }, /* @__PURE__ */ React.createElement("div", { className: "text-center" }, /* @__PURE__ */ React.createElement("i", { className: "inline-block w-9 h-9 rounded-full border-[3px] border-[#262F3A] border-t-[#38BDF8] spin" }), /* @__PURE__ */ React.createElement("div", { className: "serif text-[22px] mt-3" }, "A levantar a serra"))));
 }
 function describe(sel, ctx) {
   const { season, S, wx, occ, queues, actions, world } = ctx;
@@ -749,12 +775,12 @@ function MapTab({ ctx }) {
     const v = !is2D;
     set2D(v);
     w() && w().set2D(v);
-  }, className: `w-11 h-11 rounded-full grid place-items-center mono text-[12px] font-bold ${is2D ? "bg-[#38BDF8] text-[#07131A]" : "glass"}` }, is2D ? "2D" : "3D"), !resort && /* @__PURE__ */ React.createElement(Round, { label: "A minha localização", onClick: ctx.locate }, "◎"), /* @__PURE__ */ React.createElement(Round, { label: "Ecrã inteiro", on: ctx.immersive, onClick: () => ctx.setImmersive((v) => !v) }, "⛶")), !resort && !ctx.sel && !panel && ctx.tms == null && cam && cam.lat && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none" }, /* @__PURE__ */ React.createElement("svg", { width: "26", height: "26", viewBox: "0 0 26 26" }, /* @__PURE__ */ React.createElement("path", { d: "M13 3v7M13 16v7M3 13h7M16 13h7", stroke: "#fff", strokeOpacity: ".75", strokeWidth: "1.5" }))), /* @__PURE__ */ React.createElement("div", { className: "absolute left-3 bottom-[70px] z-20 glass rounded-xl px-3 py-1.5 mono text-[10.5px] text-white/85 pointer-events-none" }, num(cam.alt), " m · ", cam.lat.toFixed(3), "° N ", Math.abs(cam.lon).toFixed(3), "° W ", /* @__PURE__ */ React.createElement("span", { className: "text-white/40" }, "· relevo aprox."))), panel && /* @__PURE__ */ React.createElement("div", { className: "absolute left-2 right-2 bottom-2 z-30 rounded-[26px] glass flex flex-col anim-up", style: { background: "rgba(14,15,17,.96)", maxHeight: "74%" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between px-5 pt-4 pb-2" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "kick" }, "Camadas"), /* @__PURE__ */ React.createElement("div", { className: "serif text-[20px] leading-tight mt-0.5" }, resort ? "Estância" : "Serra da Estrela")), /* @__PURE__ */ React.createElement("button", { onClick: () => setPanel(false), className: "w-9 h-9 rounded-full bg-white/10" }, "✕")), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 scroll px-3 pb-4" }, SECS.map(([t, items]) => /* @__PURE__ */ React.createElement("div", { key: t, className: "mt-2" }, /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pb-1.5" }, t), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 gap-1.5" }, items.map(([k, i, l]) => {
+  }, className: `w-11 h-11 rounded-full grid place-items-center mono text-[12px] font-bold ${is2D ? "bg-[#38BDF8] text-[#07131A]" : "glass"}` }, is2D ? "2D" : "3D"), !resort && /* @__PURE__ */ React.createElement(Round, { label: "A minha localização", onClick: ctx.locate }, "◎"), /* @__PURE__ */ React.createElement(Round, { label: "Ecrã inteiro", on: ctx.immersive, onClick: () => ctx.setImmersive((v) => !v) }, "⛶")), !resort && !ctx.sel && !panel && ctx.tms == null && cam && cam.lat && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none" }, /* @__PURE__ */ React.createElement("svg", { width: "26", height: "26", viewBox: "0 0 26 26" }, /* @__PURE__ */ React.createElement("path", { d: "M13 3v7M13 16v7M3 13h7M16 13h7", stroke: "#fff", strokeOpacity: ".75", strokeWidth: "1.5" }))), /* @__PURE__ */ React.createElement("div", { className: "absolute left-3 bottom-[70px] z-20 glass rounded-xl px-3 py-1.5 mono text-[10.5px] text-white/85 pointer-events-none" }, num(cam.alt), " m · ", cam.lat.toFixed(3), "° N ", Math.abs(cam.lon).toFixed(3), "° W ", /* @__PURE__ */ React.createElement("span", { className: "text-white/40" }, "· ", window.SERRA_DEM ? "relevo real" : "relevo aprox."))), panel && /* @__PURE__ */ React.createElement("div", { className: "absolute left-2 right-2 bottom-2 z-30 rounded-[26px] glass flex flex-col anim-up", style: { background: "rgba(14,15,17,.96)", maxHeight: "74%" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between px-5 pt-4 pb-2" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "kick" }, "Camadas"), /* @__PURE__ */ React.createElement("div", { className: "serif text-[20px] leading-tight mt-0.5" }, resort ? "Estância" : "Serra da Estrela")), /* @__PURE__ */ React.createElement("button", { onClick: () => setPanel(false), className: "w-9 h-9 rounded-full bg-white/10" }, "✕")), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-h-0 scroll px-3 pb-4" }, SECS.map(([t, items]) => /* @__PURE__ */ React.createElement("div", { key: t, className: "mt-2" }, /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pb-1.5" }, t), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 gap-1.5" }, items.map(([k, i, l]) => {
     const on = !!layers[k];
     const col = SE.CATS[k] ? SE.CATS[k].c : "#ffffff55";
     const nod = k === "cafe";
     return /* @__PURE__ */ React.createElement("button", { key: k, disabled: nod, onClick: () => tg(k), className: `flex items-center gap-2 px-2.5 h-11 rounded-2xl text-left border transition disabled:opacity-35 ${on ? "bg-white/[.08] border-[#262F3A]" : "border-white/[.06]"}` }, /* @__PURE__ */ React.createElement("span", { className: "w-7 h-7 rounded-full grid place-items-center text-[13px] flex-none", style: { background: "#0B0E11", border: `2px solid ${on ? col : "#ffffff22"}` } }, i), /* @__PURE__ */ React.createElement("span", { className: `flex-1 text-[12px] font-semibold leading-tight ${on ? "text-white" : "text-white/55"}` }, l, nod && /* @__PURE__ */ React.createElement("span", { className: "block text-[9.5px] font-normal" }, "sem dados")));
-  })))), /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pt-4 pb-1.5" }, "Luz do dia"), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-4 gap-1.5" }, TODS.map(([k, e, l]) => /* @__PURE__ */ React.createElement("button", { key: k, onClick: () => setTod(k), className: `h-10 rounded-2xl text-[12px] font-bold ${tod === k ? "bg-[#38BDF8] text-[#07131A]" : "bg-white/[.06] text-white/70"}` }, e, " ", l))), /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pt-4 pb-1.5" }, "Legenda"), /* @__PURE__ */ React.createElement("div", { className: "px-2 grid grid-cols-2 gap-y-2 text-[11.5px] text-white/75" }, ["verde", "azul", "vermelha", "preta"].map((d) => /* @__PURE__ */ React.createElement("span", { key: d, className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(DiffDot, { d, s: 11 }), SE.DIFN[d])), ["open", "cond", "closed", "unknown"].map((s) => /* @__PURE__ */ React.createElement("span", { key: s, className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement("i", { className: "w-2.5 h-2.5 rounded-full", style: { background: ST[s].c } }), ST[s].t))), /* @__PURE__ */ React.createElement("p", { className: "px-2 pt-4 text-[10.5px] text-white/40 leading-snug" }, resort ? "Traçado das pistas esquemático, desenhado a partir do mapa oficial ilustrado." : "Relevo: modelo aproximado ancorado em altitudes reais (DEM oficial por integrar). Locais com coordenadas aproximadas."))), ctx.tms != null && !panel && !ctx.sel && /* @__PURE__ */ React.createElement(TimeBar, { ctx }), !ctx.sel && !panel && ctx.tms == null && /* @__PURE__ */ React.createElement("div", { className: "absolute left-0 right-0 bottom-0 z-20 pt-10 pb-3 px-3 pointer-events-none", style: { background: "linear-gradient(0deg,rgba(11,14,17,.7),transparent)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 overflow-x-auto scroll pointer-events-auto" }, resort ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { kind: "hot", onClick: () => ctx.startRide("lift", "L1"), className: "flex-none !h-11" }, "🚡 POV telecadeira"), ["L2", "L3", "L4"].map((k) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => ctx.startRide("lift", k), className: "flex-none !h-11 glass" }, k, " · ", LIFTS[k].w.split(" · ")[1].replace(" (Iniciação)", ""))), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.startRide("run", "torre"), className: "flex-none !h-11 glass" }, "⛷ Descer a Torre"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("ski"), className: "flex-none !h-11 glass" }, "📋 Centro de Ski"), W && /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.setOfficial(true), className: "flex-none !h-11 glass" }, "🗺 Mapa oficial"), [["base", "Base"], ["cume", "Cume"], ["geral", "Geral"]].map(([k, l]) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => w().preset(k), className: "flex-none !h-11 glass" }, l))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { kind: "hot", onClick: () => ctx.openTwin(null), className: "flex-none !h-11" }, /* @__PURE__ */ React.createElement("span", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(Ic, { n: "clock", s: 17 }), "Máquina do tempo")), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.go3d("resort"), className: "flex-none !h-11 glass" }, "⛷ Entrar na estância"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("horizon"), className: "flex-none !h-11 glass" }, "🔭 Horizonte 360"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("plan"), className: "flex-none !h-11 glass" }, "🧭 Planear o dia"), ["covilha", "seia", "manteigas", "guarda"].map((k) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => {
+  })))), /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pt-4 pb-1.5" }, "Luz do dia"), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-4 gap-1.5" }, TODS.map(([k, e, l]) => /* @__PURE__ */ React.createElement("button", { key: k, onClick: () => setTod(k), className: `h-10 rounded-2xl text-[12px] font-bold ${tod === k ? "bg-[#38BDF8] text-[#07131A]" : "bg-white/[.06] text-white/70"}` }, e, " ", l))), /* @__PURE__ */ React.createElement("div", { className: "mono text-[9.5px] uppercase tracking-[.18em] text-white/35 px-2 pt-4 pb-1.5" }, "Legenda"), /* @__PURE__ */ React.createElement("div", { className: "px-2 grid grid-cols-2 gap-y-2 text-[11.5px] text-white/75" }, ["verde", "azul", "vermelha", "preta"].map((d) => /* @__PURE__ */ React.createElement("span", { key: d, className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(DiffDot, { d, s: 11 }), SE.DIFN[d])), ["open", "cond", "closed", "unknown"].map((s) => /* @__PURE__ */ React.createElement("span", { key: s, className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement("i", { className: "w-2.5 h-2.5 rounded-full", style: { background: ST[s].c } }), ST[s].t))), /* @__PURE__ */ React.createElement("p", { className: "px-2 pt-4 text-[10.5px] text-white/40 leading-snug" }, resort ? "Traçado das pistas esquemático, desenhado a partir do mapa oficial ilustrado." : window.SERRA_DEM ? "Relevo: Terrain Tiles (SRTM, EU-DEM). Imagem: Sentinel-2 cloudless 2016 por EOX, CC BY 4.0, com dados Copernicus modificados. Traçado das estradas aproximado." : "Relevo: modelo aproximado ancorado em altitudes reais. Locais com coordenadas aproximadas."))), ctx.tms != null && !panel && !ctx.sel && /* @__PURE__ */ React.createElement(TimeBar, { ctx }), !ctx.sel && !panel && ctx.tms == null && /* @__PURE__ */ React.createElement("div", { className: "absolute left-0 right-0 bottom-0 z-20 pt-10 pb-3 px-3 pointer-events-none", style: { background: "linear-gradient(0deg,rgba(11,14,17,.7),transparent)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 overflow-x-auto scroll pointer-events-auto" }, resort ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { kind: "hot", onClick: () => ctx.startRide("lift", "L1"), className: "flex-none !h-11" }, "🚡 POV telecadeira"), ["L2", "L3", "L4"].map((k) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => ctx.startRide("lift", k), className: "flex-none !h-11 glass" }, k, " · ", LIFTS[k].w.split(" · ")[1].replace(" (Iniciação)", ""))), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.startRide("run", "torre"), className: "flex-none !h-11 glass" }, "⛷ Descer a Torre"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("ski"), className: "flex-none !h-11 glass" }, "📋 Centro de Ski"), W && /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.setOfficial(true), className: "flex-none !h-11 glass" }, "🗺 Mapa oficial"), [["base", "Base"], ["cume", "Cume"], ["geral", "Geral"]].map(([k, l]) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => w().preset(k), className: "flex-none !h-11 glass" }, l))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Btn, { kind: "hot", onClick: () => ctx.openTwin(null), className: "flex-none !h-11" }, /* @__PURE__ */ React.createElement("span", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(Ic, { n: "clock", s: 17 }), "Máquina do tempo")), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.go3d("resort"), className: "flex-none !h-11 glass" }, "⛷ Entrar na estância"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("horizon"), className: "flex-none !h-11 glass" }, "🔭 Horizonte 360"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => ctx.openPanel("plan"), className: "flex-none !h-11 glass" }, "🧭 Planear o dia"), ["covilha", "seia", "manteigas", "guarda"].map((k) => /* @__PURE__ */ React.createElement(Btn, { key: k, kind: "ghost", onClick: () => {
     ctx.setSel("g:" + k);
     actions.route(k, true);
   }, className: "flex-none !h-11 glass" }, "Rota · ", PL[k].name)))))), /* @__PURE__ */ React.createElement(Sheet, { ctx }), /* @__PURE__ */ React.createElement(RideHud, { ctx }));
@@ -1278,6 +1304,7 @@ function Operator({ ctx, onClose }) {
   const cyc = (s) => s === "open" ? "cond" : s === "cond" ? "closed" : "open";
   return /* @__PURE__ */ React.createElement(Panel, { kicker: "Equipa da estância", title: "Centro de operação", onClose }, /* @__PURE__ */ React.createElement("div", { className: "px-5 pb-16" }, /* @__PURE__ */ React.createElement(OpCenter, { ctx }), /* @__PURE__ */ React.createElement(H3, { k: "Estados", t: "Pistas e meios" }), /* @__PURE__ */ React.createElement("div", { className: "rounded-[22px] bg-[#151A21] border border-[#262F3A] divide-y divide-white/[.07]" }, Object.keys(LIFTS).map((k) => /* @__PURE__ */ React.createElement("div", { key: k, className: "flex items-center gap-3 px-4 py-3" }, /* @__PURE__ */ React.createElement("span", { className: "flex-1 text-[13.5px] font-semibold" }, LIFTS[k].w), /* @__PURE__ */ React.createElement("button", { onClick: () => setOv((o) => ({ ...o, ["l:" + k]: cyc(S.lifts[k]) })) }, /* @__PURE__ */ React.createElement(Badge, { st: S.lifts[k] })))), Object.keys(PISTAS).map((k) => /* @__PURE__ */ React.createElement("div", { key: k, className: "flex items-center gap-3 px-4 py-3" }, /* @__PURE__ */ React.createElement(DiffDot, { d: PISTAS[k].diff }), /* @__PURE__ */ React.createElement("span", { className: "flex-1 text-[13.5px] font-semibold" }, PISTAS[k].w), /* @__PURE__ */ React.createElement("button", { onClick: () => setOv((o) => ({ ...o, ["p:" + k]: cyc(S.pistas[k]) })) }, /* @__PURE__ */ React.createElement(Badge, { st: S.pistas[k] }))))), /* @__PURE__ */ React.createElement("button", { onClick: () => setOv({}), className: "mt-2 text-[12px] font-bold text-white/55" }, "Repor estados automáticos"), /* @__PURE__ */ React.createElement(H3, { k: "Comunicação", t: "Publicar alerta" }), /* @__PURE__ */ React.createElement("textarea", { value: txt, onChange: (e) => setTxt(e.target.value), rows: 3, placeholder: "Ex.: Telecadeira com abertura às 10:30 por gelo nos cabos.", className: "w-full rounded-2xl bg-white/[.06] border border-[#262F3A] p-3 text-[14px] text-white outline-none focus:border-[#38BDF8]" }), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mt-2" }, [["info", "Informação"], ["aviso", "Aviso"], ["perigo", "Perigo"]].map(([k, l]) => /* @__PURE__ */ React.createElement(Chip, { key: k, active: lvl === k, onClick: () => setLvl(k) }, l))), /* @__PURE__ */ React.createElement(Btn, { kind: "hot", className: "w-full mt-3", disabled: !txt.trim(), onClick: () => {
     ctx.setOpAlerts((a) => [{ id: "op" + Date.now(), t: txt.trim(), lvl, at: /* @__PURE__ */ new Date() }, ...a]);
+    ctx.net.put("dy", "_msg", { t: txt.trim(), lvl, at: Date.now() });
     setTxt("");
     ctx.actions.toast("Alerta publicado na app");
   } }, "Publicar"), /* @__PURE__ */ React.createElement("div", { className: "mt-3 flex flex-col gap-2" }, ctx.opAlerts.map((a) => /* @__PURE__ */ React.createElement("div", { key: a.id, className: "rounded-2xl bg-white/[.05] p-3 flex gap-3 items-start" }, /* @__PURE__ */ React.createElement("span", { className: "text-[12.5px] flex-1" }, a.t, /* @__PURE__ */ React.createElement("div", { className: "mono text-[10px] text-white/40 mt-1" }, a.lvl, " · ", hhmm(a.at))), /* @__PURE__ */ React.createElement("button", { onClick: () => ctx.setOpAlerts((x) => x.filter((y) => y.id !== a.id)), className: "text-white/50 text-sm" }, "✕")))), /* @__PURE__ */ React.createElement(OperatorExtras, { ctx })));
@@ -2173,6 +2200,7 @@ function App() {
   const [wxs, retryWx] = useWeather();
   const F = useForecast(), net = useNet();
   const resort = useMemo(() => ({ open: (net.dy._estado || {}).open === true ? true : void 0 }), [(net.dy._estado || {}).open]);
+  const [wReady, setWReady] = useState(false);
   const [tms, setTms] = useState(null);
   const [draft, setDraft] = useState(null);
   const [askText, setAskText] = useState("");
@@ -2482,7 +2510,7 @@ function App() {
       }
       setTimeout(async () => {
         const k = id.split(":")[0];
-        const w = worldRef.current;
+        const w = await world();
         if (k === "o" || k === "p" || k === "l") await go3dA("resort");
         else if (w && w.view !== "serra") await go3dA("serra");
         setSel(id);
@@ -2496,8 +2524,12 @@ function App() {
       }, 120);
     }
   };
+  const world = async () => {
+    for (let i = 0; i < 130 && !worldRef.current; i++) await new Promise((r) => setTimeout(r, 100));
+    return worldRef.current;
+  };
   const go3dA = async (mode) => {
-    const w = worldRef.current;
+    const w = await world();
     if (!w) return;
     if (mode === "resort" && w.view !== "resort") await w.enterResort();
     if (mode === "serra" && w.view !== "serra") await w.leaveResort();
@@ -2562,7 +2594,7 @@ function App() {
     if (mode === "ride") {
       setTab("mapa");
       setTimeout(async () => {
-        const w = worldRef.current;
+        const w = await world();
         if (!w) return;
         if (w.view !== "resort") await w.enterResort();
         startRide("lift", "L1");
@@ -2572,7 +2604,7 @@ function App() {
     setTab("mapa");
     setSel(null);
     setTimeout(async () => {
-      const w = worldRef.current;
+      const w = await world();
       if (!w) return;
       if (mode === "resort" && w.view !== "resort") await w.enterResort();
       if (mode === "serra" && w.view !== "serra") await w.leaveResort();
@@ -2670,8 +2702,65 @@ function App() {
     }
   }, [rules.length, F]);
   useEffect(() => {
-    if ((window.location.hash || "").toLowerCase() === "#operador") setTimeout(() => openPanel("op"), 2400);
+    const f = () => {
+      const h = (window.location.hash || "").slice(1);
+      if (h.toLowerCase() === "operador") openPanel("op");
+      else if (/^ligar-/i.test(h)) {
+        B.net.link(h.slice(6));
+        setToast({ m: "Telemóvel ligado à estância" });
+      }
+    };
+    const t = setTimeout(f, 2300);
+    window.addEventListener("hashchange", f);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("hashchange", f);
+    };
   }, []);
+  const isOp = panel === "op";
+  useEffect(() => {
+    if (isOp) return;
+    const sn = B.LS.g("seen", {});
+    let ch = false;
+    const say = (id, i, t, d, go) => {
+      ch = true;
+      sn[id] = 1;
+      setInbox((x) => [{ id, t, d, i, c: "comunicados", at: Date.now(), read: false, k: "live" }, ...x].slice(0, 40));
+      setToast({ m: i + " " + t, a: { l: "Ver", fn: go } });
+      buzz([40, 60, 40]);
+    };
+    const ids = new Set(tix.map((t) => t.bid));
+    ids.forEach((b) => {
+      const q = net.bk[b], dy = q && net.dy[q.d];
+      if (q && dy && dy.closed && !sn["f" + b + dy._t]) say("f" + b + dy._t, "⚠️", "Estância fechada " + dFull(B.fromIso(q.d)), "O teu passe voltou à carteira. Escolhe outro dia.", () => {
+        setPanel(null);
+        setTab("bilhetes");
+        setWalletJump(true);
+      });
+    });
+    const m = net.dy._msg;
+    if (m && m.t && Date.now() - m.at < 36e5 && !sn["m" + m.at]) say("m" + m.at, m.lvl === "perigo" ? "⛔" : m.lvl === "aviso" ? "⚠️" : "ℹ️", m.t, "Aviso da equipa da estância às " + hhmm(m.at) + ".", () => openPanel("inbox"));
+    if (ch) B.LS.s("seen", sn);
+  }, [net.v, tix.length, isOp]);
+  const gen = useRef(net.gen);
+  useEffect(() => {
+    if (gen.current !== net.gen) {
+      gen.current = net.gen;
+      setTix(() => []);
+    }
+  }, [net.v]);
+  window.E360 = { ask: openAsk, book: startBook, tab: (k) => {
+    setPanel(null);
+    setTab(k);
+  }, passes: () => {
+    setPanel(null);
+    setTab("bilhetes");
+    setWalletJump(true);
+  }, twin: (ms) => openTwin(ms), panel: openPanel, home: () => {
+    setPanel(null);
+    if (tms != null) closeTwin();
+    setTab("inicio");
+  } };
   const setExp = (id, on) => setCart((c) => ({ ...c, exps: { ...c.exps, [id]: on ? 1 : 0 } }));
   const cartApply = (id) => {
     if (id === "early") {
@@ -2747,7 +2836,7 @@ function App() {
   const openRoute = (k) => {
     setTab("mapa");
     setTimeout(async () => {
-      const w = worldRef.current;
+      const w = await world();
       if (!w) return;
       if (w.view !== "serra") await w.leaveResort();
       w.showRoute(k);
@@ -2950,6 +3039,8 @@ function App() {
     F,
     net,
     resort,
+    wReady,
+    setWReady,
     tms,
     setTms,
     openTwin,
