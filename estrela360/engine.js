@@ -150,8 +150,8 @@ float hg(vec2 p){float r=1.-abs(2.*n2(p*.42+11.)-1.);float r2=1.-abs(2.*n2(p*1.0
  tw=mix(tw,vec3(.90,.94,1.)*(.93+.12*nf),s);`+(DEM?`
  highp vec2 q0=(vM-uM0.zw)*uM0.xy,q1=(vM-uM1.zw)*uM1.xy;vec3 b0=mix(vec3(.25,.28,.19),vec3(.42,.40,.35),smoothstep(700.,1700.,vAlt));vec3 t0=texture2D(uS0,q0).rgb;float k0=uOn.x*step(.012,t0.r+t0.g+t0.b);vec3 st=mix(b0,t0,k0);
  vec3 t1=texture2D(uS1,q1).rgb;vec2 e1=smoothstep(0.,.06,q1)*(1.-smoothstep(.94,1.,q1));st=mix(st,t1,uOn.y*e1.x*e1.y*step(.012,t1.r+t1.g+t1.b));
- float lu=dot(st,vec3(.3,.59,.11));st=mix(vec3(lu),st,1.18);st=pow(max(st,0.),vec3(.82))*1.22;st*=.9+.2*nf;
- float ss=smoothstep(-70.,130.,vAlt-uSL+(nz-.5)*330.+(nf-.5)*190.)*(1.-smoothstep(.34,.68,sl)*.75)*uSn;st=mix(st,vec3(.91,.95,1.)*(.92+.13*nf),ss);
+ float lu=dot(st,vec3(.3,.59,.11));st=mix(vec3(lu),st,.96);st=pow(max(st,0.),vec3(.88))*mix(.98,1.12,uTw);st*=.92+.16*nf;
+ float ss=smoothstep(-70.,130.,vAlt-uSL+(nz-.5)*330.+(nf-.5)*190.)*(1.-smoothstep(.34,.68,sl)*.75)*uSn;st=mix(st,vec3(.91,.95,1.)*(.92+.13*nf)*mix(.8,1.,uTw),ss);
  diffuseColor.rgb=mix(st,diffuseColor.rgb*dt,uHy);}`:`diffuseColor.rgb=mix(c,tw,uTw);}`)+`
 if(uC>0.5){float f=vAlt/100.0;float w=max(fwidth(f),1e-4);float l=1.0-smoothstep(0.0,w*1.4,abs(fract(f+0.5)-0.5));float f5=vAlt/500.0;float w5=max(fwidth(f5),1e-4);float l5=1.0-smoothstep(0.0,w5*2.0,abs(fract(f5+0.5)-0.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.07,0.06,0.05),max(l*0.42,l5*0.8));}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {float hi=smoothstep(600.,1500.,vAlt);float e=.09;vec2 g2=vec2(hg(vXZ+vec2(e,0.)),hg(vXZ+vec2(0.,e)))-hg(vXZ);g2/=e;vec3 wn=normalize(vN0+vec3(-g2.x,0.,-g2.y)*(`+(DEM?'.05+.12*hi':'.10+.36*hi')+`));normal=normalize(mat3(viewMatrix)*wn);}`);};
@@ -237,7 +237,7 @@ void main(){vec2 p=w.xz*.045+vec2(t*.02,t*.008);float d=n(p)*.5+n(p*2.3+4.)*.28+
   const sunO=orb(0xffe2ad),moonO=orb(0xdfe8ff);
   function setTwin(o,sunDir,moonDir){const sw=!!o!==!!tw;tw=o;snowU();if(sw){Object.values(poiGroups).forEach(g=>{g.userData.t=g.visible;});groups.stays.visible=!o;}
     floor.visible=!o;labels['g:estancia'].hide=!!o;glows.forEach(g=>{g.visible=!!o&&o.light<.45;g.material.opacity=o?(1-o.light/.45)*.75*(1-.6*o.inC):0;});fx.visible=!!o;uTw.value=o?1:0;if(sw){geo.attributes.color.array.set(o?colS:(hypOn?colH:(winS?colW:colS)));geo.attributes.color.needsUpdate=true;}
-    clouds.forEach((c,i)=>{const cc=o?o.cc/100:0;c.sp.visible=!o||i<Math.round(cc*clouds.length+.2);c.sp.material.opacity=o?.2+.5*cc:(winS?.5:.38);c.sp.material.color.setScalar(o?(1-.35*cc)*(.35+.65*o.light):1);c.sp.position.y=(o?44:32)+(i%7)*1.6;});
+    clouds.forEach((c,i)=>{const cc=o?o.cc/100:0;c.sp.visible=!o||i<Math.round(cc*clouds.length+.2);c.sp.material.opacity=o?.2+.5*cc:(DEM?.16:winS?.5:.38);c.sp.material.color.setScalar(o?(1-.35*cc)*(.35+.65*o.light):1);c.sp.position.y=(o?44:32)+(i%7)*1.6;});
     if(!o)return;uSL.value=o.line;seaU.op.value=o.sea;seaU.col.value.copy(o.seaCol);const y=(o.seaAlt-A0)*VS2;seaL.forEach((q,i)=>{q.position.y=y-2.6+i*1.15;q.visible=o.sea>.03;});
     flk.visible=o.sn>.02||o.rain>.1;flk.material.size=o.sn>.02?.8:.35;fg.setDrawRange(0,Math.round(FN*clamp(.25+(o.sn+o.rain)*.6,0,1)));stars.material.opacity=o.stars;stars.visible=o.stars>.02;
     sunO.visible=sunDir.y>-.06&&o.cc<96;sunO.position.copy(sunDir).multiplyScalar(1150);sunO.scale.setScalar(230);moonO.visible=moonDir.y>-.03&&o.light<.6&&o.cc<96;moonO.position.copy(moonDir).multiplyScalar(1150);moonO.scale.setScalar(150);}
@@ -280,7 +280,7 @@ void main(){vec2 p=w.xz*.045+vec2(t*.02,t*.008);float d=n(p)*.5+n(p*2.3+4.)*.28+
     onTod(P){windows.forEach(m=>m.color.set(P.night>.5?0xffd479:P.night>0?0xc9a860:0x6a5d44));
       carMesh.visible=true;},
     setSeason(winter){winS=winter;snowU();geo.attributes.color.array.set(hypOn?colH:(winter?colW:colS));geo.attributes.color.needsUpdate=true;rockNone();
-      floor.material.color.set(winter?0x0a111d:0x5d8cb8);clouds.forEach(c=>c.sp.material.opacity=winter?.5:.38);},
+      floor.material.color.set(winter?0x0a111d:0x5d8cb8);clouds.forEach(c=>c.sp.material.opacity=DEM?.16:winter?.5:.38);},
     setLayers(l){groups.roads.visible=!!l.roads;groups.towns.visible=!!l.towns;groups.stays.visible=!!l.stays;groups.nature.visible=!!l.nature;groups.clouds.visible=!!l.clouds;},
     showRoute,
     update(dt,t,ctx){
@@ -513,7 +513,7 @@ window.createWorld=function(container,o){
       s.sun.color.set(day?0xfff4e0:0x9fb8ff).lerp(cB.set(0xff9a55),day?low*.8:0);s.sun.intensity=day?(1.15*smooth(-3,10,o.el)+.1)*(1-.72*o.cc/100)*(1-.6*o.inC):.12+.34*ml;s.sun.position.copy(day?sd:md).multiplyScalar(160);if(s.sun.position.y<12)s.sun.position.y=12;
       s.night=1-li;if(s.onTod)s.onTod({night:o.el<-3?1:o.el<4?.3:0},season);});
     S.resort.setTwin(o);S.serra.setTwin({...o,light:li,stars:smooth(-6,-13,o.el)*(1-smooth(15,80,o.cc))*(1-.55*ml),seaCol:sea,hz:hz.clone().multiplyScalar(k0)},sd,md);}
-  function applyAll(){if(twin){applyTwin();return;}S.serra.fog.near=window.SERRA_DEM?230:430;S.serra.fog.far=window.SERRA_DEM?640:1150;S.resort.fog.near=240;S.resort.fog.far=640;['serra','resort'].forEach(k=>applyTod(S[k],season,tod));setBg();}
+  function applyAll(){if(twin){applyTwin();return;}S.serra.fog.near=window.SERRA_DEM?300:430;S.serra.fog.far=window.SERRA_DEM?820:1150;S.resort.fog.near=240;S.resort.fog.far=640;['serra','resort'].forEach(k=>applyTod(S[k],season,tod));setBg();}
   function groundY(){const s=S[view];return view==='serra'?s.yK(cam().cur.tx/s.U,cam().cur.tz/s.U)+2:yR(cam().cur.tx,cam().cur.tz)+4;}
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});
