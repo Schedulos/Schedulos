@@ -19,7 +19,8 @@ const S=[['Pergunta','O cliente escreve o que quer. A app dá a hora de saída, 
 ['Reserva','Marca tudo num ecrã, sem email nem telefone. As aulas ficam separadas pelas regras da escola.',async()=>{const B=BR();A().book({d:B.iso(day()),P:B.people({ad:2,kids:[6,9],adAges:[],first:true,aula:true})});}],
 ['Chega à estância','Carrega em Reservar no telemóvel. A lotação, o material e as aulas aparecem neste painel.',async()=>{const q=[...a.contentDocument.querySelectorAll('button')].filter(x=>x.textContent.trim()==='Reservar').pop();if(q)q.click();await wait(500);const d=last();if(d)show(d);}],
 ['O vento fecha o dia','A equipa fecha o dia com um toque. O telemóvel avisa e o passe volta à carteira.',async()=>{const d=last();if(!d){say.textContent='Faz primeiro uma reserva.';return;}BR().net.put('dy',d,{closed:true,why:'Vento',at:Date.now()});show(d);await wait(1500);A().passes();}],
-['A serra em 3D','A previsão deixa de ser uma tabela: vê-se na serra, hora a hora.',async()=>{A().twin(null);}]];
+['A serra em 3D','A previsão deixa de ser uma tabela: vê-se na serra, hora a hora.',async()=>{A().twin(null);}],
+['A estrada','Gelo e neve previstos por altitude nas três subidas. Depois sobe-se em 3D até à Torre.',async r=>{A().climb(0);await wait(4200);if(r!==run)return;A().climb(1);}]];
 S.forEach(([n,t,f],i)=>{const e=document.createElement('button');e.textContent=n;e.onclick=()=>{if(!A()||!BR())return;run++;[...st.children].forEach(x=>x.removeAttribute('aria-current'));e.setAttribute('aria-current','step');say.textContent=t;f(run);};st.append(e);});
 document.getElementById('rs').onclick=()=>{run++;BR().net.wipe();A().home();b.contentDocument.querySelector('.panel-in .scroll').scrollTo({top:0,behavior:'smooth'});[...st.children].forEach(x=>x.removeAttribute('aria-current'));say.textContent='Carrega num passo. Tudo o que acontece à esquerda chega aqui na hora.';};}
 </script></body></html>

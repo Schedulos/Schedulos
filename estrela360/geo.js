@@ -49,31 +49,31 @@ const CATS={
 const P=(id,n,cat,lon,lat,o)=>Object.assign({id,n,cat,lon,lat,q:'aprox',upd:UPD,src:['edit']},o||{});
 const POIS=[
   /* natureza */
-  P('lagoa_comprida','Lagoa Comprida','lagoa',-7.6430,40.3605,{alt:1600,ph:'lagoa',cr:'locationscout.net · Rui Fonseca',d:'Uma das maiores lagoas da serra: uma albufeira com barragem junto à EN339, entre a Torre e o Sabugueiro. É o ponto de partida do trilho do Covão dos Conchos.',acc:'EN339 · estacionamento junto à barragem',src:['vaga','edit']}),
-  P('covao_conchos','Covão dos Conchos','geossitio',-7.6250,40.3770,{ph:'conchos',cr:'centerofportugal.com',d:'Lagoa acima dos 1.500 m com um sumidouro circular em forma de funil que conduz a água por um túnel em direção à Lagoa Comprida.',acc:'Só a pé · cerca de 5 km (cada sentido) desde a Lagoa Comprida',src:['vaga','edit']}),
-  P('covao_ametade','Covão d’Ametade','natureza',-7.5880,40.3290,{ph:'ametade',cr:'aldeiasdemontanha.pt',d:'Clareira de bétulas no início do vale glaciar do Zêzere, aos pés do Cântaro Magro. Ponto de partida da Rota do Maciço Central (PR5 Manteigas).',acc:'EN338 (Manteigas – Torre)',src:['vaga','edit']}),
-  P('poco_inferno','Poço do Inferno','cascata',-7.5160,40.3760,{ph:'inferno',cr:'vortexmag.net',d:'Cascata na Ribeira de Leandres, perto de Manteigas, rodeada de castanheiros, freixos e carvalhos. Faz parte das Rotas do Javali e do Poço do Inferno.',acc:'Estrada a partir de Manteigas · percurso pedestre',src:['vaga']}),
+  P('lagoa_comprida','Lagoa Comprida','lagoa',-7.6454,40.3615,{alt:1600,ph:'lagoa',cr:'locationscout.net · Rui Fonseca',d:'Uma das maiores lagoas da serra: uma albufeira com barragem junto à EN339, entre a Torre e o Sabugueiro. É o ponto de partida do trilho do Covão dos Conchos.',acc:'EN339 · estacionamento junto à barragem',src:['vaga','edit']}),
+  P('covao_conchos','Covão dos Conchos','geossitio',-7.6099,40.364,{ph:'conchos',cr:'centerofportugal.com',d:'Lagoa acima dos 1.500 m com um sumidouro circular em forma de funil que conduz a água por um túnel em direção à Lagoa Comprida.',acc:'Só a pé · cerca de 5 km (cada sentido) desde a Lagoa Comprida',src:['vaga','edit']}),
+  P('covao_ametade','Covão d’Ametade','natureza',-7.5887,40.3289,{ph:'ametade',cr:'aldeiasdemontanha.pt',d:'Clareira de bétulas no início do vale glaciar do Zêzere, aos pés do Cântaro Magro. Ponto de partida da Rota do Maciço Central (PR5 Manteigas).',acc:'EN338 (Manteigas – Torre)',src:['vaga','edit']}),
+  P('poco_inferno','Poço do Inferno','cascata',-7.5165,40.3725,{ph:'inferno',cr:'vortexmag.net',d:'Cascata na Ribeira de Leandres, perto de Manteigas, rodeada de castanheiros, freixos e carvalhos. Faz parte das Rotas do Javali e do Poço do Inferno.',acc:'Estrada a partir de Manteigas · percurso pedestre',src:['vaga']}),
   P('vale_zezere','Vale Glaciário do Zêzere','geossitio',-7.5600,40.3700,{d:'Vale em U esculpido pelos glaciares entre a zona dos Cântaros e Manteigas. Percorrido pela Rota do Vale Glaciar (PR6).',acc:'EN338 atravessa o vale',src:['vaga','vp']}),
   P('vale_loriga','Vale Glaciário de Loriga','geossitio',-7.6550,40.3330,{d:'Vale glaciar que desce do planalto superior até à vila de Loriga, com os covões do Boleiro, do Meio, da Nave e da Areia.',acc:'Rota da Garganta de Loriga (difícil)',src:['vaga']}),
-  P('cantaros','Cântaros (Magro, Gordo e Raso)','geossitio',-7.6020,40.3370,{alt:1928,d:'Cumes graníticos que fecham a cabeceira do vale do Zêzere. As paredes do Cântaro Magro veem-se de Covão d’Ametade.',acc:'Rota do Maciço Central',src:['vaga']}),
-  P('vale_rossim','Vale do Rossim','praia',-7.6040,40.4040,{d:'Albufeira de altitude com praia fluvial, perto das Penhas Douradas. Início do trilho até à Nave da Mestra.',acc:'EN232 · Penhas Douradas',src:['vaga']}),
+  P('cantaros','Cântaros (Magro, Gordo e Raso)','geossitio',-7.5987,40.3318,{alt:1928,d:'Cumes graníticos que fecham a cabeceira do vale do Zêzere. As paredes do Cântaro Magro veem-se de Covão d’Ametade.',acc:'Rota do Maciço Central',src:['vaga']}),
+  P('vale_rossim','Vale do Rossim','praia',-7.5883,40.4021,{d:'Albufeira de altitude com praia fluvial, perto das Penhas Douradas. Início do trilho até à Nave da Mestra.',acc:'EN232 · Penhas Douradas',src:['vaga']}),
   P('mondego','Nascente do Mondego (Mondeguinho)','natureza',-7.5770,40.4250,{d:'Zona da nascente do rio Mondego, o maior rio que corre só em território português.',acc:'Estrada Gouveia – Penhas Douradas',src:['guia','edit']}),
   P('nasc_zezere','Nascente do Zêzere','natureza',-7.6000,40.3260,{d:'O Zêzere nasce junto aos Cântaros e desce pelo vale glaciar até Manteigas.',acc:'Zona dos Cântaros · a pé',src:['guia','edit']}),
-  P('cabeca_velha','Cabeça da Velha','geossitio',-7.6880,40.4000,{d:'Formação granítica na Mata da Senhora do Desterro (Seia), com um percurso pedestre fácil de cerca de 2,2 km.',src:['geo']}),
-  P('fragao_corvo','Miradouro do Fragão do Corvo','miradouro',-7.5680,40.4100,{d:'Miradouro nas Penhas Douradas sobre o vale de Manteigas. Percurso fácil de cerca de 1,8 km até à Casa Jones.',src:['geo']}),
+  P('cabeca_velha','Cabeça da Velha','geossitio',-7.6989,40.398,{d:'Formação granítica na Mata da Senhora do Desterro (Seia), com um percurso pedestre fácil de cerca de 2,2 km.',src:['geo']}),
+  P('fragao_corvo','Miradouro do Fragão do Corvo','miradouro',-7.5616,40.4059,{d:'Miradouro nas Penhas Douradas sobre o vale de Manteigas. Percurso fácil de cerca de 1,8 km até à Casa Jones.',src:['geo']}),
   P('praia_loriga','Praia fluvial de Loriga','praia',-7.6900,40.3180,{d:'Praia fluvial na vila de Loriga, entre socalcos.',src:['edit']}),
   P('relva_reboleira','Praia fluvial da Relva da Reboleira','praia',-7.5160,40.4190,{d:'Praia fluvial junto à aldeia de Sameiro, no concelho de Manteigas.',src:['geo']}),
   P('caldeirao','Cascata do Caldeirão','cascata',-7.3560,40.5280,{d:'Cascata no percurso dos Passadiços do Mondego, entre a aldeia de Videmonte e a barragem do Caldeirão.',src:['vaga']}),
   P('canica','Cascatas da Caniça','cascata',-7.6640,40.3920,{d:'Quedas de água na Rota da Caniça (PR10 Seia), perto de Lapa dos Dinheiros, junto à formação Cornos do Diabo.',src:['vaga']}),
   /* aldeias */
-  P('loriga','Loriga','aldeia',-7.6910,40.3210,{alt:770,d:'Vila de socalcos aos pés do vale glaciar de Loriga, com praia fluvial.',src:['vaga','edit']}),
+  P('loriga','Loriga','aldeia',-7.6903,40.3247,{alt:770,d:'Vila de socalcos aos pés do vale glaciar de Loriga, com praia fluvial.',src:['vaga','edit']}),
   P('linhares','Linhares da Beira','aldeia',-7.4610,40.5410,{d:'Aldeia Histórica com castelo medieval, conhecida também pelo voo livre em parapente.',src:['edit']}),
-  P('folgosinho','Folgosinho','aldeia',-7.5230,40.5060,{d:'Aldeia de montanha do concelho de Gouveia, com um pequeno castelo sobre um penedo.',src:['edit']}),
-  P('alvoco','Alvoco da Serra','aldeia',-7.6800,40.2950,{d:'Aldeia de montanha do concelho de Seia, no vale da ribeira de Alvoco.',src:['edit']}),
-  P('vide','Vide','aldeia',-7.7880,40.2820,{d:'Aldeia no sul do concelho de Seia, na encosta sudoeste da serra.',src:['edit']}),
+  P('folgosinho','Folgosinho','aldeia',-7.5134,40.5106,{d:'Aldeia de montanha do concelho de Gouveia, com um pequeno castelo sobre um penedo.',src:['edit']}),
+  P('alvoco','Alvoco da Serra','aldeia',-7.6695,40.2955,{d:'Aldeia de montanha do concelho de Seia, no vale da ribeira de Alvoco.',src:['edit']}),
+  P('vide','Vide','aldeia',-7.784,40.2954,{d:'Aldeia no sul do concelho de Seia, na encosta sudoeste da serra.',src:['edit']}),
   P('sameiro','Sameiro','aldeia',-7.5130,40.4180,{d:'Aldeia do concelho de Manteigas, junto à praia fluvial da Relva da Reboleira.',src:['geo']}),
-  P('valezim','Valezim','aldeia',-7.7330,40.3700,{d:'Aldeia do concelho de Seia, na encosta ocidental da serra.',src:['edit']}),
-  P('cabeca','Cabeça','aldeia',-7.7210,40.3000,{d:'Aldeia de montanha do concelho de Seia e ponto de partida da Rota da Levada até Loriga.',src:['vaga']}),
+  P('valezim','Valezim','aldeia',-7.72,40.3593,{d:'Aldeia do concelho de Seia, na encosta ocidental da serra.',src:['edit']}),
+  P('cabeca','Cabeça','aldeia',-7.7356,40.3188,{d:'Aldeia de montanha do concelho de Seia e ponto de partida da Rota da Levada até Loriga.',src:['vaga']}),
   P('lapa','Lapa dos Dinheiros','aldeia',-7.6630,40.3880,{d:'Aldeia do concelho de Seia e ponto de partida da Rota da Caniça (PR10).',src:['vaga']}),
   /* cultura e produtos */
   P('museu_pao','Museu do Pão','cultura',-7.7010,40.4240,{d:'Museu dedicado ao ciclo do pão, em Seia.',src:['guia','vp']}),
@@ -82,10 +82,10 @@ const POIS=[
   P('ecola','Ecolã — lanifícios','cultura',-7.5410,40.3990,{d:'Fábrica de lanifícios em Manteigas com visitas guiadas, referida nos percursos pedagógicos do Geopark.',src:['geo']}),
   P('bancas_torre','Bancas de produtos regionais na Torre','produtos',-7.6110,40.3222,{d:'Bancas no cume com queijo da serra, enchidos e sandes de presunto com queijo.',src:['timeout']}),
   /* comer e dormir (verificados) */
-  P('varanda','Varanda da Estrela','comer',-7.5630,40.3185,{d:'Restaurante de cozinha regional nas Penhas da Saúde: queijo da serra, javali e arroz em tachos de barro.',addr:'R. Nave da Areia 5, Penhas da Saúde',tel:'+351963447873',telS:'963 447 873',web:'https://www.varandadaestrela.pt',ph:'restaur',phNote:'Foto ilustrativa',src:['varanda','lp']}),
-  P('rest_cpd','Restaurante da Casa das Penhas Douradas','comer',-7.5880,40.4052,{d:'Restaurante do hotel Casa das Penhas Douradas, de linha contemporânea.',src:['lp']}),
-  P('casa_pd','Casa das Penhas Douradas — Design Hotel & Spa','dormir',-7.5890,40.4045,{d:'Hotel de design com spa nas Penhas Douradas (Manteigas).',addr:'Penhas Douradas, 6260-200 Manteigas',src:['timeout']}),
-  P('chalets','Chalés de montanha das Penhas da Saúde','dormir',-7.5610,40.3210,{d:'Chalés de madeira nas Penhas da Saúde, a cerca de 10 minutos da estância.',ph:'chalet',src:['wiki']}),
+  P('varanda','Varanda da Estrela','comer',-7.5505,40.3092,{d:'Restaurante de cozinha regional nas Penhas da Saúde: queijo da serra, javali e arroz em tachos de barro.',addr:'R. Nave da Areia 5, Penhas da Saúde',tel:'+351963447873',telS:'963 447 873',web:'https://www.varandadaestrela.pt',ph:'restaur',phNote:'Foto ilustrativa',src:['varanda','lp']}),
+  P('rest_cpd','Restaurante da Casa das Penhas Douradas','comer',-7.565,40.408,{d:'Restaurante do hotel Casa das Penhas Douradas, de linha contemporânea.',src:['lp']}),
+  P('casa_pd','Casa das Penhas Douradas — Design Hotel & Spa','dormir',-7.5648,40.4078,{d:'Hotel de design com spa nas Penhas Douradas (Manteigas).',addr:'Penhas Douradas, 6260-200 Manteigas',src:['timeout']}),
+  P('chalets','Chalés de montanha das Penhas da Saúde','dormir',-7.552,40.3105,{d:'Chalés de madeira nas Penhas da Saúde, a cerca de 10 minutos da estância.',ph:'chalet',src:['wiki']}),
   /* mobilidade e emergência */
   P('park_torre','Estacionamento da Torre','parque',-7.6105,40.3228,{alt:1993,ph:'torrecume',cr:'getyourguide.com',d:'Estacionamento no cume, junto às cúpulas. Em dias de neve pode encher cedo.',src:['edit']}),
   P('park_est','Estacionamentos da estância (P1 e P2)','parque',-7.6085,40.3240,{d:'Parques assinalados no mapa oficial da estância, com acesso pela estrada da Torre.',src:['mapa']}),
@@ -98,16 +98,16 @@ const POIS=[
 const TRAILS=[
   {id:'javali',n:'Rotas do Javali e do Poço do Inferno',start:'Manteigas',lon:-7.5380,lat:40.4000,km:14,dur:'Poço do Inferno: ~2 h',dif:'Moderada',circ:'Circular',gain:null,hi:'Florestas de castanheiros, freixos e carvalhos; cascatas da Ribeira de Leandres; Poço do Inferno; vista sobre Manteigas.',note:'14 km no total (Javali 11,5 km + Poço do Inferno 2,5 km).',ph:'inferno',season:'all',src:['vaga']},
   {id:'pr6',n:'Rota do Vale Glaciar (PR6 Manteigas)',start:'Manteigas → Torre',lon:-7.5390,lat:40.3990,km:17,dur:null,dif:'Moderada',circ:'Linear',gain:null,hi:'Pastagens do vale glaciar, Covão d’Ametade, Cântaro Magro e Gordo, Covão Cimeiro, rio Zêzere.',season:'all',src:['vaga']},
-  {id:'pr5',n:'Rota do Maciço Central (PR5 Manteigas)',start:'Covão d’Ametade',lon:-7.5880,lat:40.3290,km:12,dur:'~9 h',dif:'Difícil',circ:'Circular',gain:450,hi:'Cântaros Magro, Gordo e Raso; Lagoa dos Cântaros; Lagoa da Paixão; Salgadeiras; sempre acima dos 1.400 m.',note:'Sentido horário recomendado.',ph:'ametade',season:'verao',src:['vaga']},
+  {id:'pr5',n:'Rota do Maciço Central (PR5 Manteigas)',start:'Covão d’Ametade',lon:-7.5887,lat:40.3289,km:12,dur:'~9 h',dif:'Difícil',circ:'Circular',gain:450,hi:'Cântaros Magro, Gordo e Raso; Lagoa dos Cântaros; Lagoa da Paixão; Salgadeiras; sempre acima dos 1.400 m.',note:'Sentido horário recomendado.',ph:'ametade',season:'verao',src:['vaga']},
   {id:'pr13',n:'Rota das Faias (PR13 Manteigas)',start:'Cruz das Jugadas (~7 km de Manteigas)',lon:-7.5180,lat:40.3900,km:5.5,dur:null,dif:'Fácil/Moderada',circ:'Circular',gain:null,hi:'Faial com cores de outono (melhor em novembro); vistas para o vale do Zêzere, Torre e Penhas Douradas.',season:'all',src:['vaga']},
-  {id:'levada',n:'Rota da Levada (Cabeça – Loriga)',start:'Aldeia de Cabeça',lon:-7.7210,lat:40.3000,km:16,dur:null,dif:'Moderada',circ:'Circular',gain:null,hi:'Vale da ribeira de Loriga, moinhos, socalcos, cascata do Poço da Broca de Serapitel, marmitas de gigante.',note:'O regresso por estrada não está sinalizado; há um atalho de ~8 km com regresso de táxi.',season:'all',src:['vaga']},
-  {id:'conchos',n:'Trilho do Covão dos Conchos',start:'Lagoa Comprida',lon:-7.6430,lat:40.3605,km:10,dur:null,dif:'Fácil',circ:'Ida e volta',gain:null,hi:'Covão dos Conchos acima dos 1.500 m e paisagem de alta montanha.',note:'5 km em cada sentido.',ph:'conchos',season:'verao',src:['vaga']},
-  {id:'rossim',n:'Vale do Rossim – Nave da Mestra',start:'Praia fluvial do Vale do Rossim',lon:-7.6040,lat:40.4040,km:14,dur:null,dif:'Moderada',circ:'Circular',gain:null,hi:'Margem da albufeira, Vale das Éguas, fenda da Talisca da Mestra, penedo da Nave da Mestra, Casa do Juiz.',note:'Acima dos 1.500 m e sem sinalização.',season:'verao',src:['vaga']},
-  {id:'loriga',n:'Rota da Garganta de Loriga',start:'Salgadeiras / Loriga (EN338 km 27)',lon:-7.6900,lat:40.3220,km:9,dur:null,dif:'Difícil',circ:'Linear',gain:null,hi:'Vale glaciar de Loriga, covões do Boleiro, do Meio, da Nave e da Areia, barragem do Covão do Meio.',note:'A fonte desaconselha de novembro a abril sem experiência de alta montanha.',season:'verao',winterWarn:true,src:['vaga']},
+  {id:'levada',n:'Rota da Levada (Cabeça – Loriga)',start:'Aldeia de Cabeça',lon:-7.7356,lat:40.3188,km:16,dur:null,dif:'Moderada',circ:'Circular',gain:null,hi:'Vale da ribeira de Loriga, moinhos, socalcos, cascata do Poço da Broca de Serapitel, marmitas de gigante.',note:'O regresso por estrada não está sinalizado; há um atalho de ~8 km com regresso de táxi.',season:'all',src:['vaga']},
+  {id:'conchos',n:'Trilho do Covão dos Conchos',start:'Lagoa Comprida',lon:-7.6454,lat:40.367,km:10,dur:null,dif:'Fácil',circ:'Ida e volta',gain:null,hi:'Covão dos Conchos acima dos 1.500 m e paisagem de alta montanha.',note:'5 km em cada sentido.',ph:'conchos',season:'verao',src:['vaga']},
+  {id:'rossim',n:'Vale do Rossim – Nave da Mestra',start:'Praia fluvial do Vale do Rossim',lon:-7.5883,lat:40.4021,km:14,dur:null,dif:'Moderada',circ:'Circular',gain:null,hi:'Margem da albufeira, Vale das Éguas, fenda da Talisca da Mestra, penedo da Nave da Mestra, Casa do Juiz.',note:'Acima dos 1.500 m e sem sinalização.',season:'verao',src:['vaga']},
+  {id:'loriga',n:'Rota da Garganta de Loriga',start:'Salgadeiras / Loriga (EN338 km 27)',lon:-7.6903,lat:40.3247,km:9,dur:null,dif:'Difícil',circ:'Linear',gain:null,hi:'Vale glaciar de Loriga, covões do Boleiro, do Meio, da Nave e da Areia, barragem do Covão do Meio.',note:'A fonte desaconselha de novembro a abril sem experiência de alta montanha.',season:'verao',winterWarn:true,src:['vaga']},
   {id:'mondego',n:'Passadiços do Mondego',start:'Videmonte / Barragem do Caldeirão',lon:-7.3950,lat:40.4990,km:12,dur:null,dif:'Moderada',circ:'Linear',gain:null,hi:'Vale do Mondego, geossítios, ruínas de moinhos e fábricas de lã, três pontes suspensas, Cascata do Caldeirão.',note:'12 km por sentido (24 km ida e volta).',season:'all',src:['vaga']},
   {id:'pr10',n:'Rota da Caniça (PR10 Seia)',start:'Igreja Matriz, Lapa dos Dinheiros',lon:-7.6630,lat:40.3880,km:7,dur:null,dif:'Moderada',circ:'Circular',gain:null,hi:'Souto da Lapa (carvalhal centenário), cascatas da Caniça, Cornos do Diabo, Buraco do Sumo.',season:'all',src:['vaga']},
-  {id:'corvo',n:'Fragão do Corvo – Casa Jones',start:'Penhas Douradas',lon:-7.5680,lat:40.4100,km:1.8,dur:null,dif:'Fácil/Moderada',circ:'Linear',gain:null,hi:'Miradouro sobre o vale de Manteigas.',season:'all',src:['geo']},
-  {id:'desterro',n:'Mata da Senhora do Desterro – Cabeça da Velha',start:'Senhora do Desterro (Seia)',lon:-7.6880,lat:40.4000,km:2.2,dur:null,dif:'Fácil',circ:'—',gain:null,hi:'Geossítio da Cabeça da Velha.',season:'all',src:['geo']}
+  {id:'corvo',n:'Fragão do Corvo – Casa Jones',start:'Penhas Douradas',lon:-7.5616,lat:40.4059,km:1.8,dur:null,dif:'Fácil/Moderada',circ:'Linear',gain:null,hi:'Miradouro sobre o vale de Manteigas.',season:'all',src:['geo']},
+  {id:'desterro',n:'Mata da Senhora do Desterro – Cabeça da Velha',start:'Senhora do Desterro (Seia)',lon:-7.6989,lat:40.398,km:2.2,dur:null,dif:'Fácil',circ:'—',gain:null,hi:'Geossítio da Cabeça da Velha.',season:'all',src:['geo']}
 ];
 /* estância — valores de referência do operador (não são estado operacional) */
 const SKI={
@@ -141,7 +141,7 @@ const ROAD_SEGS=[
   {id:'lor_torre',n:'Loriga → planalto',via:'estrada de montanha',high:1},
   {id:'gou_pd',n:'Gouveia → Penhas Douradas',via:'EN232'}
 ];
-const WX_LOC=[['torre','Torre',40.3217,-7.6122,1993],['estancia','Estância (base)',40.3236,-7.6080,1851],['penhas','Penhas da Saúde',40.3197,-7.5650,1500],['manteigas','Manteigas',40.4010,-7.5380,750],['seia','Seia',40.4180,-7.7010,530],['covilha','Covilhã',40.2810,-7.5040,700]];
+const WX_LOC=[['torre','Torre',40.3217,-7.6122,1993],['estancia','Estância (base)',40.3236,-7.6080,1851],['penhas','Penhas da Saúde',40.3081,-7.5488,1500],['manteigas','Manteigas',40.4010,-7.5380,750],['seia','Seia',40.4180,-7.7010,530],['covilha','Covilhã',40.2810,-7.5040,700]];
 const ATIV={
   inverno:[
     {id:'ski',e:'⛷',n:'Ski e snowboard',d:'18 pistas no mapa oficial (9 balizadas e 9 naturais) e 4 meios mecânicos, entre 1.851 e 1.988 m.',where:['g:estancia'],go:'ski'},
