@@ -83,7 +83,7 @@ function verdict(a, r) {
   const d = dLbl(r.d0, true);
   const ok = r.s >= 45;
   if (a === "ski") return r.fs.find((f) => f.k === "neve").f < 0.3 ? ["Ainda sem neve", "para esquiar."] : ok ? [d + ":", "dia de ski."] : [d + ":", "pistas difíceis."];
-  if (a === "vista") return ok ? [d + ":", "vê-se até " + Math.round(r.mid.vis) + " km."] : [d + ":", "pouca vista."];
+  if (a === "vista") return ok ? [d + ":", "vê-se até " + Math.round(r.mid.vis) + " km."] : [d + ":", "pouca vista."];
   if (a === "nuvens") return ok ? [d + ":", "acima das nuvens."] : ["Sem mar de nuvens", "neste dia."];
   if (a === "estrelas") return ok ? [d + ":", "noite de estrelas."] : [d + ":", "pouco céu."];
   return ok ? [d + ":", "bom para caminhar."] : [d + ":", "melhor abrigado."];
@@ -115,7 +115,7 @@ function Today({ ctx }) {
   const sref = useRef(null);
   const ph = HERO_ACT[A][0];
   const rule = ctx.rules.find((q) => q.a === A);
-  return /* @__PURE__ */ React.createElement("div", { ref: sref, className: "flex-1 min-h-0 scroll relative" }, /* @__PURE__ */ React.createElement("div", { className: "relative overflow-hidden" }, /* @__PURE__ */ React.createElement("div", { className: "absolute inset-x-0 top-0", style: { height: 470 } }, Object.keys(HERO_ACT).map((a) => /* @__PURE__ */ React.createElement("img", { key: a, src: window.PHOTOS[HERO_ACT[a][0]], alt: "", draggable: "false", className: "absolute inset-0 w-full h-full", style: { objectFit: "cover", objectPosition: PH_POS[HERO_ACT[a][0]], opacity: a === A ? 1 : 0, transition: "opacity .8s ease", filter: a === "estrelas" ? "brightness(.42) saturate(1.25) hue-rotate(12deg)" : "none" } })), /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0", style: { background: "linear-gradient(180deg,rgba(11,14,17,.62) 0%,rgba(11,14,17,.12) 24%,rgba(11,14,17,.42) 52%,#0B0E11 100%)" } }), /* @__PURE__ */ React.createElement(SnowOverlay, { on: W && r && r.mid.sn > 0.05 })), /* @__PURE__ */ React.createElement("div", { className: "relative safe-top px-4 flex items-center justify-between z-10" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ React.createElement(LogoMark, { size: 30 }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "leading-none brandword", style: { fontFamily: "var(--fu),Inter,system-ui,sans-serif", fontWeight: 800, letterSpacing: ".06em", fontSize: 17, whiteSpace: "nowrap" } }, "ESTRELA ", /* @__PURE__ */ React.createElement("span", { style: { color: "#38BDF8" } }, "360")), /* @__PURE__ */ React.createElement(TrackSub, { ctx, cls: "text-white/70" }))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(Bell, { ctx }), /* @__PURE__ */ React.createElement(SeasonToggle, { season, onChange: ctx.changeSeason }))), /* @__PURE__ */ React.createElement("div", { className: "relative px-5", style: { paddingTop: "clamp(48px,11dvh,104px)" } }, /* @__PURE__ */ React.createElement("div", { key: A + si, className: "anim-fade" }, /* @__PURE__ */ React.createElement("h1", { className: "serif", style: { fontSize: "clamp(38px,11.4vw,54px)", lineHeight: 0.96, textShadow: "0 2px 26px rgba(0,0,0,.55)" } }, vt, /* @__PURE__ */ React.createElement("br", null), vb), r && /* @__PURE__ */ React.createElement("div", { className: "mt-3 flex items-center gap-2.5 text-[13.5px] text-white/85" }, /* @__PURE__ */ React.createElement("span", { className: "mono font-bold text-[15px] px-2 py-0.5 rounded-lg text-[#07131A]", style: { background: lc } }, r.s), /* @__PURE__ */ React.createElement("span", { className: "font-bold" }, lv), /* @__PURE__ */ React.createElement("span", { className: "text-white/60" }, r.s >= 25 ? "melhor entre as " + hh(r.from) + " e as " + hh(r.to) : r.worst.t))), /* @__PURE__ */ React.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React.createElement(Ridge, { data: rows, best: bi, sel: si, onSel: setPick, color: lc === "#7c8894" ? "#38BDF8" : "#38BDF8" }))), /* @__PURE__ */ React.createElement("div", { className: "relative flex gap-2 overflow-x-auto scroll px-5 mt-4" }, acts.map((a) => {
+  return /* @__PURE__ */ React.createElement("div", { ref: sref, className: "flex-1 min-h-0 scroll relative" }, /* @__PURE__ */ React.createElement("div", { className: "relative overflow-hidden" }, /* @__PURE__ */ React.createElement("div", { className: "absolute inset-x-0 top-0", style: { height: 470 } }, Object.keys(HERO_ACT).map((a) => /* @__PURE__ */ React.createElement("img", { key: a, src: window.PHOTOS[HERO_ACT[a][0]], alt: "", draggable: "false", className: "absolute inset-0 w-full h-full", style: { objectFit: "cover", objectPosition: PH_POS[HERO_ACT[a][0]], opacity: a === A ? 1 : 0, transition: "opacity .8s ease", filter: a === "estrelas" ? "brightness(.42) saturate(1.25) hue-rotate(12deg)" : "none" } })), /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0", style: { background: "linear-gradient(180deg,rgba(11,14,17,.62) 0%,rgba(11,14,17,.12) 24%,rgba(11,14,17,.42) 52%,#0B0E11 100%)" } }), /* @__PURE__ */ React.createElement(SnowOverlay, { on: W && r && r.mid.sn > 0.05 })), /* @__PURE__ */ React.createElement("div", { className: "relative safe-top px-4 flex items-center justify-between z-10" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ React.createElement(LogoMark, { size: 30 }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "leading-none brandword", style: { fontFamily: "var(--fu),Inter,system-ui,sans-serif", fontWeight: 800, letterSpacing: ".06em", fontSize: 17, whiteSpace: "nowrap" } }, "ESTRELA ", /* @__PURE__ */ React.createElement("span", { style: { color: "#38BDF8" } }, "360")), /* @__PURE__ */ React.createElement(TrackSub, { ctx, cls: "text-white/70" }))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(Bell, { ctx }), /* @__PURE__ */ React.createElement(SeasonToggle, { season, onChange: ctx.changeSeason }))), /* @__PURE__ */ React.createElement("div", { className: "relative px-5", style: { paddingTop: "clamp(48px,11dvh,104px)" } }, /* @__PURE__ */ React.createElement("div", { key: A + si, className: "anim-fade" }, /* @__PURE__ */ React.createElement("h1", { className: "serif", style: { fontSize: "clamp(38px,11.4vw,54px)", lineHeight: 0.96, textWrap: "balance", textShadow: "0 2px 26px rgba(0,0,0,.55)" } }, vt, /* @__PURE__ */ React.createElement("br", null), vb), r && /* @__PURE__ */ React.createElement("div", { className: "mt-3 flex items-center gap-2.5 text-[13.5px] text-white/85" }, /* @__PURE__ */ React.createElement("span", { className: "mono font-bold text-[15px] px-2 py-0.5 rounded-lg text-[#07131A]", style: { background: lc } }, r.s), /* @__PURE__ */ React.createElement("span", { className: "font-bold" }, lv), /* @__PURE__ */ React.createElement("span", { className: "text-white/60" }, r.s >= 25 ? "melhor entre as " + hh(r.from) + " e as " + hh(r.to) : r.worst.t))), /* @__PURE__ */ React.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React.createElement(Ridge, { data: rows, best: bi, sel: si, onSel: setPick, color: lc === "#7c8894" ? "#38BDF8" : "#38BDF8" }))), /* @__PURE__ */ React.createElement("div", { className: "relative flex gap-2 overflow-x-auto scroll px-5 mt-4" }, acts.map((a) => {
     const m = all[a][si];
     return /* @__PURE__ */ React.createElement("button", { key: a, onClick: () => {
       setAct(a);
@@ -132,15 +132,40 @@ function TripCard({ ctx }) {
   const td = B.iso(now);
   const by = {};
   tix.forEach((t) => (by[t.bid] = by[t.bid] || []).push(t));
+  const [cid, setCid] = useState(() => B.LS.g("city", ""));
   const L = Object.keys(by).map((b) => ({ b, q: net.bk[b], p: by[b] })).filter((x) => x.q && x.q.d >= td).sort((a, b) => a.q.d < b.q.d ? -1 : 1);
-  if (!L.length) return null;
-  const { q, p } = L[0], d0 = B.fromIso(q.d), cl = net.dayOf(q.d).closed, today = q.d === td;
-  const r = d0 + 16 * HR <= F.t1 ? B.day(F, "ski", d0, ctx.resort) : null;
-  const st = B.sunTimes(d0);
-  const risk = r && r.hs.find((h) => h.g > 60 && h.ms >= now), nowH = B.at(F, now);
-  const k = Math.round((d0 - B.day0(now)) / B.D);
-  const L2 = cl ? ["Estância fechada nesse dia. Escolhe outra data."] : today ? [nowH.g > 60 ? "Rajadas de " + Math.round(nowH.g) + " km/h agora: telecadeira em risco." : risk ? "Vento forte a partir das " + hh(risk.ms) + ". Faz já as pistas de cima." : "Vento calmo até ao fecho.", p[0].aula ? "Aula às " + p[0].aula + " na base." : null, "Sol põe-se às " + B.hm(st.set) + "."] : [r ? "Torre: " + Math.round(r.mid.T) + " °C, rajadas de " + Math.round(r.mid.g) + " km/h, " + Math.round(r.mid.base) + " cm de neve." : "Previsão disponível mais perto do dia.", p[0].aula ? "Aula às " + p[0].aula + "." : null];
-  return /* @__PURE__ */ React.createElement("div", { className: "px-5 mt-7" }, /* @__PURE__ */ React.createElement("div", { className: "rounded-[24px] p-5 text-white", style: { background: cl ? "#3a2a10" : "linear-gradient(150deg,#0C6E9C,#0ea5e9)" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-start justify-between gap-3" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "text-[13.5px] opacity-85" }, today ? "É hoje" : k === 1 ? "É amanhã" : "Faltam " + k + " dias"), /* @__PURE__ */ React.createElement("h2", { className: "serif text-[30px] leading-none mt-1" }, dFull(d0))), /* @__PURE__ */ React.createElement("span", { className: "mono text-[12px] opacity-80" }, p.length, " ", p.length === 1 ? "passe" : "passes")), /* @__PURE__ */ React.createElement("ul", { className: "mt-3 text-[14px] leading-snug space-y-1" }, L2.filter(Boolean).map((t) => /* @__PURE__ */ React.createElement("li", { key: t }, t))), /* @__PURE__ */ React.createElement("button", { onClick: ctx.goPasses, className: "mt-4 w-full h-12 rounded-[16px] bg-[#07131A] font-bold text-[15px]" }, cl ? "Mudar de dia" : "Mostrar passes")));
+  const it = L[0] || null, d0 = it ? B.fromIso(it.q.d) : 0, inF = !!it && d0 + 16 * HR <= F.t1;
+  const r = useMemo(() => inF ? B.day(F, "ski", d0, ctx.resort) : null, [F, d0, inF, ctx.resort.open]);
+  const city = B.CITY.find((c) => c[0] === cid) || null, aula = it ? it.p[0].aula : null;
+  const plan = useMemo(() => it ? B.trip({ act: "ski", d: d0, city, aula: false, inF, sun: null, eat: false, sleep: false }, F, ctx.resort) : null, [F, d0, cid, inF]);
+  const go = plan && city ? plan.L[0].t : null, arr = d0 + 8.75 * HR;
+  const rd = useMemo(() => r ? B.road(F, city ? city[4] : B.LS.g("road", "covilha"), arr - 15 * 6e4) : null, [r, cid]);
+  const cl = it ? net.dayOf(it.q.d).closed : false, ref = useMemo(() => {
+    if (!it || !r || cl) return null;
+    const k2 = "ref_" + it.b, v = B.LS.g(k2, null);
+    if (v) return v;
+    const n = { T: r.mid.T, g: r.mid.g, s: r.mid.base, t: Date.now() };
+    B.LS.s(k2, n);
+    return n;
+  }, [it && it.b, !!r, cl]);
+  if (!it) return null;
+  const { p } = it, today = it.q.d === td, k = Math.round((d0 - B.day0(now)) / B.D), sun = B.sunTimes(d0), nowH = B.at(F, now);
+  const risk = r && r.hs.find((h) => h.g > 60 && h.ms >= now);
+  const dur = (ms) => {
+    const m = Math.max(0, Math.round(ms / 6e4));
+    return m < 60 ? m + " min" : Math.floor(m / 60) + "h" + (m % 60 ? String(m % 60).padStart(2, "0") : "");
+  };
+  const S = [go && [go, "Sair"], [arr, "Chegar"], [d0 + 9 * HR, "Pistas"], aula && [d0 + +aula.slice(0, 2) * HR + (+aula.slice(3, 5) || 0) * 6e4, "Aula"], [sun.set, "Pôr do sol"]].filter(Boolean).sort((a, b) => a[0] - b[0]);
+  const nx = S.findIndex((q) => q[0] > now), pr = nx < 0 ? 1 : nx === 0 ? 0 : (nx - 1 + (now - S[nx - 1][0]) / (S[nx][0] - S[nx - 1][0])) / (S.length - 1);
+  const head = cl ? "Estância fechada" : go && go > now && go - now < 14 * HR ? "Sai daqui a " + dur(go - now) : today ? nx > 0 ? S[nx][1] + " daqui a " + dur(S[nx][0] - now) : nx === 0 ? "É hoje" : "Bom regresso" : k === 1 ? "É amanhã" : "Faltam " + k + " dias";
+  const ch = ref && r ? [Math.abs(r.mid.g - ref.g) >= 8 && ["Rajadas", ref.g, r.mid.g, "km/h", r.mid.g > ref.g], Math.abs(r.mid.T - ref.T) >= 3 && ["Torre", ref.T, r.mid.T, "°C", r.mid.T > 1 && r.mid.T > ref.T], Math.abs(r.mid.base - ref.s) >= 3 && ["Neve", ref.s, r.mid.base, "cm", r.mid.base < ref.s]].filter(Boolean) : [];
+  return /* @__PURE__ */ React.createElement("div", { className: "px-5 mt-7" }, /* @__PURE__ */ React.createElement("section", { "aria-label": "O teu dia marcado", className: "rounded-[26px] overflow-hidden text-white", style: { background: cl ? "#3a2a10" : "linear-gradient(155deg,#0A5B82,#0C7FB4 60%,#0ea5e9)" } }, /* @__PURE__ */ React.createElement("div", { className: "p-5 pb-4" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-baseline justify-between gap-3 text-[13.5px]" }, /* @__PURE__ */ React.createElement("span", { className: "opacity-85" }, dFull(d0)), /* @__PURE__ */ React.createElement("span", { className: "opacity-85 whitespace-nowrap" }, p.length, " ", p.length === 1 ? "passe" : "passes")), /* @__PURE__ */ React.createElement("h2", { className: "serif text-[34px] leading-[.98] mt-1.5" }, head), cl ? /* @__PURE__ */ React.createElement("p", { className: "text-[14px] mt-2 opacity-85" }, "Não perdes nada: escolhe outra data para os mesmos passes.") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "relative mt-6 mx-1", style: { height: 50 } }, /* @__PURE__ */ React.createElement("i", { className: "absolute left-0 right-0 h-[3px] rounded-full bg-white/25", style: { top: 5 } }), /* @__PURE__ */ React.createElement("i", { className: "absolute left-0 h-[3px] rounded-full bg-white", style: { top: 5, width: pr * 100 + "%" } }), S.map(([t, n], i) => {
+    const x = i / (S.length - 1) * 100, e = i === 0 ? 0 : i === S.length - 1 ? 100 : 50;
+    return /* @__PURE__ */ React.createElement("span", { key: n }, /* @__PURE__ */ React.createElement("i", { className: "absolute w-[13px] h-[13px] rounded-full border-[3px]", style: { left: `calc(${x}% - ${x * 0.13}px)`, top: 0, background: t <= now ? "#fff" : "#0C6E9C", borderColor: "#fff" } }), /* @__PURE__ */ React.createElement("span", { className: "absolute whitespace-nowrap", style: { left: x + "%", top: 19, transform: `translateX(-${e}%)`, textAlign: e === 0 ? "left" : e === 100 ? "right" : "center" } }, /* @__PURE__ */ React.createElement("b", { className: "mono block text-[14px] leading-none" }, B.hm(t)), /* @__PURE__ */ React.createElement("span", { className: "block text-[11.5px] opacity-80 mt-1" }, n)));
+  }), today && pr > 0 && pr < 1 && /* @__PURE__ */ React.createElement("i", { className: "absolute w-[21px] h-[21px] rounded-full bg-[#FFD166] border-[4px] border-[#07131A]", style: { left: `calc(${pr * 100}% - 10px)`, top: -4 } })))), !cl && /* @__PURE__ */ React.createElement("div", { className: "bg-[#07131A]/45 px-5 py-1 divide-y divide-white/10" }, /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-3 min-h-[50px] text-[14px]" }, /* @__PURE__ */ React.createElement(Ic, { n: "car", s: 18 }), /* @__PURE__ */ React.createElement("span", { className: "flex-1" }, city ? "Sais de" : "De onde sais?"), /* @__PURE__ */ React.createElement("span", { className: "relative font-bold flex items-center gap-1" }, city ? city[1] : "Escolher", /* @__PURE__ */ React.createElement(Ic, { n: "arrowDown", s: 13 }), /* @__PURE__ */ React.createElement("select", { "aria-label": "Cidade de partida", value: cid, onChange: (e) => {
+    setCid(e.target.value);
+    B.LS.s("city", e.target.value);
+  }, className: "absolute inset-0 opacity-0 w-full h-full" }, /* @__PURE__ */ React.createElement("option", { value: "" }, "Escolher"), B.CITY.map((c) => /* @__PURE__ */ React.createElement("option", { key: c[0], value: c[0], style: { color: "#000" } }, c[1]))))), rd && /* @__PURE__ */ React.createElement("button", { onClick: () => ctx.openPanel("access", { id: rd.id, ms: arr }), className: "w-full flex items-center gap-3 min-h-[50px] text-left text-[14px]" }, /* @__PURE__ */ React.createElement("i", { className: "w-[18px] grid place-items-center" }, /* @__PURE__ */ React.createElement("i", { className: "w-2.5 h-2.5 rounded-full", style: { background: B.RLV[rd.mx][1] } })), /* @__PURE__ */ React.createElement("span", { className: "flex-1 leading-snug" }, B.roadSay(rd), rd.extra ? ", mais " + rd.extra + " min" : ""), /* @__PURE__ */ React.createElement(Ic, { n: "arrowR", s: 15 })), r ? /* @__PURE__ */ React.createElement("div", { className: "flex items-start gap-3 min-h-[50px] py-3 text-[14px]" }, /* @__PURE__ */ React.createElement(Ic, { n: ch.length ? "bell" : "thermo", s: 18 }), /* @__PURE__ */ React.createElement("div", { className: "flex-1 leading-snug" }, ch.length ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "opacity-75" }, "Mudou desde ", ref.t && now - ref.t > 20 * HR ? dLbl(ref.t).toLowerCase() : "a reserva"), ch.map(([n, a, b, u, bad]) => /* @__PURE__ */ React.createElement("span", { key: n, className: "flex items-baseline gap-2 mt-1" }, /* @__PURE__ */ React.createElement("span", { className: "w-[68px]" }, n), /* @__PURE__ */ React.createElement("s", { className: "mono opacity-60" }, Math.round(a)), /* @__PURE__ */ React.createElement("b", { className: "mono", style: { color: bad ? "#FFD166" : "#7CF0D0" } }, Math.round(b), " ", u)))) : /* @__PURE__ */ React.createElement(React.Fragment, null, "Torre a ", Math.round(r.mid.T), " °C, rajadas de ", Math.round(r.mid.g), " km/h, ", Math.round(r.mid.base), " cm de neve"), today && (nowH.g > 60 || risk) && /* @__PURE__ */ React.createElement("span", { className: "block mt-1 text-[#FFD166]" }, nowH.g > 60 ? "Rajadas de " + Math.round(nowH.g) + " km/h agora: telecadeira em risco." : "Vento forte a partir das " + hh(risk.ms) + ". Faz já as pistas de cima."))) : /* @__PURE__ */ React.createElement("p", { className: "py-3.5 text-[14px] opacity-85" }, "A previsão abre quando faltarem dez dias.")), /* @__PURE__ */ React.createElement("div", { className: "p-4 flex gap-2" }, /* @__PURE__ */ React.createElement("button", { onClick: ctx.goPasses, className: "flex-1 h-12 rounded-[16px] bg-white text-[#07131A] font-bold text-[15px]" }, cl ? "Mudar de dia" : "Mostrar passes"), !cl && plan && /* @__PURE__ */ React.createElement("button", { onClick: () => planIcs({ act: "ski", d: d0, city }, plan), "aria-label": "Pôr no calendário", className: "w-12 h-12 rounded-[16px] bg-[#07131A]/45 grid place-items-center" }, /* @__PURE__ */ React.createElement(Ic, { n: "calendar", s: 19 })))));
 }
 const FI = { neve: "snow", vento: "wind", vis: "fog", temp: "thermo", chuva: "rain", nuvem: "cloud", camada: "cloud", ceu: "star", lua: "moon", nevoa: "fog" };
 function DayCard({ r, a, ctx, rule }) {
@@ -253,6 +278,9 @@ function AskPanel({ ctx, onClose }) {
     return o && o.s >= 45 ? o : null;
   }, [p]);
   const bestD = useMemo(() => p ? B.best(F, p.act, ctx.resort) : null, [p]);
+  useEffect(() => {
+    if (p && p.city) B.LS.s("city", p.city[0]);
+  }, [p && p.city && p.city[0]]);
   const chips = p ? [[p.ad + (p.ad === 1 ? " adulto" : " adultos") + (p.kids.length ? " e " + p.kids.length + (p.kids.length === 1 ? " criança" : " crianças") : ""), "users", p.pGot], [dFull(p.d) + (p.how ? " (" + p.how + ")" : ""), "calendar", p.dGot], [B.ACT[p.act].n, B.ACT[p.act].i, !p.aAuto], p.city && ["De " + p.city[1], "car", 1], p.first && ["Primeira vez", "teacher", 1], p.own && ["Material próprio", "check", 1], p.max && ["Até " + p.max + " €", "card", 1]].filter(Boolean) : [];
   return /* @__PURE__ */ React.createElement(Panel, { kicker: "", title: "Diz como é o teu dia", onClose }, /* @__PURE__ */ React.createElement("div", { className: "px-5 pb-24" }, /* @__PURE__ */ React.createElement("div", { className: "relative" }, /* @__PURE__ */ React.createElement("textarea", { id: "ask-text", autoFocus: !ctx.askText, value: q, onChange: (e) => setQ(e.target.value), rows: 3, placeholder: "Quem vai, quando, de onde e o que querem fazer", className: "mt-4 w-full rounded-[20px] bg-[#151A21] border border-[#38BDF8]/60 p-4 text-[17px] leading-snug text-white outline-none focus:border-[#38BDF8] placeholder:text-white/35", style: { resize: "none", paddingRight: SR ? 62 : 16, display: "block" } }), /* @__PURE__ */ React.createElement(Mic, { onText: setQ, ctx })), !ok && /* @__PURE__ */ React.createElement("div", { className: "mt-3 flex flex-col gap-2" }, EXS.map((e) => /* @__PURE__ */ React.createElement("button", { key: e, onClick: () => setQ(e), className: card + " text-left px-4 py-3 text-[14px] text-white/80 leading-snug" }, e))), p && /* @__PURE__ */ React.createElement("div", { className: "anim-fade", key: p.d + p.act }, /* @__PURE__ */ React.createElement("div", { className: "mt-3 flex flex-wrap gap-2" }, chips.map(([l, i, g]) => /* @__PURE__ */ React.createElement("span", { key: l, className: `h-8 px-3 rounded-full inline-flex items-center gap-1.5 text-[12.5px] font-semibold ${g ? "bg-[#0F2A3A] text-[#7dd3fc]" : "bg-white/[.06] text-white/60"}` }, /* @__PURE__ */ React.createElement(Ic, { n: i, s: 14 }), l))), !p.inF ? /* @__PURE__ */ React.createElement("div", { className: card + " p-4 mt-5 text-[14px] text-white/80" }, "Ainda não há previsão para ", dFull(p.d), ". O roteiro abaixo conta com tempo normal.") : s != null && /* @__PURE__ */ React.createElement("div", { className: card + " p-4 mt-5 flex items-start gap-4" }, /* @__PURE__ */ React.createElement("span", { className: "mono font-bold text-[30px] leading-none px-2.5 py-2 rounded-xl text-[#07131A]", style: { background: B.lvl(s)[1] } }, s), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement("div", { className: "serif text-[22px] leading-tight" }, verdict(p.act, plan.q).join(" ")), /* @__PURE__ */ React.createElement("div", { className: "text-[13px] text-white/65 mt-1 leading-snug" }, plan.q.fs.filter((f) => !["luz", "noite"].includes(f.k)).slice(0, 2).map((f) => f.t).join(". "), "."))), s != null && s < 45 && (alt || bestD && bestD.s > s + 15) && /* @__PURE__ */ React.createElement("div", { className: "mt-2.5 flex flex-col gap-2" }, bestD && bestD.s > s + 15 && bestD.s >= 30 && /* @__PURE__ */ React.createElement("button", { onClick: () => setQ(q.replace(/\s*$/, "") + ", dia " + new Date(bestD.d0).getDate() + " " + MS[new Date(bestD.d0).getMonth()]), className: "rounded-[18px] border border-[#38BDF8]/50 px-4 py-3 text-left text-[14px]" }, /* @__PURE__ */ React.createElement("b", { className: "text-[#38BDF8]" }, "Muda para ", dFull(bestD.d0)), /* @__PURE__ */ React.createElement("span", { className: "text-white/65" }, ", índice ", bestD.s)), alt && /* @__PURE__ */ React.createElement("button", { onClick: () => ctx.openAskAct(alt, p, setQ), className: "rounded-[18px] border border-[#F59E0B]/50 px-4 py-3 text-left text-[14px]" }, /* @__PURE__ */ React.createElement("b", { className: "text-[#F59E0B]" }, B.ACT[alt.a].q, " nesse dia"), /* @__PURE__ */ React.createElement("span", { className: "text-white/65" }, ", índice ", alt.s))), /* @__PURE__ */ React.createElement("h3", { className: "serif text-[24px] mt-8" }, "O teu dia"), /* @__PURE__ */ React.createElement("ol", { className: "mt-3 relative" }, plan.L.map((l, i) => /* @__PURE__ */ React.createElement("li", { key: i, className: "flex gap-3.5 pb-5 relative" }, /* @__PURE__ */ React.createElement("span", { className: "mono text-[13px] font-bold w-[46px] flex-none pt-2" }, B.hm(l.t)), /* @__PURE__ */ React.createElement("span", { className: "relative flex-none" }, /* @__PURE__ */ React.createElement("span", { className: "w-9 h-9 rounded-full bg-[#0F2A3A] text-[#38BDF8] grid place-items-center" }, /* @__PURE__ */ React.createElement(Ic, { n: l.i, s: 17 })), i < plan.L.length - 1 && /* @__PURE__ */ React.createElement("i", { className: "absolute left-1/2 top-10 w-px bg-[#262F3A]", style: { height: "calc(100% + 2px)" } })), /* @__PURE__ */ React.createElement("span", { className: "pt-1" }, /* @__PURE__ */ React.createElement("b", { className: "block text-[15px] leading-tight" }, l.n), /* @__PURE__ */ React.createElement("span", { className: "text-[13px] text-white/60" }, l.d))))), plan.bag.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", { className: "serif text-[24px] mt-3" }, "Leva"), /* @__PURE__ */ React.createElement("ul", { className: "mt-2 space-y-1.5 text-[14px] text-white/80" }, plan.bag.map((b) => /* @__PURE__ */ React.createElement("li", { key: b, className: "flex gap-2.5" }, /* @__PURE__ */ React.createElement("span", { className: "text-[#2DD4BF] pt-0.5" }, /* @__PURE__ */ React.createElement(Ic, { n: "check", s: 15 })), b)))), quote && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", { className: "serif text-[24px] mt-8" }, "Quanto custa"), /* @__PURE__ */ React.createElement(Quote, { q: quote }), p.max && quote.t > p.max && /* @__PURE__ */ React.createElement("p", { className: "text-[13.5px] text-[#F59E0B] mt-2 leading-snug" }, "Passa ", eur0(quote.t - p.max), " do teu limite.", ppl.some((x) => x.aula) ? ` Sem aulas fica em ${eur0(B.quote(ppl.map((x) => ({ ...x, aula: false }))).t)}.` : "")), /* @__PURE__ */ React.createElement("div", { className: "mt-7 flex gap-2" }, isSki ? /* @__PURE__ */ React.createElement(Btn, { kind: "hot", className: "flex-1 !h-12", onClick: () => {
     onClose();
@@ -417,7 +445,7 @@ function TimeBar({ ctx }) {
   }, [F]);
   const txt = o.inC > 0.55 ? "Torre dentro da nuvem" : o.sn > 0.05 ? "Neva na Torre" : o.rain > 0.15 ? "Chuva na serra" : o.sea > 0.45 ? "Mar de nuvens nos vales" : o.el < -6 ? o.cc < 30 ? "Noite limpa" : "Noite com nuvens" : o.cc < 20 ? "Céu limpo" : o.cc < 70 ? "Algumas nuvens" : "Céu encoberto";
   const st0 = (v, k) => /* @__PURE__ */ React.createElement("span", { key: k, className: "whitespace-nowrap" }, /* @__PURE__ */ React.createElement("b", { className: "mono text-[14.5px]" }, v), " ", /* @__PURE__ */ React.createElement("span", { className: "text-[12px] text-white/55" }, k));
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "absolute left-3.5 top-[66px] z-20 pointer-events-none" }, /* @__PURE__ */ React.createElement("div", { className: "serif leading-[.95]", style: { fontSize: 46, textShadow: "0 2px 18px rgba(0,0,0,.6)" } }, B.hm(Math.round(tms / 6e5) * 6e5)), /* @__PURE__ */ React.createElement("div", { className: "text-[14.5px] font-bold", style: { textShadow: "0 1px 10px rgba(0,0,0,.85)" } }, dFull(tms), ". ", sim ? SIMS[sim].n : txt), sim && /* @__PURE__ */ React.createElement("span", { className: "mono text-[11px] font-bold inline-block mt-1.5 px-2 py-1 rounded-md bg-[#F59E0B] text-[#07131A]" }, "SIMULAÇÃO")), /* @__PURE__ */ React.createElement("div", { className: "absolute left-2 right-2 bottom-2 z-30 rounded-[24px] pl-3 pr-3.5 pt-3 pb-3 anim-up", style: { background: "rgba(11,14,17,.94)", border: "1px solid #262F3A" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex-1 flex justify-between gap-2 pl-1" }, [st0(Math.round(o.T) + "°", "Torre"), st0(Math.round(o.g), "km/h"), st0(o.vis < 1 ? "<1" : Math.round(o.vis), "km vista"), st0(Math.round(o.base), "cm neve")]), /* @__PURE__ */ React.createElement("button", { onClick: () => {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "absolute left-3.5 top-[66px] z-20 pointer-events-none" }, /* @__PURE__ */ React.createElement("div", { className: "serif leading-[.95]", style: { fontSize: 46, textShadow: "0 2px 18px rgba(0,0,0,.6)" } }, B.hm(Math.round(tms / 6e5) * 6e5)), /* @__PURE__ */ React.createElement("div", { className: "text-[14.5px] font-bold", style: { textShadow: "0 1px 10px rgba(0,0,0,.85)" } }, dFull(tms), ". ", sim ? SIMS[sim].n : txt), sim && /* @__PURE__ */ React.createElement("span", { className: "mono text-[11px] font-bold inline-block mt-1.5 px-2 py-1 rounded-md bg-[#F59E0B] text-[#07131A]" }, "SIMULAÇÃO")), /* @__PURE__ */ React.createElement("div", { className: "timebar absolute left-2 right-2 bottom-2 z-30 rounded-[24px] pl-3 pr-3.5 pt-3 pb-3 anim-up", style: { background: "rgba(11,14,17,.94)", border: "1px solid #262F3A" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex-1 flex justify-between gap-2 pl-1" }, [st0(Math.round(o.T) + "°", "Torre"), st0(Math.round(o.g), "km/h"), st0(o.vis < 1 ? "<1" : Math.round(o.vis), "km vista"), st0(Math.round(o.base), "cm neve")]), /* @__PURE__ */ React.createElement("button", { onClick: () => {
     setPlay(false);
     ctx.closeTwin();
   }, "aria-label": "Sair da máquina do tempo", className: "w-9 h-9 rounded-full bg-white/10 grid place-items-center flex-none" }, /* @__PURE__ */ React.createElement(Ic, { n: "x", s: 14 }))), /* @__PURE__ */ React.createElement("div", { className: "mt-1.5 flex items-center gap-3" }, /* @__PURE__ */ React.createElement("button", { onClick: () => {
@@ -440,10 +468,28 @@ const CARD = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
 function Horizon({ ctx, onClose }) {
   const cv = useRef(null);
   const { F } = ctx;
-  const pts = useMemo(() => FAR.map(([n, lo, la, a]) => {
-    const [x, z] = E.proj(lo, la), d = hav([lo, la], TORRE_LL), az2 = (Math.atan2(x, -z) * 57.29578 + 360) % 360, drop = d * d / (2 * 6371 * 1.15) * 1e3;
-    return { n, a, d, az: az2, el: Math.atan((a - drop - 2e3) / (d * 1e3)) * 57.29578, town: /^(Guarda|Covilhã|Seia|Viseu|Castelo|Fundão|Belmonte)/.test(n) };
-  }), []);
+  const obsR = useRef(null);
+  const [cam, setCam] = useState(false), [pit, setPit] = useState(0), [obs, setObs] = useState(null);
+  obsR.current = obs;
+  const pts = useMemo(() => {
+    const ob = obsR.current, O = ob ? [ob.lo, ob.la] : TORRE_LL, [ox, oz] = ob ? E.proj(ob.lo, ob.la) : [0, 0], oa = ob ? ob.a + 2 : 2e3;
+    const src = ob ? FAR.concat([["Torre", TORRE_LL[0], TORRE_LL[1], 1993]]) : FAR;
+    return src.map(([n, lo, la, a]) => {
+      const [x0, z0] = E.proj(lo, la), x = x0 - ox, z = z0 - oz, d = hav([lo, la], O), az2 = (Math.atan2(x, -z) * 57.29578 + 360) % 360, drop = d * d / (2 * 6371 * 1.15) * 1e3;
+      return { n, a, d, az: az2, el: Math.atan((a - drop - oa) / (d * 1e3)) * 57.29578, town: /^(Guarda|Covilhã|Seia|Viseu|Castelo|Fundão|Belmonte)/.test(n) };
+    }).filter((p) => {
+      if (p.d <= 0.3) return false;
+      const W = window.SERRA_DEM;
+      if (!ob || !W || !W.at) return true;
+      const S = Math.sin(p.az / 57.29578), C = -Math.cos(p.az / 57.29578), kx = E.proj(E.LON0 + 1, E.LAT0)[0], ky = E.proj(E.LON0, E.LAT0 + 1)[1];
+      for (let d = 0.4; d < Math.min(60, p.d - 0.6); d += 0.3) {
+        const X = ox + S * d, Z = oz + C * d;
+        if (X < -61 || X > 69 || Z < -69 || Z > 47) break;
+        if (Math.atan((W.at(E.LON0 + X / kx, E.LAT0 + Z / ky) - d * d / 14.65 - oa) / (d * 1e3)) * 57.29578 > p.el + 0.2) return false;
+      }
+      return true;
+    });
+  }, [obsR.current]);
   const d0 = useMemo(() => {
     const t = B.day0(Date.now());
     return Date.now() > B.sunTimes(t).set ? B.addDays(t, 1) : t;
@@ -525,12 +571,13 @@ function Horizon({ ctx, onClose }) {
       c.height = H2 * dpr;
     }
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const fov = W > 700 ? 110 : 66, ppd = W / fov, V = 30, hy = H2 * 0.66;
+    const fov = cam ? 52 : W > 700 ? 110 : 66, ppd = W / fov, V = 30, hy = H2 * 0.66;
+    if (cam) x.clearRect(0, 0, W, H2);
     const sx = (a) => {
       let d = (a - az + 540) % 360 - 180;
       return W / 2 + d * ppd;
     };
-    const ey = (e) => e > 1.5 ? hy - 1.5 * V - (e - 1.5) * 5.4 : hy - Math.max(-14, e) * V * (e < -1.5 ? 0.62 : 1) - (e < -1.5 ? 1.5 * V * 0.38 * -1 : 0);
+    const ey = (e) => cam ? H2 / 2 + (pit - e) * ppd : e > 1.5 ? hy - 1.5 * V - (e - 1.5) * 5.4 : hy - Math.max(-14, e) * V * (e < -1.5 ? 0.62 : 1) - (e < -1.5 ? 1.5 * V * 0.38 * -1 : 0);
     const li = B.sm(-10, 8, o.el), lo = 1 - B.sm(2, 20, Math.abs(o.el)), g = Math.min(1, o.cc / 100 * 0.75 + o.inC), mixc = (a, b, k) => a.map((q, i) => q + (b[i] - q) * k), rgb = (a) => "rgb(" + a.map(Math.round).join(",") + ")";
     let s0 = mixc([5, 8, 18], [52, 104, 172], li), s1 = mixc(mixc([18, 30, 62], [150, 186, 226], li), [214, 120, 120], lo * (li > 0.05 ? 1 : 0.3) * 0.8), s2 = mixc(mixc([32, 46, 84], [222, 234, 246], li), [250, 176, 110], lo * (li > 0.05 ? 1 : 0.4));
     const gr = mixc([16, 20, 26], [176, 186, 194], li);
@@ -542,8 +589,8 @@ function Horizon({ ctx, onClose }) {
     G.addColorStop(0.62, rgb(s1));
     G.addColorStop(1, rgb(s2));
     x.fillStyle = G;
-    x.fillRect(0, 0, W, H2);
-    if (o.el < -6) {
+    if (!cam) x.fillRect(0, 0, W, H2);
+    if (!cam && o.el < -6) {
       let r = 7;
       const rn = () => {
         r = r * 16807 % 2147483647;
@@ -591,65 +638,77 @@ function Horizon({ ctx, onClose }) {
       x.fill();
       x.globalAlpha = 1;
     };
-    if (o.el < 4) orb({ az: o.maz, el: o.mel }, "rgba(226,234,255,1)", 8);
-    orb({ az: o.az, el: o.el }, "rgba(255,226,160,1)", 12);
-    const hz = s2;
-    const fade = (d) => Math.max(0, Math.min(1, d / Math.max(8, vis * 1.05)));
-    const dark = mixc([10, 14, 24], [58, 82, 112], li);
-    const far = (lo2, hi2, dd) => {
+    if (cam) {
+      x.strokeStyle = "rgba(255,255,255,.45)";
+      x.lineWidth = 1;
+      x.setLineDash([3, 5]);
       x.beginPath();
-      x.moveTo(0, H2);
-      for (let px = 0; px <= W; px += 2) {
-        const a = (az + (px - W / 2) / ppd + 720) % 360;
-        let e = -1.36;
-        pts.forEach((p) => {
-          if (p.town || p.d < (DEM ? 58 : 34) || p.d < lo2 || p.d >= hi2) return;
-          let dz = Math.abs((a - p.az + 540) % 360 - 180);
-          const wd = Math.max(2.2, 540 / p.d);
-          const nz = 0.82 + 0.18 * E.fbm(a * 0.9, p.d);
-          const q = -1.42 + (p.el + 1.42) * Math.exp(-(dz / wd) * (dz / wd) * 0.9) * nz;
-          if (q > e) e = q;
-        });
-        e += 0.05 * (E.fbm(a * 1.7, dd) - 0.5);
-        x.lineTo(px, ey(e));
-      }
-      x.lineTo(W, H2);
-      x.closePath();
-      x.fillStyle = rgb(mixc(dark, hz, Math.min(0.93, 0.34 + fade(dd) * 0.62)));
-      x.fill();
-    };
-    far(120, 999, 150);
-    far(66, 120, 90);
-    far(34, 66, 48);
-    (DEM ? [4, 3, 2, 1, 0] : [3, 2, 1, 0]).forEach((b) => {
-      const NN = DEM ? 1440 : 720, d = [1, 3.2, 8, 22, 44][b];
-      x.beginPath();
-      x.moveTo(0, H2);
-      for (let px = 0; px <= W; px += 2) {
-        const a = (az + (px - W / 2) / ppd + 720) % 360, q = a / 360 * NN, i = Math.floor(q), f = q - i, e = prof[b][i % NN] * (1 - f) + prof[b][(i + 1) % NN] * f + (DEM ? [0.5, 0.12, 0.03, 0.01, 0] : [1.5, 0.7, 0.3, 0.16])[b] * (E.fbm(a * [0.8, 1.3, 1.9, 2.6, 3][b], b * 7) - 0.5) + (b < (DEM ? 1 : 2) ? 0.22 * (E.fbm(a * 5, b * 3) - 0.5) : 0);
-        x.lineTo(px, ey(e));
-      }
-      x.lineTo(W, H2);
-      x.closePath();
-      const snow = o.base > 5 && b < 2;
-      const cc = snow ? mixc([44, 54, 76], [226, 236, 248], li) : mixc([12, 15, 22], [[66, 68, 62], [70, 80, 74], [72, 92, 100], [84, 108, 130], [96, 122, 146]][b], li);
-      const c1 = mixc(cc, hz, Math.min(0.95, fade(d) * 0.75 + [0.02, 0.1, 0.26, 0.42, 0.56][b])), lg = x.createLinearGradient(0, ey([-3.4, -1.2, -1, -0.9, -0.9][b]), 0, ey([-12, -7, -5, -3.6, -2.6][b]));
-      lg.addColorStop(0, rgb(c1));
-      lg.addColorStop(1, rgb(mixc(c1, b ? hz : [8, 11, 14], b ? 0.28 : 0.72)));
-      x.fillStyle = lg;
-      x.fill();
-    });
-    if (o.sea > 0.15) {
-      const q = x.createLinearGradient(0, ey(-1), 0, ey(-7));
-      q.addColorStop(0, "rgba(255,255,255,0)");
-      q.addColorStop(0.35, `rgba(${mixc([70, 80, 104], [255, 255, 255], li).map(Math.round)},${0.9 * o.sea})`);
-      q.addColorStop(1, `rgba(${mixc([70, 80, 104], [240, 244, 250], li).map(Math.round)},${o.sea})`);
-      x.fillStyle = q;
-      x.fillRect(0, ey(-1), W, H2);
+      x.moveTo(0, ey(0));
+      x.lineTo(W, ey(0));
+      x.stroke();
+      x.setLineDash([]);
     }
-    if (o.inC > 0.05) {
-      x.fillStyle = `rgba(${gr.map(Math.round)},${o.inC * 0.9})`;
-      x.fillRect(0, 0, W, H2);
+    if (o.el < 4 && !cam) orb({ az: o.maz, el: o.mel }, "rgba(226,234,255,1)", 8);
+    orb({ az: o.az, el: o.el }, "rgba(255,226,160,1)", 12);
+    if (!cam) {
+      const hz = s2;
+      const fade = (d) => Math.max(0, Math.min(1, d / Math.max(8, vis * 1.05)));
+      const dark = mixc([10, 14, 24], [58, 82, 112], li);
+      const far = (lo2, hi2, dd) => {
+        x.beginPath();
+        x.moveTo(0, H2);
+        for (let px = 0; px <= W; px += 2) {
+          const a = (az + (px - W / 2) / ppd + 720) % 360;
+          let e = -1.36;
+          pts.forEach((p) => {
+            if (p.town || p.d < (DEM ? 58 : 34) || p.d < lo2 || p.d >= hi2) return;
+            let dz = Math.abs((a - p.az + 540) % 360 - 180);
+            const wd = Math.max(2.2, 540 / p.d);
+            const nz = 0.82 + 0.18 * E.fbm(a * 0.9, p.d);
+            const q = -1.42 + (p.el + 1.42) * Math.exp(-(dz / wd) * (dz / wd) * 0.9) * nz;
+            if (q > e) e = q;
+          });
+          e += 0.05 * (E.fbm(a * 1.7, dd) - 0.5);
+          x.lineTo(px, ey(e));
+        }
+        x.lineTo(W, H2);
+        x.closePath();
+        x.fillStyle = rgb(mixc(dark, hz, Math.min(0.93, 0.34 + fade(dd) * 0.62)));
+        x.fill();
+      };
+      far(120, 999, 150);
+      far(66, 120, 90);
+      far(34, 66, 48);
+      (DEM ? [4, 3, 2, 1, 0] : [3, 2, 1, 0]).forEach((b) => {
+        const NN = DEM ? 1440 : 720, d = [1, 3.2, 8, 22, 44][b];
+        x.beginPath();
+        x.moveTo(0, H2);
+        for (let px = 0; px <= W; px += 2) {
+          const a = (az + (px - W / 2) / ppd + 720) % 360, q = a / 360 * NN, i = Math.floor(q), f = q - i, e = prof[b][i % NN] * (1 - f) + prof[b][(i + 1) % NN] * f + (DEM ? [0.5, 0.12, 0.03, 0.01, 0] : [1.5, 0.7, 0.3, 0.16])[b] * (E.fbm(a * [0.8, 1.3, 1.9, 2.6, 3][b], b * 7) - 0.5) + (b < (DEM ? 1 : 2) ? 0.22 * (E.fbm(a * 5, b * 3) - 0.5) : 0);
+          x.lineTo(px, ey(e));
+        }
+        x.lineTo(W, H2);
+        x.closePath();
+        const snow = o.base > 5 && b < 2;
+        const cc = snow ? mixc([44, 54, 76], [226, 236, 248], li) : mixc([12, 15, 22], [[66, 68, 62], [70, 80, 74], [72, 92, 100], [84, 108, 130], [96, 122, 146]][b], li);
+        const c1 = mixc(cc, hz, Math.min(0.95, fade(d) * 0.75 + [0.02, 0.1, 0.26, 0.42, 0.56][b])), lg = x.createLinearGradient(0, ey([-3.4, -1.2, -1, -0.9, -0.9][b]), 0, ey([-12, -7, -5, -3.6, -2.6][b]));
+        lg.addColorStop(0, rgb(c1));
+        lg.addColorStop(1, rgb(mixc(c1, b ? hz : [8, 11, 14], b ? 0.28 : 0.72)));
+        x.fillStyle = lg;
+        x.fill();
+      });
+      if (o.sea > 0.15) {
+        const q = x.createLinearGradient(0, ey(-1), 0, ey(-7));
+        q.addColorStop(0, "rgba(255,255,255,0)");
+        q.addColorStop(0.35, `rgba(${mixc([70, 80, 104], [255, 255, 255], li).map(Math.round)},${0.9 * o.sea})`);
+        q.addColorStop(1, `rgba(${mixc([70, 80, 104], [240, 244, 250], li).map(Math.round)},${o.sea})`);
+        x.fillStyle = q;
+        x.fillRect(0, ey(-1), W, H2);
+      }
+      if (o.inC > 0.05) {
+        x.fillStyle = `rgba(${gr.map(Math.round)},${o.inC * 0.9})`;
+        x.fillRect(0, 0, W, H2);
+      }
     }
     x.textAlign = "center";
     for (let a = 0; a < 360; a += 15) {
@@ -667,19 +726,20 @@ function Horizon({ ctx, onClose }) {
       }
     }
     x.textAlign = "left";
-  }, [az, o.ms, prof, F, box]);
+  }, [az, o.ms, prof, F, box, cam, pit]);
   const L = useMemo(() => {
-    const [W, H2] = box, fov = W > 700 ? 110 : 66, ppd = W / fov, hy = H2 * 0.66;
+    const [W, H2] = box, fov = cam ? 52 : W > 700 ? 110 : 66, ppd = W / fov, hy = H2 * 0.66;
     const rows = [-99, -99, -99, -99, -99];
     return pts.map((p) => ({ p, x: W / 2 + ((p.az - az + 540) % 360 - 180) * ppd })).filter((q) => q.x > -60 && q.x < W + 60).sort((a, b) => a.x - b.x).map((q) => {
       const w = q.p.n.length * 6.9 + 16;
       let r = rows.findIndex((e2) => q.x - w / 2 > e2 + 6);
       if (r < 0) return null;
       rows[r] = q.x + w / 2;
-      const e = q.p.d < 34 ? -1.6 : q.p.el;
-      return { ...q, w, r, y: hy - e * 30, top: hy - 74 - r * 36 };
+      const e = q.p.d < 34 && !cam ? -1.6 : q.p.el;
+      const y = cam ? H2 / 2 + (pit - e) * ppd : hy - e * 30;
+      return { ...q, w, r, y, top: cam ? Math.min(y - 14, Math.max(250, Math.min(H2 - 40, H2 / 2 + pit * ppd)) - 84 - r * 38) : hy - 74 - r * 36 };
     }).filter(Boolean);
-  }, [az, box, pts]);
+  }, [az, box, pts, cam, pit]);
   const inertia = () => {
     if (Math.abs(v.current) < 0.04) return;
     v.current *= 0.94;
@@ -698,6 +758,10 @@ function Horizon({ ctx, onClose }) {
     d.m += Math.abs(dx);
     const k = (box[0] > 700 ? 110 : 66) / box[0];
     v.current = dx * k;
+    if (cam) {
+      off.current -= dx * 52 / box[0];
+      v.current = 0;
+    }
     setAz((a) => (a - dx * k + 360) % 360);
   }, up = () => {
     if (drag.current) {
@@ -712,8 +776,10 @@ function Horizon({ ctx, onClose }) {
       const h = e.webkitCompassHeading != null ? e.webkitCompassHeading : e.absolute && e.alpha != null ? 360 - e.alpha : null;
       if (h == null) return;
       got = true;
+      if (e.beta != null && Math.abs(e.gamma || 0) < 60) setPit((p) => p + (Math.max(-60, Math.min(60, e.beta - 90)) - p) * 0.25);
+      const h2 = (h + off.current + 360) % 360;
       setAz((a) => {
-        const d = (h - a + 540) % 360 - 180;
+        const d = (h2 - a + 540) % 360 - 180;
         return (a + d * 0.25 + 360) % 360;
       });
     };
@@ -731,6 +797,51 @@ function Horizon({ ctx, onClose }) {
       window.removeEventListener("deviceorientation", f);
     };
   }, [gyro]);
+  const vid = useRef(null), str = useRef(null), off = useRef(0);
+  const canC = DEMO && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && "ontouchstart" in window;
+  const stopC = () => {
+    if (str.current) str.current.getTracks().forEach((t) => t.stop());
+    str.current = null;
+    setCam(false);
+    setObs(null);
+    off.current = 0;
+  };
+  useEffect(() => () => {
+    if (str.current) str.current.getTracks().forEach((t) => t.stop());
+  }, []);
+  const startC = async () => {
+    if (cam) {
+      stopC();
+      setGyro(false);
+      return;
+    }
+    try {
+      if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) {
+        await DeviceOrientationEvent.requestPermission().catch(() => {
+        });
+      }
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false });
+      str.current = s;
+      setCam(true);
+      setDi(0);
+      setMins(Math.round((Date.now() - B.day0(Date.now())) / 6e4));
+      setGyro(true);
+      setTimeout(() => {
+        if (vid.current) {
+          vid.current.srcObject = s;
+          vid.current.play().catch(() => {
+          });
+        }
+      }, 30);
+      if (navigator.geolocation) navigator.geolocation.getCurrentPosition((p) => {
+        const lo = p.coords.longitude, la = p.coords.latitude, d = hav([lo, la], TORRE_LL);
+        if (d < 45 && d > 0.4) setObs({ lo, la, a: DEM && DEM.at ? DEM.at(lo, la) : p.coords.altitude || 1200 });
+      }, () => {
+      }, { timeout: 9e3, maximumAge: 6e4 });
+    } catch (e) {
+      ctx.actions.toast(e && e.name === "NotAllowedError" ? "Autoriza a câmara para veres os nomes por cima da paisagem" : "Câmara indisponível neste dispositivo");
+    }
+  };
   const canG = typeof DeviceOrientationEvent !== "undefined" && "ontouchstart" in window && !window.claude;
   const startG = async () => {
     try {
@@ -742,13 +853,13 @@ function Horizon({ ctx, onClose }) {
     } catch (e) {
     }
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-[66] flex flex-col bg-[#0B0E11] panel-in" }, /* @__PURE__ */ React.createElement("div", { className: "relative flex-1 min-h-0 overflow-hidden" }, /* @__PURE__ */ React.createElement("canvas", { ref: cv, tabIndex: 0, "aria-label": "Horizonte visto da Torre, arrasta para rodar", onKeyDown: (e) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-[66] flex flex-col bg-[#0B0E11] panel-in" }, /* @__PURE__ */ React.createElement("div", { className: "relative flex-1 min-h-0 overflow-hidden" }, cam && /* @__PURE__ */ React.createElement("video", { ref: vid, playsInline: true, muted: true, autoPlay: true, className: "absolute inset-0 w-full h-full", style: { objectFit: "cover" } }), /* @__PURE__ */ React.createElement("canvas", { ref: cv, tabIndex: 0, "aria-label": "Horizonte visto da Torre, arrasta para rodar", onKeyDown: (e) => {
     if (e.key === "ArrowLeft") setAz((a) => (a + 355) % 360);
     if (e.key === "ArrowRight") setAz((a) => (a + 5) % 360);
   }, onPointerDown: dn, onPointerMove: mv, onPointerUp: up, onPointerCancel: up, className: "absolute inset-0 w-full h-full", style: { touchAction: "none", cursor: "grab" } }), L.map(({ p, x, w, y, top }) => {
     const ok = p.d <= vis, on = sel && sel.n === p.n;
     return /* @__PURE__ */ React.createElement("button", { key: p.n, onClick: () => setSel(on ? null : p), className: "absolute text-center", style: { left: x - w / 2, top, width: w, opacity: ok ? 1 : 0.42 } }, /* @__PURE__ */ React.createElement("span", { className: "block text-[12.5px] font-bold whitespace-nowrap leading-none", style: { textShadow: "0 1px 6px #000c", color: on ? "#F59E0B" : "#fff" } }, p.n), /* @__PURE__ */ React.createElement("span", { className: "block mono text-[10.5px] leading-none mt-1 text-white/80 whitespace-nowrap", style: { textShadow: "0 1px 5px #000c" } }, ok ? Math.round(p.d) + " km" : "fora de vista"), /* @__PURE__ */ React.createElement("i", { className: "absolute left-1/2 w-px bg-white/45", style: { top: 30, height: Math.max(0, y - top - 32) } }));
-  }), /* @__PURE__ */ React.createElement("div", { className: "absolute top-0 inset-x-0 safe-top px-4 flex items-start gap-3 pointer-events-none" }, /* @__PURE__ */ React.createElement("button", { onClick: onClose, "aria-label": "Voltar", className: "pointer-events-auto w-11 h-11 rounded-full bg-[#0B0E11]/70 grid place-items-center flex-none" }, /* @__PURE__ */ React.createElement(Ic, { n: "arrowL", s: 18 })), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement("h2", { className: "serif text-[26px] leading-none", style: { textShadow: "0 1px 14px #000a" } }, "Horizonte da Torre"), /* @__PURE__ */ React.createElement("p", { className: "text-[13.5px] mt-1.5", style: { textShadow: "0 1px 8px #000c" } }, o.inC > 0.6 ? "Dentro da nuvem: não se vê nada" : seen.length ? "Vê-se até " + Math.round(vis) + " km. A mais longe: " + seen[0].n : "Vê-se até " + Math.round(vis) + " km")), canG && /* @__PURE__ */ React.createElement("button", { onClick: startG, "aria-label": "Apontar o telemóvel", className: `pointer-events-auto w-11 h-11 rounded-full grid place-items-center flex-none ${gyro ? "bg-[#38BDF8] text-[#07131A]" : "bg-[#0B0E11]/70"}` }, /* @__PURE__ */ React.createElement(Ic, { n: "compass", s: 19 })))), /* @__PURE__ */ React.createElement("div", { className: "px-5 pt-4 safe-bot pb-5 bg-[#0B0E11] border-t border-[#262F3A]" }, sel ? /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-3 pb-3 anim-fade" }, /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement("b", { className: "text-[17px]" }, sel.n), /* @__PURE__ */ React.createElement("div", { className: "text-[13.5px] text-white/65" }, num(sel.a), " m, a ", Math.round(sel.d), " km para ", ["norte", "nordeste", "este", "sudeste", "sul", "sudoeste", "oeste", "noroeste"][Math.round(sel.az / 45) % 8], ". ", sel.d <= vis ? "Visível a esta hora." : "Precisas de " + Math.round(sel.d) + " km de visibilidade.")), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => {
+  }), /* @__PURE__ */ React.createElement("div", { className: "absolute top-0 inset-x-0 safe-top px-4 flex items-start gap-3 pointer-events-none" }, /* @__PURE__ */ React.createElement("button", { onClick: onClose, "aria-label": "Voltar", className: "pointer-events-auto w-11 h-11 rounded-full bg-[#0B0E11]/70 grid place-items-center flex-none" }, /* @__PURE__ */ React.createElement(Ic, { n: "arrowL", s: 18 })), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement("h2", { className: "serif text-[26px] leading-none", style: { textShadow: "0 1px 14px #000a" } }, cam ? "Que serra é aquela?" : "Horizonte da Torre"), /* @__PURE__ */ React.createElement("p", { className: "text-[13.5px] mt-1.5", style: { textShadow: "0 1px 8px #000c" } }, cam ? obs ? "Nomes calculados a partir de onde estás. Arrasta para acertar." : "Como se estivesses na Torre. Arrasta para acertar a bússola." : o.inC > 0.6 ? "Dentro da nuvem: não se vê nada" : seen.length ? "Vê-se até " + Math.round(vis) + " km. A mais longe: " + seen[0].n : "Vê-se até " + Math.round(vis) + " km")), canC && /* @__PURE__ */ React.createElement("button", { onClick: startC, "aria-label": cam ? "Fechar a câmara" : "Ver na câmara", "aria-pressed": cam, className: `pointer-events-auto w-11 h-11 rounded-full grid place-items-center flex-none ${cam ? "bg-[#38BDF8] text-[#07131A]" : "bg-[#0B0E11]/70"}` }, /* @__PURE__ */ React.createElement(Ic, { n: "camera", s: 19 })), canG && !cam && /* @__PURE__ */ React.createElement("button", { onClick: startG, "aria-label": "Apontar o telemóvel", className: `pointer-events-auto w-11 h-11 rounded-full grid place-items-center flex-none ${gyro ? "bg-[#38BDF8] text-[#07131A]" : "bg-[#0B0E11]/70"}` }, /* @__PURE__ */ React.createElement(Ic, { n: "compass", s: 19 })))), /* @__PURE__ */ React.createElement("div", { className: "px-5 pt-4 safe-bot pb-5 bg-[#0B0E11] border-t border-[#262F3A]" }, sel ? /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-3 pb-3 anim-fade" }, /* @__PURE__ */ React.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React.createElement("b", { className: "text-[17px]" }, sel.n), /* @__PURE__ */ React.createElement("div", { className: "text-[13.5px] text-white/65" }, num(sel.a), " m, a ", Math.round(sel.d), " km para ", ["norte", "nordeste", "este", "sudeste", "sul", "sudoeste", "oeste", "noroeste"][Math.round(sel.az / 45) % 8], ". ", sel.d <= vis ? "Visível a esta hora." : "Precisas de " + Math.round(sel.d) + " km de visibilidade.")), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", onClick: () => {
     const b = B.days(F).map((d) => B.day(F, "vista", d)).filter(Boolean).find((r) => r.hs.some((h) => h.vis >= sel.d && h.el > 0 && h.inC < 0.4));
     if (b) {
       const h = b.hs.find((h2) => h2.vis >= sel.d && h2.el > 0 && h2.inC < 0.4);
@@ -951,4 +1062,218 @@ function InstallCard({ ctx }) {
       f((x) => x + 1);
     });
   } }, "Instalar no telemóvel") : ios ? /* @__PURE__ */ React.createElement("p", { className: "text-[13.5px] text-white/85 mt-3 leading-snug" }, "No Safari, toca em Partilhar e depois em ", /* @__PURE__ */ React.createElement("b", null, "Adicionar ao ecrã principal"), ".") : null));
+}
+function MapSheet({ peek, onSize, head, children, label }) {
+  const box = useRef(null), body = useRef(null), st = useRef({ i: 0, y: 0, d: null });
+  const [i, setI] = useState(0);
+  const wide = () => window.innerWidth >= 900;
+  const H = () => box.current ? box.current.parentElement.clientHeight : 600, stop = (k) => {
+    const h = H();
+    return [h - peek, Math.round(h * 0.46), 58][k];
+  };
+  const put = (y, an) => {
+    const e = box.current;
+    if (!e) return;
+    st.current.y = y;
+    e.style.transition = an ? "transform .42s cubic-bezier(.22,1,.36,1)" : "none";
+    e.style.transform = `translate3d(0,${y}px,0)`;
+    if (body.current) body.current.style.height = Math.max(0, H() - y - (e.firstChild ? e.firstChild.offsetHeight : 0)) + "px";
+  };
+  const go = (k) => {
+    st.current.i = k;
+    setI(k);
+    put(stop(k), true);
+    onSize && onSize(wide() ? 0 : k === 2 ? peek : H() - stop(k), wide() ? 400 : 0);
+  };
+  useEffect(() => {
+    put(H() + 20, false);
+    const t = requestAnimationFrame(() => go(wide() ? 1 : 0));
+    const ro = new ResizeObserver(() => go(st.current.i));
+    ro.observe(box.current.parentElement);
+    return () => {
+      cancelAnimationFrame(t);
+      ro.disconnect();
+      onSize && onSize(0);
+    };
+  }, [peek]);
+  const dn = (e) => {
+    if (e.target.closest("[data-nodrag]")) return;
+    st.current.d = { y0: e.clientY, s: st.current.y, t: performance.now(), ly: e.clientY, v: 0, m: 0 };
+  }, mv = (e) => {
+    const d = st.current.d;
+    if (!d) return;
+    const dy = e.clientY - d.y0, n = performance.now();
+    d.v = 0.6 * d.v + 0.4 * ((e.clientY - d.ly) / Math.max(1, n - d.t));
+    d.ly = e.clientY;
+    d.t = n;
+    d.m = Math.max(d.m, Math.abs(dy));
+    if (d.m > 5) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch (x) {
+      }
+      let y = d.s + dy;
+      const lo = stop(2), hi = stop(0);
+      if (y < lo) y = lo - (lo - y) * 0.2;
+      if (y > hi) y = hi + (y - hi) * 0.25;
+      put(y, false);
+    }
+  }, up = (e) => {
+    const d = st.current.d;
+    st.current.d = null;
+    if (!d) return;
+    if (d.m <= 5) {
+      if (!e.target.closest("button,a,input")) go((st.current.i + 1) % 3);
+      return;
+    }
+    const y = st.current.y + d.v * 190;
+    let b = 0, bd = 1e9;
+    [0, 1, 2].forEach((k) => {
+      const q = Math.abs(stop(k) - y);
+      if (q < bd) {
+        bd = q;
+        b = k;
+      }
+    });
+    buzz(6);
+    go(b);
+  };
+  return /* @__PURE__ */ React.createElement("div", { ref: box, className: "absolute left-0 right-0 top-0 bottom-0 z-20 rounded-t-[26px] sheet", role: "region", "aria-label": label }, /* @__PURE__ */ React.createElement("div", { className: "cursor-grab", style: { touchAction: "none" }, onPointerDown: dn, onPointerMove: mv, onPointerUp: up, onPointerCancel: up }, /* @__PURE__ */ React.createElement("button", { "data-nodrag": true, onClick: () => go((i + 1) % 3), "aria-label": i === 2 ? "Recolher painel" : "Abrir painel", className: "block w-full pt-2.5 pb-2" }, /* @__PURE__ */ React.createElement("i", { className: "block mx-auto w-9 h-[5px] rounded-full bg-white/30" })), head), /* @__PURE__ */ React.createElement("div", { ref: body, className: i === 0 ? "overflow-hidden" : "scroll", style: { overflowY: i === 0 ? "hidden" : "auto" } }, children));
+}
+const Quick = ({ i, t, on, onClick }) => /* @__PURE__ */ React.createElement("button", { "data-nodrag": true, onClick, "aria-pressed": on, className: `flex-1 h-[62px] rounded-[18px] flex flex-col items-center justify-center gap-1.5 text-[12px] font-bold ${on ? "bg-[#38BDF8] text-[#07131A]" : "bg-white/[.08]"}` }, /* @__PURE__ */ React.createElement(Ic, { n: i, s: 19 }), t);
+const skyTxt = (o) => o.inC > 0.55 ? "dentro da nuvem" : o.sn > 0.05 ? "a nevar" : o.P > 0.15 ? "com chuva" : o.sea > 0.45 ? "mar de nuvens" : o.el < -6 ? o.cc < 30 ? "noite limpa" : "noite com nuvens" : o.cc < 20 ? "céu limpo" : o.cc < 70 ? "algumas nuvens" : "céu encoberto";
+const Arrow = ({ d, s = 16 }) => /* @__PURE__ */ React.createElement("svg", { width: s, height: s, viewBox: "0 0 24 24", "aria-hidden": "true", style: { transform: `rotate(${(d + 180) % 360}deg)` } }, /* @__PURE__ */ React.createElement("path", { d: "M12 2l6.5 18L12 15.6 5.5 20z", fill: "currentColor" }));
+function WindKey({ o, bottom, dk }) {
+  if (o.wd == null) return null;
+  return /* @__PURE__ */ React.createElement("div", { className: (dk ? "mapkey " : "") + "absolute left-3 z-20 rounded-[18px] px-3.5 py-2.5 anim-fade", style: { bottom, background: "rgba(11,14,17,.86)", border: "1px solid #262F3A" } }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 text-[13.5px] font-bold" }, /* @__PURE__ */ React.createElement("span", { className: "text-[#38BDF8]" }, /* @__PURE__ */ React.createElement(Arrow, { d: o.wd })), Math.round(o.w), " km/h de ", B.rose(o.wd), /* @__PURE__ */ React.createElement("span", { className: "font-normal text-white/60" }, "rajadas ", Math.round(o.g))), /* @__PURE__ */ React.createElement("div", { className: "h-1.5 rounded-full mt-2", style: { background: "linear-gradient(90deg,#c7edfa,#2dd4bf 20%,#fad640 40%,#f77321 60%,#db1f4d 80%,#9e33cc)" } }), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between mono text-[10.5px] text-white/55 mt-1" }, [0, 20, 40, 60, 80, "100+"].map((x) => /* @__PURE__ */ React.createElement("span", { key: x }, x))));
+}
+function SlopeKey({ bottom, dk }) {
+  return /* @__PURE__ */ React.createElement("div", { className: (dk ? "mapkey " : "") + "absolute left-3 z-20 rounded-[18px] px-3.5 py-2.5 anim-fade", style: { bottom, background: "rgba(11,14,17,.86)", border: "1px solid #262F3A", maxWidth: 290 } }, /* @__PURE__ */ React.createElement("b", { className: "text-[13.5px]" }, "Declive do terreno"), /* @__PURE__ */ React.createElement("div", { className: "flex gap-1 mt-2" }, [["30°", "#fadb40"], ["35°", "#fa8c1f"], ["40°", "#e6292e"], ["45°+", "#85249e"]].map(([t, c]) => /* @__PURE__ */ React.createElement("span", { key: t, className: "flex-1 min-w-[46px]" }, /* @__PURE__ */ React.createElement("i", { className: "block h-1.5 rounded-full", style: { background: c } }), /* @__PURE__ */ React.createElement("span", { className: "mono text-[10.5px] text-white/65" }, t)))), /* @__PURE__ */ React.createElement("p", { className: "text-[11.5px] text-white/60 mt-1.5 leading-snug" }, "Pontos a cada 29 m: não mostra ressaltos pequenos. Não é um boletim de avalanches."));
+}
+const FLY = [["Torre", "O ponto mais alto de Portugal continental, a 1993 m.", -7.6122, 40.3217, 46, 1.2, 0.6], ["Cântaro Magro", "Agulha de granito a 1928 m, sobre o Covão d’Ametade.", -7.5985, 40.329, 26, 1.24, 1.5], ["Vale do Zêzere", "Vale glaciar em U, aberto pelo gelo até Manteigas.", -7.57, 40.356, 52, 1.27, 0.25], ["Covão dos Conchos", "A lagoa com o túnel que leva água à Lagoa Comprida.", -7.6099, 40.364, 26, 1.12, -0.5], ["Lagoa Comprida", "A maior lagoa da serra, represada a 1600 m.", -7.6454, 40.3615, 34, 1.15, -0.9], ["Penhas Douradas", "Fragas viradas a Manteigas e ao vale.", -7.5643, 40.4075, 40, 1.2, 2.4]];
+function Fly({ ctx, onEnd }) {
+  const [k, setK] = useState(0);
+  const w = ctx.worldRef.current;
+  useEffect(() => {
+    if (!w) return;
+    w.showRoute(null);
+    w.cine(true, 0.055);
+    return () => {
+      w.cine(false);
+    };
+  }, []);
+  useEffect(() => {
+    if (!w) return;
+    const s2 = FLY[k];
+    w.look({ ...w.point(s2[2], s2[3]), r: s2[4], ph: s2[5], th: s2[6] });
+    const t = setTimeout(() => {
+      if (k < FLY.length - 1) setK(k + 1);
+      else onEnd();
+    }, k ? 7800 : 8600);
+    return () => clearTimeout(t);
+  }, [k]);
+  const s = FLY[k];
+  return /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-30 flex flex-col justify-end", onClick: () => k < FLY.length - 1 ? setK(k + 1) : onEnd() }, /* @__PURE__ */ React.createElement("button", { onClick: (e) => {
+    e.stopPropagation();
+    onEnd();
+  }, "aria-label": "Terminar o voo", className: "absolute right-3 w-11 h-11 rounded-full glass grid place-items-center", style: { top: "max(12px,env(safe-area-inset-top))" } }, /* @__PURE__ */ React.createElement(Ic, { n: "x", s: 17 })), /* @__PURE__ */ React.createElement("div", { className: "px-5 pb-6 pt-24", style: { background: "linear-gradient(0deg,rgba(6,9,12,.88),transparent)" } }, /* @__PURE__ */ React.createElement("div", { key: k, className: "anim-up" }, /* @__PURE__ */ React.createElement("h2", { className: "serif text-[42px] leading-[.95]" }, s[0]), /* @__PURE__ */ React.createElement("p", { className: "text-[15.5px] text-white/80 mt-2 leading-snug", style: { maxWidth: 420 } }, s[1])), /* @__PURE__ */ React.createElement("div", { className: "flex gap-1.5 mt-5" }, FLY.map((x, i) => /* @__PURE__ */ React.createElement("i", { key: i, className: "flex-1 h-[3px] rounded-full overflow-hidden bg-white/25" }, /* @__PURE__ */ React.createElement("b", { className: "block h-full bg-white", style: { width: i < k ? "100%" : i > k ? 0 : void 0, animation: i === k ? "flybar " + (k ? 7.8 : 8.6) + "s linear both" : "none" } }))))));
+}
+async function makeCard(ctx, ms) {
+  const w = ctx.worldRef.current, W = 1080, H = 1350, c = w.snap(W, H), x = c.getContext("2d"), o = B.twin(ctx.F, ms);
+  const fam = getComputedStyle(document.querySelector(".serif") || document.body).fontFamily, cond = /Shoulders|Antonio|Condensed/i.test(fam), fu = (window.__fontUI || "Inter Tight") + ",sans-serif";
+  try {
+    await Promise.all([document.fonts.load("800 100px " + fam.split(",")[0]), document.fonts.load("600 30px " + fu.split(",")[0])]);
+  } catch (e) {
+  }
+  let g = x.createLinearGradient(0, 0, 0, 360);
+  g.addColorStop(0, "rgba(5,8,12,.62)");
+  g.addColorStop(1, "rgba(5,8,12,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, 360);
+  g = x.createLinearGradient(0, H - 620, 0, H);
+  g.addColorStop(0, "rgba(5,8,12,0)");
+  g.addColorStop(0.6, "rgba(5,8,12,.72)");
+  g.addColorStop(1, "rgba(5,8,12,.94)");
+  x.fillStyle = g;
+  x.fillRect(0, H - 620, W, 620);
+  x.textBaseline = "alphabetic";
+  x.fillStyle = "#fff";
+  x.font = "800 38px " + fu;
+  x.fillText("ESTRELA", 64, 100);
+  const ew = x.measureText("ESTRELA ").width;
+  x.fillStyle = "#38BDF8";
+  x.fillText("360", 64 + ew, 100);
+  x.fillStyle = "rgba(255,255,255,.82)";
+  x.textAlign = "right";
+  x.font = "600 30px " + fu;
+  x.fillText("Torre, 1993 m", W - 64, 99);
+  x.textAlign = "left";
+  const d = new Date(ms), big = skyTxt(o).replace(/^./, (q) => q.toUpperCase()), up = cond ? big.toUpperCase() : big;
+  let fs = cond ? 170 : 128;
+  do {
+    x.font = "800 " + fs + "px " + fam;
+    fs -= 4;
+  } while (x.measureText(up).width > W - 128 && fs > 60);
+  x.fillStyle = "#fff";
+  x.fillText(up, 60, H - 268);
+  x.font = "600 40px " + fu;
+  x.fillStyle = "rgba(255,255,255,.88)";
+  x.fillText(DWL[d.getDay()] + ", " + d.getDate() + " de " + ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][d.getMonth()] + ", às " + B.hm(Math.round(ms / 6e5) * 6e5), 64, H - 196);
+  const L = [[Math.round(o.T) + "°", "na Torre"], [Math.round(o.g) + " km/h", "de rajada"], [(o.vis < 1 ? "<1" : Math.round(o.vis)) + " km", "de vista"], [Math.round(o.base) + " cm", "de neve"]];
+  const cw = (W - 128) / 4;
+  L.forEach(([a, b], i) => {
+    x.font = "800 46px " + fu;
+    x.fillStyle = "#fff";
+    x.fillText(a, 64 + i * cw, H - 108);
+    x.font = "500 27px " + fu;
+    x.fillStyle = "rgba(255,255,255,.66)";
+    x.fillText(b, 64 + i * cw, H - 68);
+  });
+  x.font = "500 21px " + fu;
+  x.fillStyle = "rgba(255,255,255,.5)";
+  x.fillText("Previsão Open-Meteo. Relevo SRTM e EU-DEM. Imagem Sentinel-2 cloudless por EOX.", 64, H - 26);
+  return c;
+}
+function Postal({ ctx, ms, onClose }) {
+  const [u, setU] = useState(null), bl = useRef(null);
+  useEffect(() => {
+    let ok = true;
+    (async () => {
+      try {
+        const c = await makeCard(ctx, ms);
+        c.toBlob((b) => {
+          if (!ok || !b) return;
+          bl.current = b;
+          setU(URL.createObjectURL(b));
+        }, "image/jpeg", 0.92);
+      } catch (e) {
+        console.error(e);
+        ctx.actions.toast("Não foi possível criar o postal");
+        onClose();
+      }
+    })();
+    return () => {
+      ok = false;
+    };
+  }, []);
+  useEffect(() => () => {
+    u && URL.revokeObjectURL(u);
+  }, [u]);
+  const nm = "estrela360-" + B.iso(ms) + ".jpg";
+  const save = () => {
+    const a = document.createElement("a");
+    a.href = u;
+    a.download = nm;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  const send = () => {
+    const f = new File([bl.current], nm, { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "Serra da Estrela" }).catch(() => {
+    });
+    else save();
+  };
+  const can = typeof navigator.canShare === "function" && "ontouchstart" in window;
+  return /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-[70] flex flex-col items-center justify-center p-5 anim-fade", style: { background: "rgba(4,6,9,.86)" }, onClick: onClose }, /* @__PURE__ */ React.createElement("div", { className: "w-full flex flex-col items-center", style: { maxWidth: 420 }, onClick: (e) => e.stopPropagation() }, u ? /* @__PURE__ */ React.createElement("img", { src: u, alt: "Postal da Serra da Estrela", className: "rounded-[22px] anim-pop", style: { maxHeight: "66dvh", boxShadow: "0 30px 80px #000" } }) : /* @__PURE__ */ React.createElement("div", { className: "grid place-items-center", style: { height: "50dvh" } }, /* @__PURE__ */ React.createElement("i", { className: "inline-block w-9 h-9 rounded-full border-[3px] border-[#262F3A] border-t-[#38BDF8] spin" })), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mt-5 w-full" }, /* @__PURE__ */ React.createElement(Btn, { kind: "hot", className: "flex-1 !h-12", onClick: can ? send : save }, can ? "Partilhar" : "Guardar imagem"), /* @__PURE__ */ React.createElement(Btn, { kind: "ghost", className: "flex-1 !h-12", onClick: onClose }, "Fechar"))));
 }

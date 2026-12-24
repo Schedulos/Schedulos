@@ -8,6 +8,7 @@ const n=(s,k)=>s.split(',').map(v=>v===''?null:+v*(k||1));
 
 /* ---------- previsão embutida (real, Open-Meteo, 23 dez 2026 22:50) ---------- */
 const SNAP={at:Date.UTC(2026,11,23,22,50),t0:1797984000000,step:3,
+WD:[358,8,16,41,49,53,62,66,60,56,46,41,90,119,99,102,101,102,104,117,131,125,117,138,157,189,229,270,304,306,310,330,344,353,347,360,21,30,32,41,39,34,38,48,53,54,63,75,124,138,164,252,236,264,315,279,283,286,292,290,292,318,330,331,328,325,324,320,318,320,322,325,326,325,324,325,325,322,319,324,329,329,323,308,296,293,292,293,296,300,304,304,303,304,306,304],
 T:n('13,24,30,47,68,66,49,48,52,53,46,54,113,99,74,59,45,44,43,49,89,83,60,60,69,66,64,52,88,95,64,52,45,34,27,38,54,53,23,20,11,18,10,13,29,34,4,-5,-9,-7,-5,-1,34,32,3,1,-4,-11,-10,2,14,-9,-30,-37,-43,-52,-58,-47,-36,-35,-39,-48,-57,-58,-54,-41,-30,-34,-44,-52,-57,-53,-43,-30,-17,-9,-2,8,17,23,27,29,29,25,20,21',.1),
 RH:n('77,80,83,68,64,59,47,49,38,36,41,31,33,68,39,19,21,23,26,30,27,38,27,22,18,17,19,22,32,31,17,24,47,91,71,36,65,44,66,63,66,66,70,70,66,63,78,85,83,63,64,60,51,66,87,72,56,55,88,95,88,75,86,86,90,97,96,90,86,90,96,97,98,99,97,86,79,87,99,100,98,97,95,95,96,98,100,100,100,100,100,100,100,100,100,100'),
 P:n('0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,39,0,2,2,2,0,0,0,0,9,9,3,3,0,0,0,0,3,3,0,0,0,0,0,0,33,33,99,99,99,99,99,99,75,75,81',.1),
@@ -22,10 +23,10 @@ C8:n('21,26,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 C7:n('0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,3,22,4,0,0,0,2,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,1,0,4,6,0')};
 
 /* ---------- pedido em direto ---------- */
-const VARS='temperature_2m,relative_humidity_2m,precipitation,snowfall,snow_depth,visibility,wind_speed_10m,wind_gusts_10m,cloud_cover,cloud_cover_900hPa,cloud_cover_850hPa,cloud_cover_800hPa,cloud_cover_700hPa';
+const VARS='temperature_2m,relative_humidity_2m,precipitation,snowfall,snow_depth,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,cloud_cover_900hPa,cloud_cover_850hPa,cloud_cover_800hPa,cloud_cover_700hPa';
 const URL_=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&elevation=1993&hourly=${VARS}&forecast_days=14&temporal_resolution=hourly_3&timezone=GMT&timeformat=unixtime`;
 async function fetchLive(){const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);try{const r=await fetch(URL_,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);const h=(await r.json()).hourly;
-  return {at:Date.now(),t0:h.time[0]*1000,step:(h.time[1]-h.time[0])/3600,T:h.temperature_2m,RH:h.relative_humidity_2m,P:h.precipitation,SN:h.snowfall,SD:h.snow_depth[0]||0,V:h.visibility.map(v=>v==null?null:v/1000),W:h.wind_speed_10m,G:h.wind_gusts_10m,C:h.cloud_cover,C9:h.cloud_cover_900hPa,C85:h.cloud_cover_850hPa,C8:h.cloud_cover_800hPa,C7:h.cloud_cover_700hPa};}finally{clearTimeout(to);}}
+  return {at:Date.now(),t0:h.time[0]*1000,step:(h.time[1]-h.time[0])/3600,T:h.temperature_2m,RH:h.relative_humidity_2m,P:h.precipitation,SN:h.snowfall,SD:h.snow_depth[0]||0,V:h.visibility.map(v=>v==null?null:v/1000),W:h.wind_speed_10m,G:h.wind_gusts_10m,WD:h.wind_direction_10m||null,C:h.cloud_cover,C9:h.cloud_cover_900hPa,C85:h.cloud_cover_850hPa,C8:h.cloud_cover_800hPa,C7:h.cloud_cover_700hPa};}finally{clearTimeout(to);}}
 
 /* ---------- astronomia ---------- */
 function sunPos(ms,lat,lon){lat=lat==null?LAT:lat;lon=lon==null?LON:lon;const d=ms/D-10957.5;const g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=23.439*RAD;
@@ -46,12 +47,15 @@ const wetBulb=(T,R)=>T*Math.atan(.151977*Math.sqrt(R+8.313659))+Math.atan(T+R)-M
 const chill=(T,w)=>T<=10&&w>4.8?Math.min(T,13.12+.6215*T-11.37*Math.pow(w,.16)+.3965*T*Math.pow(w,.16)):T;
 
 /* ---------- constrói a série horária ---------- */
+const mixA=(a,b,f)=>{if(a==null)a=b==null?0:b;if(b==null)b=a;return (a+(((b-a+540)%360)-180)*f+360)%360;};
+const ROSE=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'];const rose=d=>ROSE[Math.round(d/45)%8];
 function build(raw,kind){const h=[],N=raw.T.length,st=raw.step;let base=(raw.SD||0)*100,line=base>1?1700:2150;
   const ip=(a,i,f)=>{const x=a[i],y=a[Math.min(N-1,i+1)];return x==null?(y==null?0:y):y==null?x:x+(y-x)*f;};
   for(let i=0;i<N-1;i++)for(let s=0;s<st;s++){const f=s/st,ms=raw.t0+(i*st+s)*H;const T=ip(raw.T,i,f),RH=ip(raw.RH,i,f),P=(raw.P[i+1]||0)/st;
     const fr=clamp((1.2-T)/1.7,0,1),sn=Math.max(P*.7*fr,raw.SN?(raw.SN[i+1]||0)/st:0),w=ip(raw.W,i,f);
     base=Math.max(0,base+sn-Math.max(0,T)*.083);if(sn>.02)line=Math.min(line,clamp(1993-(1-T)/.0065,900,2050));line=Math.min(2150,line+Math.max(0,T)*3+(base<=0?40:0));
     const o={ms,T,RH,P,sn,base,line,vis:ip(raw.V,i,f),w,g:ip(raw.G,i,f),cc:ip(raw.C,i,f),c9:ip(raw.C9,i,f),c85:ip(raw.C85,i,f),c8:ip(raw.C8,i,f),c7:ip(raw.C7,i,f)};
+    o.wd=raw.WD?mixA(raw.WD[i],raw.WD[Math.min(N-1,i+1)],f):null;
     o.tw=wetBulb(T,RH);o.feel=chill(T,w);const s0=sunPos(ms);o.el=s0.el;o.az=s0.az;
     o.inC=Math.max(1-sm(.4,2.5,o.vis),sm(55,95,o.c8)*(1-sm(6,20,o.vis)));
     o.sea=clamp(sm(18,60,Math.max(o.c9,o.c85))*(1-sm(20,70,Math.max(o.c8,o.c7)))*sm(4,14,o.vis),0,1);
@@ -93,6 +97,7 @@ function snowOutlook(F,now){now=now||Date.now();const w=[];let c=null,sum=0,cold
 
 /* ---------- estado contínuo para o gémeo digital ---------- */
 function twin(F,ms){const x=clamp((ms-F.t0)/H,0,F.h.length-1.001),i=Math.floor(x),f=x-i,a=F.h[i],b=F.h[i+1],o={ms};['T','RH','P','sn','base','line','vis','w','g','cc','c9','c85','c8','sea','inC','feel'].forEach(k=>o[k]=a[k]+(b[k]-a[k])*f);
+  o.wd=a.wd==null?null:mixA(a.wd,b.wd,f);
   const s=sunPos(ms),m=moonPos(ms);o.el=s.el;o.az=s.az;o.mel=m.el;o.maz=m.az;o.mk=moonIll(ms).k;const lw=o.c9+o.c85;o.seaAlt=lw>1?(o.c9*1000+o.c85*1450)/lw:1300;o.rain=Math.max(0,o.P-o.sn);return o;}
 
 /* ---------- eventos para a máquina do tempo ---------- */
@@ -229,5 +234,5 @@ try{window.addEventListener('storage',e=>{if(e.key==='e3_bk'||e.key==='e3_dy'){n
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db');if(!db)return;net._db=db;
   const sub=(col,k)=>db.collection(col).onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());net[k]=s.metadata&&s.metadata.fromCache?{...net[k],...m}:{...m};net.mode='shared';net.bump();},()=>{});sub('bookings','bk');sub('days','dy');}catch(e){}})();
 
-window.BR={SNAP,build,fetchLive,at,sunPos,moonPos,moonIll,sunTimes,day0,addDays,ACT,factors,score,day,days,best,lvl,snowOutlook,twin,events,RULE,iso,fromIso,deadline,canBook,validUntil,lessonGroups,quote,live,rid,parse,people,trip,hm,net,LS,H,D,sm,clamp,f1,CITY,PROF,RLV,road,roadSay,where,ART,ARD};
+window.BR={SNAP,build,fetchLive,at,sunPos,moonPos,moonIll,sunTimes,day0,addDays,ACT,factors,score,day,days,best,lvl,snowOutlook,twin,events,RULE,iso,fromIso,deadline,canBook,validUntil,lessonGroups,quote,live,rid,parse,people,trip,hm,net,LS,H,D,sm,clamp,f1,CITY,PROF,RLV,rose,road,roadSay,where,ART,ARD};
 })();
