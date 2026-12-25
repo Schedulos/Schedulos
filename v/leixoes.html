@@ -28,7 +28,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-weight:800;font-stret
 .topo{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--noite);color:#fff}
 .topo picture img,.topo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .topo>video{opacity:0;transition:opacity .25s}.topo>video.on{opacity:1}
-.topo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,19,34,.82),rgba(13,19,34,.35) 32%,transparent 46%,transparent 66%,rgba(6,20,14,.8) 84%,rgba(6,20,14,.9))}
+.topo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,19,34,.82),rgba(13,19,34,.35) 32%,transparent 46%,transparent 58%,rgba(6,20,14,.82) 76%,rgba(6,20,14,.92))}
 .barra{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) var(--m) 18px}
 .logo{font-size:22px;font-weight:500;letter-spacing:-.04em}.logo i{font-style:normal;color:#ff8a1f}
 .barra .bt{padding:11px 18px;font-size:14px}
@@ -41,7 +41,7 @@ h1{font-size:clamp(33px,9.6vw,46px)}
 .bt.r{background:var(--red);color:#fff}
 .bt.r svg{flex:none}
 @media(hover:hover){.bt:hover{background:var(--am);color:var(--tinta)}}
-.ver .bt{width:100%;padding:19px}
+.ver .bts{display:grid;gap:10px}.ver .bt{width:100%;padding:17px 14px;white-space:nowrap}
 
 /* os quatro clipes */
 .sec{padding:clamp(64px,9vw,130px) 0}
@@ -51,6 +51,12 @@ h1{font-size:clamp(33px,9.6vw,46px)}
 .cl video{display:block;width:100%;height:100%;object-fit:cover}
 .cl h3{font-size:clamp(20px,1.7vw,25px);margin:20px 0 8px}
 .cl p{color:var(--tinta2);max-width:36ch}
+
+/* a aplicação, viva */
+.prueba{background:var(--tinta);color:#fff}
+.prueba .in{padding:0 var(--m)}.prueba h2{padding:0;margin:0}
+.prueba p{margin:18px 0 28px;font-size:18px;max-width:44ch}
+.fone{display:none}
 
 /* ligação ao que existe */
 .liga{background:#fff}
@@ -90,17 +96,23 @@ dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain
   .fita::-webkit-scrollbar{display:none}
   .cl{flex:0 0 74vw;max-width:340px;scroll-snap-align:start}
   .liga .in{grid-template-columns:1fr}
-  .placa{padding:32px 22px}.conv{padding-inline:14px}.bts .bt{width:100%}
+  .placa{padding:32px 22px}.conv{padding-inline:14px}.bts .bt,.prueba .bt{width:100%}
+}
+@media(min-width:900px){
+  .prueba{padding:clamp(56px,6vw,90px) 0}
+  .prueba .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+  .fone{display:block;width:400px;max-width:100%;justify-self:center;height:min(810px,88vh);min-height:620px;padding:10px;background:#05070d;border-radius:50px;box-shadow:0 40px 90px -30px rgba(0,8,12,.8),inset 0 0 0 2px #35505a}
+  .fone iframe{display:block;width:100%;overflow:hidden;height:100%;border:0;border-radius:40px;background:#fff}
 }
 @media(min-aspect-ratio:1/1){
   .topo::after{background:linear-gradient(90deg,rgba(13,19,34,.96),rgba(13,19,34,.88) 34%,rgba(13,19,34,.14) 56%,transparent 70%),linear-gradient(180deg,rgba(13,19,34,.7),transparent 24%)}
   .topo picture img,.topo>video{object-position:100% 60%}
   .dito{top:auto;bottom:calc(50% - 30px);right:auto;width:min(44vw,680px)}
-  .ver{top:calc(50% + 62px);bottom:auto;right:auto;width:min(38vw,480px)}
+  .ver{top:calc(50% + 62px);bottom:auto;right:auto;width:max-content}.ver p{max-width:min(38vw,480px)}
   h1{font-size:clamp(36px,4.9vw,78px)}.para{margin-bottom:20px}.para img{height:44px}
-  .ver p{font-size:18px;margin-bottom:26px}.ver .bt{width:auto;padding:19px 30px}
+  .ver p{font-size:18px;margin-bottom:26px}.ver .bts{grid-template-columns:auto auto;justify-content:start}.ver .bt{width:auto;padding:19px 26px}
 }
-@media(min-aspect-ratio:1/1) and (max-height:640px){.topo{min-height:420px}.dito{bottom:calc(50% - 10px)}.ver{top:calc(50% + 28px)}h1{font-size:clamp(26px,3.9vw,52px)}.ver p{font-size:15px;margin-bottom:14px}}
+@media(min-aspect-ratio:1/1) and (max-height:640px){.topo{min-height:420px}.dito{bottom:calc(50% - 10px)}.ver{top:calc(50% + 28px)}h1{font-size:clamp(26px,3.9vw,52px)}.ver p{font-size:15px;margin-bottom:14px}.ver .bt{padding:13px 18px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -118,7 +130,10 @@ dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain
   </div>
   <div class="ver">
     <p>Uma aplicação para os bilhetes, o cartão, a loja e a história do Leixões. O protótipo já funciona.</p>
-    <button class="bt r" id="ver"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 0l15 9-15 9z" fill="currentColor"/></svg>Ver o filme de 1 minuto</button>
+    <div class="bts">
+      <button class="bt r" id="ver"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 0l15 9-15 9z" fill="currentColor"/></svg>Ver o filme de 1 minuto</button>
+      <a class="bt l" href="/v/leixoes-app">Experimentar a aplicação</a>
+    </div>
   </div>
 </header>
 
@@ -130,6 +145,17 @@ dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain
     <article class="cl"><button aria-label="Parar ou continuar o vídeo do cartão de sócio"><video muted loop playsinline preload="none" poster="/assets/v/leixoes-bilhete.jpg" data-s="/assets/v/leixoes-bilhete.mp4"></video></button><h3>O cartão e os bilhetes</h3><p>O código abre a porta no dia do jogo. Quem não pode ir passa o bilhete a um amigo.</p></article>
     <article class="cl"><button aria-label="Parar ou continuar o vídeo da loja"><video muted loop playsinline preload="none" poster="/assets/v/leixoes-loja.jpg" data-s="/assets/v/leixoes-loja.mp4"></video></button><h3>A loja num cais</h3><p>Cada artigo chega no seu contentor e a camisola já mostra o nome. O jogo da grua dá desconto.</p></article>
     <article class="cl"><button aria-label="Parar ou continuar o vídeo da história do clube"><video muted loop playsinline preload="none" poster="/assets/v/leixoes-clube.jpg" data-s="/assets/v/leixoes-clube.mp4"></video></button><h3>A história do clube</h3><p>O emblema peça a peça, a sardinha que ajudou a pagar o estádio e a Taça de 1961.</p></article>
+  </div>
+</section>
+
+<section class="sec prueba">
+  <div class="in">
+    <div>
+      <h2>Experimentem agora</h2>
+      <p>Não é preciso instalar nada. Abre no telemóvel ou no computador, tal como esta página.</p>
+      <a class="bt" href="/v/leixoes-app">Abrir a aplicação</a>
+    </div>
+    <div class="fone"><iframe id="app" title="Protótipo da aplicação do Leixões" data-src="/v/leixoes-app"></iframe></div>
   </div>
 </section>
 
@@ -169,7 +195,7 @@ dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain
 <dialog id="sala" aria-label="Filme da aplicação do Leixões">
   <video id="v" playsinline preload="none" controls poster="/assets/v/leixoes-poster.jpg"></video>
   <button class="fecha" id="fecha" aria-label="Fechar o filme"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
-  <div class="depois"><a class="bt" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar 15 minutos</a><button class="bt l" id="outra">Ver outra vez</button></div>
+  <div class="depois"><a class="bt r" href="/v/leixoes-app">Experimentar a aplicação</a><a class="bt" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar 15 minutos</a><button class="bt l" id="outra">Ver outra vez</button></div>
 </dialog>
 
 <script>
@@ -190,6 +216,8 @@ if(calmo){ab.remove();aberta()}else{
 var cs=[].slice.call(document.querySelectorAll('.cl video'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;if(!calmo&&!v.dataset.p)v.play().catch(function(){})}else v.pause()})},{threshold:.35});
 cs.forEach(function(v){io.observe(v);v.parentNode.addEventListener('click',function(){if(!v.src)v.src=v.dataset.s;if(v.paused){delete v.dataset.p;v.play()}else{v.dataset.p=1;v.pause()}})});
+// a aplicação só carrega no computador e quando está quase à vista
+(function(){var f=$('app'),m=matchMedia('(min-width:900px)');function ve(){if(!m.matches||f.src)return;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){f.src=f.dataset.src;o.disconnect()}},{rootMargin:'300px'}).observe(f)}ve();m.addEventListener('change',ve)})();
 // filme
 var s=$('sala'),v=$('v');
 $('ver').addEventListener('click',function(){if(!v.src)v.src=B+'.mp4';s.classList.remove('fimdo');s.showModal();document.body.classList.add('aberto');cs.forEach(function(c){c.pause()});v.currentTime=0;v.play().catch(function(){})});

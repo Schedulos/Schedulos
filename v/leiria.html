@@ -4,116 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>União de Leiria · App de sócio e bilheteira 3D · Schedulos</title>
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="O Magalhães Pessoa em 3D, na mão de cada sócio">
-<meta property="og:description" content="45 segundos com o protótipo que preparámos para completar a aplicação da União de Leiria.">
+<title>O Magalhães Pessoa em 3D, proposta da Schedulos à União de Leiria</title>
+<meta name="description" content="Protótipo com o Estádio Dr. Magalhães Pessoa em 3D, para completar a aplicação da União de Leiria.">
+<meta name="theme-color" content="#16204a">
+<meta property="og:title" content="Do castelo à cadeira de cada sócio">
+<meta property="og:description" content="O Magalhães Pessoa em 3D, para completar a aplicação da União de Leiria. Num vídeo de 45 segundos.">
 <meta property="og:image" content="https://schedulos.com/assets/v/leiria-email.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='46' cy='44' r='7' fill='%23ff8a1f'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="preload" href="/assets/fonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#000;--tx:#dcdcde;--ghost-tx:#66666d;--dim:#8a8a90;--line:#2a2a2e;--amb:#ff8a1f;--amb2:#ff5a1f;--ease:cubic-bezier(.2,.7,.2,1)}
+@font-face{font-family:'Spartan';font-weight:700;font-display:swap;src:url(/assets/fonts/league-spartan-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Spartan';font-weight:800;font-display:swap;src:url(/assets/fonts/league-spartan-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument';font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2')}
+:root{--az:#0a76bd;--noche:#16204a;--oro:#e3131b;--tinta:#16204a;--suave:#56607f;--fondo:#fff;--raya:#d5d9dc;--m:clamp(20px,5vw,76px);--d:'Spartan','Arial Black',sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);font:400 17px/1.5 Instrument,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.aberto{overflow:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-nav{position:sticky;top:0;z-index:30;background:linear-gradient(#000 55%,transparent)}
-nav .in{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1240px;margin:0 auto}
-.logo{font-size:22px;font-weight:500;letter-spacing:-.04em}.logo i{font-style:normal;color:var(--amb)}
-.btn{display:inline-block;background:#fff;color:#000;font-size:13px;font-weight:500;padding:13px 26px;border:0;cursor:pointer;transition:background .2s,transform .2s,border-color .2s,color .2s;font-family:inherit}
-.btn:hover{background:var(--amb);transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--amb);color:#fff}
-.k{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:7px 16px 7px 8px;font-size:12px;color:#c8c8cc;background:rgba(255,255,255,.02)}
-.k img{height:22px;width:auto}
-.sh{padding:40px 0 36px}
-.sh h1{font-weight:400;letter-spacing:-.06em;line-height:.95;font-size:clamp(42px,7.4vw,104px);margin:26px 0 24px}
-.sh h1 span{display:block;color:var(--ghost-tx)}
-.sh p{font-size:clamp(16px,1.5vw,19px);color:var(--dim);max-width:58ch}
-.player{position:relative;border:1px solid var(--line);background:linear-gradient(170deg,#101012,#030303);padding:14px;margin-bottom:24px}
-.player::before{content:"";position:absolute;inset:auto 12% -60px;height:140px;background:radial-gradient(ellipse,rgba(255,110,20,.5),transparent 70%);filter:blur(30px);z-index:-1}
-.vb{position:relative;aspect-ratio:9/16;max-width:420px;margin:0 auto;background:#000;overflow:hidden}
-.vb video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:26px;background:linear-gradient(transparent 40%,rgba(0,0,0,.45));border:0;cursor:pointer;transition:opacity .4s}
-.play span{display:flex;align-items:center;gap:16px;background:var(--amb);color:#000;font:500 17px 'Inter Tight',sans-serif;letter-spacing:-.01em;padding:10px 28px 10px 10px;border-radius:60px;box-shadow:0 10px 50px rgba(255,120,20,.55);transition:transform .3s var(--ease)}
-.play span i{width:54px;height:54px;border-radius:50%;background:#000;display:grid;place-items:center}
-.play span i::before{content:"";border-left:16px solid var(--amb);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
-.play:hover span{transform:scale(1.05)}
-.play.off{opacity:0;pointer-events:none}
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--dim);padding-top:12px}
-.meta em{font-style:normal;color:var(--amb)}
-.pg{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:70px}
-.pl{position:relative;padding:30px 26px 34px;border-right:1px solid var(--line);transition:background .3s}
-.pl:last-child{border-right:0}
-.pl::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--amb);box-shadow:0 0 14px var(--amb);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.pl:hover{background:linear-gradient(180deg,transparent,rgba(255,120,20,.1))}.pl:hover::after{transform:scaleX(1)}
-.pl svg{color:var(--amb);display:block;margin-bottom:30px}
-.pl h3{font-size:clamp(22px,2.2vw,28px);font-weight:400;letter-spacing:-.045em;color:#fff;margin-bottom:8px}
-.pl p{font-size:13.5px;color:var(--dim);max-width:34ch}
-.cta{padding:110px 28px;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:90px}
-.cta::before{content:"";position:absolute;left:50%;bottom:-260px;width:800px;height:440px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,110,20,.55),transparent 65%);filter:blur(30px);animation:pulse 5s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.55}}
-.cta h2{position:relative;font-size:clamp(40px,7.4vw,104px);font-weight:400;letter-spacing:-.065em;line-height:.92;margin-bottom:30px}
-.cta h2 span{color:var(--ghost-tx)}
-.sub{position:relative;font-size:15px;color:var(--dim);max-width:50ch;margin:0 auto 34px}
-.row{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.row .btn{padding:16px 28px}
-.sig{position:relative;margin-top:44px;font-size:13px;color:var(--dim)}.sig b{color:#fff;font-weight:500}
-footer{max-width:1240px;margin:0 auto;padding:30px 28px 40px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-footer p{width:100%;max-width:80ch}
-@media(max-width:900px){
-  .wrap{padding:0 20px}nav .in{padding:16px 20px}
-  .sh{padding:24px 0 26px}.player{padding:8px}
-  .play{padding:12px}.play span{font-size:14px;padding:6px 18px 6px 6px}.play span i{width:38px;height:38px}
-  .pg{grid-template-columns:1fr;margin-top:50px}.pl{border-right:0;border-bottom:1px solid var(--line)}.pl:last-child{border-bottom:0}
-  .cta{padding:70px 20px;margin-top:60px}.row .btn{flex:1 1 100%;text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+
+/* abertura: do castelo ao estádio */
+.topo{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1150px;overflow:hidden;background:var(--noche);color:#fff}
+.topo picture img,.topo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.topo>video{opacity:0;transition:opacity .25s}.topo>video.on{opacity:1}
+.topo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(16,24,58,.9),rgba(16,24,58,.62) 24%,transparent 40%,transparent 50%,rgba(13,20,50,.86) 68%,rgba(13,20,50,.97))}
+.barra{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) var(--m) 18px}
+.logo{font:500 22px/1 'Inter Tight',Instrument,sans-serif;letter-spacing:-.04em}.logo i{font-style:normal;color:#ff8a1f}
+.barra .bt{padding:11px 18px;font-size:15px}
+.dito{position:absolute;z-index:2;left:var(--m);right:var(--m);top:calc(80px + env(safe-area-inset-top))}
+.para{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;margin-bottom:10px}.para img{height:36px;width:auto}
+h1{font-size:clamp(40px,12.4vw,72px)}
+.ver{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom))}
+.ver p{font-size:16px;line-height:1.42;margin-bottom:14px;max-width:36ch;text-wrap:balance}@media(max-height:620px) and (max-aspect-ratio:1/1){.topo::after{background:linear-gradient(180deg,rgba(16,24,58,.9),rgba(16,24,58,.62) 30%,transparent 46%,rgba(13,20,50,.86) 60%,rgba(13,20,50,.97))}}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;font:650 17px/1.2 Instrument,sans-serif;padding:17px 26px;background:#fff;color:var(--tinta);transition:background .2s,color .2s;border-radius:6px}
+.bt.o{background:var(--oro);color:#fff}.bt.a{background:var(--az);color:#fff}
+.bt.v{background:rgba(255,255,255,.16);color:#fff}
+@media(hover:hover){.bt:hover{background:var(--tinta);color:#fff}.bt.v:hover,.bt.o:hover{background:#fff;color:var(--tinta)}}
+.ver .bts{display:grid;gap:10px}.ver .bt{width:100%;padding:17px 14px;white-space:nowrap}@media(max-aspect-ratio:1/1){.ver{bottom:calc(clamp(48px,8vw,130px) + 20px)}}
+
+/* a linha da cobertura separa as partes */
+.onda{display:block;position:relative;z-index:2;width:100%;height:clamp(48px,8vw,130px);margin-top:calc(-1*clamp(48px,8vw,130px) + 1px)}.onda .f{fill:var(--c,#fff)}.onda .l{fill:none;stroke:var(--oro);stroke-width:5;vector-effect:non-scaling-stroke}
+
+.sec{padding:clamp(58px,8vw,120px) 0}
+.sec h2{font-size:clamp(36px,5vw,72px);max-width:15ch}
+.uso h2{padding:0 var(--m);margin-bottom:clamp(28px,3.6vw,52px)}
+.fita{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2vw,32px);padding:0 var(--m)}
+.cl button{display:block;width:100%;border:0;padding:0;background:var(--noche);cursor:pointer;aspect-ratio:480/1040;overflow:hidden;border-radius:clamp(20px,1.9vw,30px);box-shadow:0 0 0 1px var(--raya)}
+.cl video{display:block;width:100%;height:100%;object-fit:cover}
+.cl h3{font-size:clamp(21px,1.65vw,25px);line-height:1.08;margin:20px 0 8px}
+.cl p{color:var(--suave);max-width:36ch}
+
+/* a aplicação, viva */
+.prueba{background:var(--oro);color:#fff}.prueba .bt{background:#fff;color:var(--tinta)}
+.prueba .in{padding:0 var(--m)}
+.prueba p{margin:18px 0 28px;font-size:18px;max-width:44ch}
+.fone{display:none}
+
+.liga .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);padding:0 var(--m);align-items:start}
+.liga h2{margin-bottom:22px}
+.liga p{max-width:46ch}
+dl{border-top:3px solid var(--tinta)}
+dl div{padding:18px 0;border-bottom:1px solid var(--raya)}
+dt{font:700 21px/1.15 var(--d);letter-spacing:-.01em;margin-bottom:4px}
+dd{color:var(--suave)}
+.nota{margin-top:20px;color:var(--suave)}
+
+/* convite, sobre a fachada do estádio */
+.conv{position:relative;color:#fff;background:var(--noche) url(/assets/v/leiria-fachada.webp) 50% 50%/auto min(960px,130%);padding:clamp(56px,9vw,130px) var(--m)}
+.placa{background:var(--noche);max-width:880px;padding:clamp(28px,5vw,64px) clamp(22px,5vw,64px);border-radius:10px}
+.placa h2{font-size:clamp(36px,5vw,70px);margin-bottom:14px}
+.placa>p{font-size:18px;max-width:46ch;margin-bottom:28px}
+.placa .bts{display:flex;flex-wrap:wrap;gap:12px}
+.placa .quem{margin:32px 0 0;font-size:17px;line-height:1.55}.quem b{font-weight:650}
+.quem a{text-decoration:underline;text-underline-offset:3px}
+footer{background:var(--noche);color:#c4d0e8;font-size:14px;padding:34px var(--m) calc(40px + env(safe-area-inset-bottom))}
+footer p{max-width:86ch}footer a{color:#fff;display:inline-block;margin-bottom:12px}
+
+/* sala do vídeo */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#050b18;color:#fff;overflow:hidden}
+dialog::backdrop{background:#050b18}
+dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050b18}
+.fecha{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border:0;background:rgba(5,11,24,.62);color:#fff;cursor:pointer;display:grid;place-items:center}
+.depois{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:120px 20px calc(26px + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(5,11,24,.95) 45%)}
+.fimdo .depois{display:flex}.depois .bt{width:100%;max-width:360px}
+
+@media(max-width:820px){
+  .fita{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fita::-webkit-scrollbar{display:none}
+  .cl{flex:0 0 62vw;max-width:290px;scroll-snap-align:start}
+  .liga .in{grid-template-columns:1fr}
+  .conv{padding-inline:14px}.placa{padding:32px 22px 40px}.placa .bt,.prueba .bt{width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){
+  .prueba{padding:clamp(56px,6vw,90px) 0}
+  .prueba .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+  .fone{display:block;width:400px;max-width:100%;justify-self:center;height:min(810px,88vh);min-height:620px;padding:10px;background:#0b1326;border-radius:50px;box-shadow:0 40px 90px -30px rgba(3,12,36,.8),inset 0 0 0 2px #2b3a5e}
+  .fone iframe{display:block;width:100%;overflow:hidden;height:100%;border:0;border-radius:40px;background:var(--noche)}
+}
+@media(min-aspect-ratio:1/1){
+  .topo::after{background:linear-gradient(90deg,rgba(22,32,74,.94),rgba(22,32,74,.74) 30%,rgba(22,32,74,.1) 58%,transparent 72%),linear-gradient(180deg,rgba(22,32,74,.6),transparent 22%)}
+  .dito{top:auto;bottom:calc(46% - 20px);right:auto;width:min(46vw,760px)}
+  .ver{top:calc(54% + 42px);bottom:auto;right:auto;width:max-content}.ver p{max-width:min(38vw,440px)}
+  h1{font-size:clamp(46px,5.7vw,96px)}.para{margin-bottom:18px}.para img{height:48px}
+  .ver p{font-size:18px;margin-bottom:22px}.ver .bts{grid-template-columns:auto auto;justify-content:start}.ver .bt{width:auto;padding:18px 24px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:640px){.topo{min-height:360px}.dito{bottom:calc(46% - 4px)}.ver{top:calc(54% + 14px)}h1{font-size:clamp(30px,4.6vw,56px)}.ver p{font-size:15px;margin-bottom:12px}.ver .bt{padding:13px 18px}.para{margin-bottom:8px}.para img{height:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="/">schedulos<i>.</i></a>
-  <a class="btn" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião</a>
-</div></nav>
-<main class="wrap">
-  <header class="sh">
-    <span class="k"><img src="/assets/v/leiria-crest.png" alt="">Preparado para a União de Leiria</span>
-    <h1>O Magalhães Pessoa<span>na mão de cada sócio.</span></h1>
-    <p>45 segundos com o protótipo que preparámos para a União de Leiria. O estádio em 3D pode completar a aplicação que o clube já tem.</p>
-  </header>
-  <div class="player">
-    <div class="vb">
-      <video id="v" src="/assets/v/leiria.mp4" poster="/assets/v/leiria-poster.jpg" playsinline preload="metadata"></video>
-      <button class="play" id="pl" aria-label="Ver o vídeo"><span><i></i>Ver o vídeo · 45 s</span></button>
+<header class="topo">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="/assets/v/leiria-abre-w0.jpg"><img id="ft" src="/assets/v/leiria-abre-m0.jpg" alt="O Estádio Dr. Magalhães Pessoa em 3D ao fim da tarde, com o castelo de Leiria atrás"></picture>
+  <video id="ab" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <nav class="barra">
+    <a class="logo" href="/" aria-label="Schedulos, página inicial">schedulos<i>.</i></a>
+    <a class="bt" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião</a>
+  </nav>
+  <div class="dito">
+    <p class="para"><img src="/assets/v/leiria-crest.png" alt="" width="120" height="120">Preparado para a União de Leiria</p>
+    <h1>Do castelo à cadeira de cada sócio</h1>
+  </div>
+  <div class="ver">
+    <p>O Magalhães Pessoa em 3D, para completar a aplicação que o clube já tem.</p>
+    <div class="bts">
+      <button class="bt o" id="ver"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 0l15 9-15 9z" fill="currentColor"/></svg>Ver o vídeo de 45 segundos</button>
+      <a class="bt v" href="/v/leiria-app">Experimentar a aplicação</a>
     </div>
-    <div class="meta"><span>App de sócio + bilheteira 3D · Estádio Dr. Magalhães Pessoa</span><em>Com som</em></div>
   </div>
-  <section class="pg" aria-label="O que está no vídeo">
-    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l9 4 9-4"/><path d="M3 12l9 4 9-4"/><path d="M12 3l9 4-9 4-9-4z"/></svg><h3>Bilheteira 3D</h3><p>O Magalhães Pessoa em 3D. O adepto escolhe a bancada, vê o lugar antes de pagar e o caminho até à cadeira.</p></div>
-    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h6"/><circle cx="17" cy="12" r="2"/></svg><h3>Cartão de sócio</h3><p>Cartão e bilhete no telemóvel com QR de entrada, pagamento por MB WAY e convites para os amigos.</p></div>
-    <div class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><h3>O clube</h3><p>Próximo jogo, 60 anos de história e loja oficial com camisola personalizada.</p></div>
-  </section>
-</main>
-<section class="cta">
-  <h2>Gostava de ver isto<br><span>ao vivo?</span></h2>
-  <p class="sub">Mostramos a app numa conversa de 15 minutos, presencial em Leiria ou por videochamada, e explicamos como se liga ao que o clube já usa.</p>
-  <div class="row">
-    <a class="btn" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião de 15 min</a>
-    <a class="btn ghost" href="https://wa.me/351938317522?text=Ol%C3%A1%20Jo%C3%A3o%2C%20vi%20o%20v%C3%ADdeo%20da%20app%20da%20Uni%C3%A3o%20de%20Leiria." target="_blank" rel="noopener">Falar no WhatsApp</a>
-    <a class="btn ghost" href="mailto:joao@schedulos.com?subject=App%20da%20Uni%C3%A3o%20de%20Leiria">Responder por email</a>
+</header>
+<svg class="onda" style="--c:#fff" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 104C160 104 250 20 450 20S760 92 960 92 1220 48 1440 72V131H0Z"/><path class="l" d="M0 104C160 104 250 20 450 20S760 92 960 92 1220 48 1440 72"/></svg>
+<main>
+<section class="sec uso">
+  <h2>O que cada sócio pode fazer</h2>
+  <div class="fita">
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo da escolha do lugar"><video muted loop playsinline preload="none" poster="/assets/v/leiria-lugar.jpg" data-s="/assets/v/leiria-lugar.mp4"></video></button><h3>Sentar-se antes de pagar</h3><p>Escolhe a bancada, toca na cadeira e vê o relvado dali, com o castelo ao fundo.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo dos convites"><video muted loop playsinline preload="none" poster="/assets/v/leiria-leva.jpg" data-s="/assets/v/leiria-leva.mp4"></video></button><h3>Levar dez amigos</h3><p>Cada convite aceite ocupa uma cadeira da Nascente, até encher a fila.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo do cartão de sócio"><video muted loop playsinline preload="none" poster="/assets/v/leiria-socio.jpg" data-s="/assets/v/leiria-socio.mp4"></video></button><h3>Ter o cartão no telemóvel</h3><p>O cartão vira e mostra o código que abre a porta.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo da loja"><video muted loop playsinline preload="none" poster="/assets/v/leiria-loja.jpg" data-s="/assets/v/leiria-loja.mp4"></video></button><h3>Vestir a camisola</h3><p>A camisola roda em 3D e já mostra o nome e o número.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo da história do clube"><video muted loop playsinline preload="none" poster="/assets/v/leiria-clube.jpg" data-s="/assets/v/leiria-clube.mp4"></video></button><h3>Percorrer 60 anos</h3><p>A história da União, época a época, com a forma da cobertura do estádio.</p></article>
   </div>
-  <p class="sig"><b>João Ferreira</b> · Fundador, Schedulos · joao@schedulos.com · +351 938 317 522</p>
 </section>
-<footer><span>schedulos. © 2026</span><a href="/">schedulos.com</a>
-<p>Demonstração conceptual. O nome, o emblema e as fotografias da União de Leiria e do Estádio Dr. Magalhães Pessoa pertencem aos respetivos titulares e são usados apenas para ilustrar a proposta, sem qualquer afiliação.</p></footer>
+
+<svg class="onda b" style="--c:#e3131b" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M0 104C160 104 250 20 450 20S760 92 960 92 1220 48 1440 72V131H0Z"/><path class="l" d="M0 104C160 104 250 20 450 20S760 92 960 92 1220 48 1440 72"/></svg>
+<section class="sec prueba">
+  <div class="in">
+    <div>
+      <h2>Experimentem agora</h2>
+      <p>Não é preciso instalar nada. Abre no telemóvel ou no computador, tal como esta página.</p>
+      <a class="bt" href="/v/leiria-app">Abrir a aplicação</a>
+    </div>
+    <div class="fone"><iframe id="app" title="Protótipo da aplicação da União de Leiria" data-src="/v/leiria-app"></iframe></div>
+  </div>
+</section>
+
+<section class="sec liga">
+  <div class="in">
+    <div>
+      <h2>Feita para o que já têm</h2>
+      <p>A União já tem aplicação oficial, com notícias, calendário e bilheteira online. O estádio em 3D pode abrir a partir dela ou crescer para uma aplicação nova. Decidem vocês.</p>
+    </div>
+    <div>
+      <dl>
+        <div><dt>Bilheteira</dt><dd>A venda e a validação continuam na 2ticket.</dd></div>
+        <div><dt>Sócios e quotas</dt><dd>Os dados e os pagamentos ficam onde estão.</dd></div>
+        <div><dt>Official Store</dt><dd>Os artigos, os preços e as encomendas são os da vossa loja.</dd></div>
+      </dl>
+      <p class="nota">Cada ligação depende do que o fornecedor permite. É a primeira coisa que vemos convosco.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="conv">
+  <div class="placa">
+    <h2>Quinze minutos, com o estádio na mão</h2>
+    <p>Em Leiria ou por videochamada. Experimentam no vosso telemóvel e fazem as perguntas que quiserem.</p>
+    <div class="bts">
+      <a class="bt o" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar 15 minutos</a>
+      <a class="bt v" href="https://wa.me/351938317522?text=Ol%C3%A1%20Jo%C3%A3o%2C%20vi%20o%20Magalh%C3%A3es%20Pessoa%20em%203D." target="_blank" rel="noopener">Falar por WhatsApp</a>
+      <a class="bt v" href="mailto:joao@schedulos.com?subject=O%20Magalh%C3%A3es%20Pessoa%20em%203D">Responder por email</a>
+    </div>
+    <p class="quem"><b>João Ferreira</b>, fundador da Schedulos<br><a href="mailto:joao@schedulos.com">joao@schedulos.com</a><br>938 317 522</p>
+  </div>
+</section>
+<footer><a href="/">schedulos.com</a>
+<p>Proposta da Schedulos, feita por iniciativa própria e sem ligação à União de Leiria. O nome, o emblema e as imagens do clube e do Estádio Dr. Magalhães Pessoa pertencem aos seus titulares e servem apenas para ilustrar o protótipo. Os nomes de sócios, os lugares ocupados e alguns preços são exemplos.</p></footer>
+
+<dialog id="sala" aria-label="Vídeo da União de Leiria">
+  <video id="v" playsinline preload="none" controls poster="/assets/v/leiria-poster.jpg"></video>
+  <button class="fecha" id="fecha" aria-label="Fechar o vídeo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+  <div class="depois"><a class="bt o" href="/v/leiria-app">Experimentar a aplicação</a><a class="bt" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar 15 minutos</a><button class="bt v" id="outra">Ver outra vez</button></div>
+</dialog>
 
 <script>
-(function(){var v=document.getElementById('v'),p=document.getElementById('pl');
-p.addEventListener('click',function(){p.classList.add('off');v.controls=true;v.play().catch(function(){})});
-v.addEventListener('play',function(){p.classList.add('off');v.controls=true});
-v.addEventListener('ended',function(){p.classList.remove('off')});})();
+(function(){
+var $=function(i){return document.getElementById(i)},B='/assets/v/leiria',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,larga=matchMedia('(min-aspect-ratio:1/1)');
+// abertura: vê-se uma vez. Se não arrancar sozinha, mostra-se já o estádio
+var ab=$('ab'),ft=$('ft');
+function feita(){ft.parentNode.querySelector('source').srcset=B+'-abre-w1.jpg';ft.src=B+'-abre-m1.jpg'}
+if(calmo){ab.remove();feita()}else{
+  ab.src=B+'-abre-'+(larga.matches?'w':'m')+'.mp4';
+  ab.addEventListener('playing',function(){ab.classList.add('on')});
+  ab.addEventListener('ended',feita);ab.addEventListener('error',feita);
+  var q=ab.play();if(q)q.catch(feita);
+  larga.addEventListener('change',function(){ab.classList.remove('on');feita()});
+}
+// clipes: só andam quando estão à vista; um toque pára ou continua
+var cs=[].slice.call(document.querySelectorAll('.cl video'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;if(!calmo&&!v.dataset.p)v.play().catch(function(){})}else v.pause()})},{threshold:.35});
+cs.forEach(function(v){io.observe(v);v.parentNode.addEventListener('click',function(){if(!v.src)v.src=v.dataset.s;if(v.paused){delete v.dataset.p;v.play()}else{v.dataset.p=1;v.pause()}})});
+// a aplicação só carrega no computador e quando está quase à vista
+(function(){var f=$('app'),m=matchMedia('(min-width:900px)');function ve(){if(!m.matches||f.src)return;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){f.src=f.dataset.src;o.disconnect()}},{rootMargin:'300px'}).observe(f)}ve();m.addEventListener('change',ve)})();
+// vídeo
+var s=$('sala'),v=$('v');
+$('ver').addEventListener('click',function(){if(!v.src)v.src=B+'.mp4';s.classList.remove('fimdo');s.showModal();document.body.classList.add('aberto');cs.forEach(function(c){c.pause()});v.currentTime=0;v.play().catch(function(){})});
+$('fecha').addEventListener('click',function(){s.close()});
+s.addEventListener('close',function(){v.pause();document.body.classList.remove('aberto');$('ver').focus({preventScroll:true})});
+v.addEventListener('ended',function(){if(document.fullscreenElement)document.exitFullscreen();v.controls=false;s.classList.add('fimdo')});
+v.addEventListener('play',function(){v.controls=true;s.classList.remove('fimdo')});
+$('outra').addEventListener('click',function(){v.currentTime=0;v.play()});
+})();
 </script>
 </body>
 </html>
