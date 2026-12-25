@@ -241,6 +241,8 @@ footer{padding-bottom:84px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#000;padding:10px 16px;font-size:14px;font-weight:500}.skip:focus{left:12px}
 .vetband{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;border:1px solid #5a3410;background:linear-gradient(120deg,#1a0f05,#0b0b0c);padding:20px 24px;margin:0 0 28px;transition:border-color .2s}.vetband:hover{border-color:var(--amb)}.vetband .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#000;background:var(--amb);padding:4px 10px;font-weight:500}.vetband strong{font-size:20px;font-weight:500;letter-spacing:-.02em;color:#fff}.vetband span.t{font-size:14px;color:var(--dim);flex:1;min-width:220px}
 #servicos,#setores{padding-top:64px}
+.apps{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);margin-top:44px}.apps a{display:block;color:inherit;text-decoration:none;border-right:1px solid var(--line);transition:background .3s}.apps a:last-child{border-right:0}.apps a:hover{background:#0c0c0e}.apps .im{overflow:hidden;aspect-ratio:16/9;background:#0c0c0e}.apps img{display:block;width:100%;height:100%;object-fit:cover}.apps .tx{padding:28px 30px 36px}.apps h3{margin:0 0 10px}.apps p{margin:0;color:var(--dim)}.apps em{display:inline-block;margin-top:16px;font-style:normal;color:var(--amb);font-size:14px}
+@media(max-width:760px){.apps{grid-template-columns:1fr}.apps a{border-right:0;border-bottom:1px solid var(--line)}.apps a:last-child{border-bottom:0}.apps .tx{padding:22px 4px 28px}}
 </style>
 </head>
 <body>
@@ -286,6 +288,15 @@ footer{padding-bottom:84px}
     <div class="pl"><h3>Automação</h3><p>O trabalho repetitivo passa a correr sozinho.</p></div>
     <div class="pl"><h3>Software à medida</h3><p>Agenda, gestão ou aplicação desenhada para a forma como trabalha.</p></div>
   </div>
+</section>
+<section class="sec wrap" id="apps">
+  <h2>Apps com a sua marca<br><span>em seis idiomas.</span></h2>
+  <p class="lead2">O cliente vê, escolhe e envia o pedido já completo por WhatsApp, <span>no idioma dele. Experimente duas demonstrações.</span></p>
+  <div class="apps">
+    <a href="/v/marola" target="_blank" rel="noopener"><div class="im"><img src="/assets/apps/marola.webp" width="1360" height="765" alt="App Marola, com um iate ao fim da tarde" loading="lazy"></div><div class="tx"><h3>Marola, passeios de barco</h3><p>Escolher a hora pela luz do dia, desenhar a rota no mapa da costa e ver logo o preço em cada barco.</p><em>Experimentar a Marola</em></div></a>
+    <a href="/v/alisio" target="_blank" rel="noopener"><div class="im"><img src="/assets/apps/alisio.webp" width="1360" height="765" alt="App Alísio, com um jato privado sobre o mar" loading="lazy"></div><div class="tx"><h3>Alísio, voos privados</h3><p>Arrastar o sol para escolher a hora, comparar aviões e escolher o lugar pela vista da janela.</p><em>Experimentar a Alísio</em></div></a>
+  </div>
+  <p class="txn">Português, inglês, francês, espanhol, italiano e polaco. Barcos, aviões, preços e imagens das demonstrações são de exemplo. Adaptamos a app à sua frota, aos seus preços e à sua marca.</p>
 </section>
 <section class="sec wrap" id="setores">
   <h2>Feito para negócios<br><span>que vivem dos clientes.</span></h2>
