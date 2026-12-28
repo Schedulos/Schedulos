@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>O novo estádio do Varzim, visto de cada lugar: proposta da Schedulos</title>
+<meta name="description" content="Protótipo de aplicação para os sócios do Varzim, para experimentar no telemóvel ou no computador.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="O novo estádio do Varzim, visto de cada lugar">
+<meta property="og:description" content="Protótipo não oficial de aplicação para os sócios do Varzim, feito pela Schedulos. Abre no telemóvel ou no computador.">
+<meta property="og:image" content="https://schedulos.com/assets/v/varzim-email.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='46' cy='44' r='7' fill='%23ff8a1f'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;font-weight:100 900;font-display:swap;src:url(/assets/fonts/jost-latin-wght-normal.woff2) format('woff2')}
+:root{--k:#000;--g:#5c6064;--l:#dcdedf;--n:#0a0f15;--a:#1ba1e2;--m:clamp(22px,5vw,88px);--arco:clamp(14px,2.6vw,44px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--k);font:400 18px/1.5 Jost,Futura,'Century Gothic',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+h1,h2{font-weight:400;letter-spacing:-.018em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,5.3vw,92px)}
+h2{font-size:clamp(34px,4.3vw,72px)}
+h3{font-weight:500;font-size:21px;line-height:1.25}
+p{text-wrap:pretty}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 30px;font-weight:500;font-size:18px;line-height:1.15;text-align:center;background:#000;color:#fff}
+.bt.l{background:none;color:inherit;box-shadow:inset 0 0 0 1px #b9bcbe}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+@media(hover:hover){.bt{transition:background .2s,color .2s,box-shadow .2s}.bt:hover{background:#2a2e32}.bt.l:hover{background:none;box-shadow:inset 0 0 0 1px #000}}
+/* the line of the roof: up at the corners, down in the middle */
+.arco{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:var(--arco);display:block;pointer-events:none}
+
+/* opening */
+.topo{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100svh;min-height:600px;max-height:1150px}
+.vista{position:relative;overflow:hidden;background:#dfe5e8}
+.vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(12px + env(safe-area-inset-top)) var(--m) 12px}
+.logo{font-size:23px;font-weight:600;letter-spacing:-.03em}
+.para{display:flex;align-items:center;gap:12px;font-size:16.5px;line-height:1.2;text-align:right}.para img{width:44px;height:44px}
+.dito{padding:clamp(10px,1.6vw,26px) var(--m) calc(clamp(22px,3.4vw,54px) + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.25fr 1fr;gap:18px clamp(30px,6vw,120px);align-items:end}
+.dito p{color:var(--g);margin-bottom:22px;max-width:46ch}
+
+/* what a member can do */
+.sec{padding:clamp(70px,9vw,150px) var(--m)}
+.sec>h2{margin-bottom:clamp(30px,4vw,64px);max-width:16ch}
+.fita{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,44px)}
+.cl button{display:block;width:100%;border:0;background:#e9eaea;cursor:pointer;aspect-ratio:9/16;overflow:hidden;box-shadow:0 0 0 1px var(--l)}
+.cl video{display:block;width:100%;height:100%;object-fit:cover}
+.cl h3{margin:20px 0 6px}.cl p{color:var(--g);max-width:32ch}
+
+/* night: try it */
+.noite{position:relative;background:var(--n);color:#fff}
+.noite .foto{position:absolute;inset:0;overflow:hidden}.noite .foto img{width:100%;height:100%;object-fit:cover;object-position:60% 60%;display:block}
+.noite .arco.c{top:-1px;bottom:auto}
+.noite .in{position:relative;padding:calc(var(--arco) + clamp(50px,6vw,100px)) var(--m) calc(var(--arco) + clamp(50px,6vw,100px));display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;min-height:min(980px,64vw)}
+.noite p{color:#cfd6dc;margin:18px 0 28px;max-width:36ch;font-size:19px}
+.noite .bt{background:#fff;color:#000}
+@media(hover:hover){.noite .bt:hover{background:#dfe6ea}}
+.fone{width:386px;height:min(800px,86vh);min-height:620px;padding:8px;background:#000;border-radius:46px;box-shadow:0 0 0 1px #39424b}.fone iframe{display:block;width:100%;height:100%;border:0;border-radius:39px;background:#fff}
+
+/* why now */
+.liga .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,130px);align-items:start}
+.liga h2{margin-bottom:26px;max-width:13ch}.liga p{max-width:50ch}.liga p+p{margin-top:14px}
+dl{border-bottom:1px solid var(--l)}dl div{display:grid;grid-template-columns:8.4em 1fr;gap:4px 20px;border-top:1px solid var(--l);padding:18px 0}dt{font-weight:500}dd{color:var(--g)}
+.nota{margin-top:18px;color:var(--g);font-size:16.5px}
+
+/* call */
+.conv{border-top:1px solid var(--l)}
+.conv{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(36px,7vw,130px)}.conv h2{max-width:12ch;grid-row:1/4}.conv>p{grid-column:2;max-width:50ch}.conv>p:not(.quem){margin:4px 0 30px;font-size:19px}.conv .bts{grid-column:2}
+.conv .quem{margin-top:38px;font-size:18px}.quem b{font-weight:500}.quem a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+footer{background:var(--n);color:#aeb7bf;font-size:15px;padding:34px var(--m) calc(40px + env(safe-area-inset-bottom))}footer p{max-width:92ch}footer a{color:#fff;display:inline-block;margin-bottom:10px;font-weight:500;font-size:17px}
+
+@media(max-width:1100px){.fita{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--m)*-1);padding:1px var(--m) 4px;scroll-padding-left:var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}.fita::-webkit-scrollbar{display:none}.cl{flex:0 0 min(68vw,300px);scroll-snap-align:start}}
+@media(max-width:899px){
+ .dito{grid-template-columns:1fr}.dito p{margin-bottom:18px;font-size:17px;line-height:1.42}.dito .bts{display:grid;grid-template-columns:1.18fr 1fr}.dito .bt{padding:10px 8px}
+ .para{font-size:15px}.para img{width:40px;height:40px}
+ .noite .in{display:block;padding-top:14px;padding-bottom:calc(var(--arco) + 58px);min-height:0}.noite .foto{display:block;position:relative;inset:auto;aspect-ratio:4/4.6}.noite .bt{width:100%}.noite p{margin-bottom:24px}.fone{display:none}
+ .noite .foto::after{content:'';position:absolute;inset:auto 0 -1px;height:30%;background:linear-gradient(rgba(10,15,21,0),var(--n))}
+ .liga .in{grid-template-columns:1fr}.conv{display:block}.conv .bts .bt{width:100%}
+}
+@media(max-width:560px){dl div{grid-template-columns:1fr}}
+@media(max-width:350px){.dito .bts{grid-template-columns:1fr}.bt{padding:10px 14px}h1{font-size:34px}}
+@media(min-width:900px) and (max-height:620px){.topo{min-height:430px}h1{font-size:clamp(34px,4vw,54px)}.dito p{margin-bottom:14px}}
+@media(max-width:899px) and (max-height:500px){.topo{height:auto;min-height:0;grid-template-rows:auto 62vh auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <nav class="barra"><a class="logo" href="/" aria-label="Schedulos, página inicial">schedulos.</a><span class="para">Preparado para o Varzim<img src="/assets/v/varzim-crest.webp" alt="" width="44" height="44"></span></nav>
+  <div class="vista">
+    <video id="ab" muted loop playsinline preload="auto" aria-label="O novo estádio do Varzim em 3D: visto do ar, visto de um lugar na bancada e de noite"></video>
+    <svg class="arco" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q500 76 1000 0V41H0Z" fill="#fff"/></svg>
+  </div>
+  <div class="dito">
+    <h1>O novo estádio, visto de cada lugar</h1>
+    <div>
+      <p>Uma aplicação para os sócios visitarem o estádio antes de ele existir, com os bilhetes, a loja e o cartão no mesmo sítio. O protótipo já funciona.</p>
+      <div class="bts"><a class="bt" href="/v/varzim-app">Abrir a aplicação</a><a class="bt l" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar reunião</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec">
+  <h2>O que cada sócio pode fazer</h2>
+  <div class="fita">
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo do lugar"><video muted loop playsinline preload="none" poster="/assets/v/varzim-lugar.jpg" data-s="/assets/v/varzim-lugar.mp4"></video></button><h3>Sentar-se antes de comprar</h3><p>Escolhe a bancada, vê o relvado dali e arrasta na planta até encontrar o seu lugar.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo da visita"><video muted loop playsinline preload="none" poster="/assets/v/varzim-visita.jpg" data-s="/assets/v/varzim-visita.mp4"></video></button><h3>Visitar antes da obra</h3><p>A cobertura, as bancadas e a praça, em 3D, de dia e de noite.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo da loja"><video muted loop playsinline preload="none" poster="/assets/v/varzim-loja.jpg" data-s="/assets/v/varzim-loja.mp4"></video></button><h3>Ver o nome na camisola</h3><p>Cada peça roda no ecrã, já com o nome e o número que o sócio escreve.</p></article>
+    <article class="cl"><button aria-label="Parar ou continuar o vídeo do cartão"><video muted loop playsinline preload="none" poster="/assets/v/varzim-cartao.jpg" data-s="/assets/v/varzim-cartao.mp4"></video></button><h3>Assinar o cartão</h3><p>O sócio desenha a marca da sua família, como faziam os pescadores da Póvoa. O código fica no verso.</p></article>
+  </div>
+</section>
+
+<section class="noite">
+  <picture class="foto"><source media="(min-width:900px)" srcset="/assets/v/varzim-noite.jpg"><img src="/assets/v/varzim-noite-m.jpg" alt="O novo estádio de noite, em 3D, com as paredes iluminadas e o mar ao fundo" loading="lazy"></picture>
+  <svg class="arco c" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000Q500 76 0 0Z" fill="#fff"/></svg>
+  <div class="in">
+    <div>
+      <h2>Escolham já o vosso lugar</h2>
+      <p>Não é preciso instalar nada. A aplicação abre no telemóvel ou no computador, tal como esta página.</p>
+      <a class="bt" href="/v/varzim-app">Abrir a aplicação</a>
+    </div>
+    <div class="fone"><iframe id="app" title="Protótipo da aplicação do Varzim" data-src="/v/varzim-app"></iframe></div>
+  </div>
+  <svg class="arco" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q500 76 1000 0V41H0Z" fill="#fff"/></svg>
+</section>
+
+<section class="sec liga">
+  <div class="in">
+    <div>
+      <h2>Feita para o tempo até à obra</h2>
+      <p>Em novembro, os sócios aprovaram a SAD e viram as imagens do novo estádio. Ainda não há datas de obra, e é nessa espera que o entusiasmo mais facilmente se perde.</p>
+      <p>Com a aplicação, o estádio passa a estar no telemóvel de cada sócio desde já. Quando houver datas, pode abrir a reserva dos lugares anuais, e cada um escolhe o lugar que já conhece.</p>
+    </div>
+    <div>
+      <dl>
+        <div><dt>Bilhetes</dt><dd>A venda e a validação continuam na SmartFan, que o clube já usa.</dd></div>
+        <div><dt>Quotas</dt><dd>Os dados e os pagamentos dos sócios ficam onde estão.</dd></div>
+        <div><dt>Loja</dt><dd>Os artigos, os preços e as encomendas são os da vossa loja online.</dd></div>
+      </dl>
+      <p class="nota">Cada ligação depende do que o fornecedor permite. É a primeira coisa que vemos convosco.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="sec conv">
+  <h2>Quinze minutos chegam para verem tudo</h2>
+  <p>Na Póvoa ou por videochamada, com a aplicação no vosso telemóvel e tempo para as vossas perguntas.</p>
+  <div class="bts">
+    <a class="bt" href="https://schedulos.zohobookings.eu/274957000000038065" target="_blank" rel="noopener">Marcar 15 minutos</a>
+    <a class="bt l" href="https://wa.me/351938317522?text=Ol%C3%A1%20Jo%C3%A3o%2C%20vi%20a%20aplica%C3%A7%C3%A3o%20do%20Varzim." target="_blank" rel="noopener">Falar por WhatsApp</a>
+    <a class="bt l" href="mailto:joao@schedulos.com?subject=Aplica%C3%A7%C3%A3o%20do%20Varzim">Responder por email</a>
+  </div>
+  <p class="quem"><b>João Ferreira</b>, fundador da Schedulos<br><a href="mailto:joao@schedulos.com">joao@schedulos.com</a><br>938 317 522</p>
+</section>
+<footer><a href="/">schedulos.com</a>
+<p>Proposta da Schedulos, feita por iniciativa própria e sem ligação ao Varzim Sport Club. O nome e o emblema pertencem ao clube e servem apenas para ilustrar o protótipo. O estádio em 3D foi feito por nós a partir das imagens públicas do projeto, que é do atelier OODA. As camisolas são desenhos nossos. Os lugares ocupados, o cartão, os códigos e alguns preços são exemplos.</p></footer>
+
+<script>
+(function(){
+var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,B='/assets/v/varzim-',h=document.getElementById('ab'),q=matchMedia('(min-aspect-ratio:1/1)');
+function abre(){var k=q.matches?'abre-w':'abre-m';h.poster=B+k+'.jpg';h.dataset.s=B+k+'.mp4';if(h.src){h.src=h.dataset.s;if(!calmo)h.play().catch(function(){})}}abre();q.addEventListener('change',abre);
+// os vídeos só andam quando estão à vista; um toque para ou continua
+var cs=[h].concat([].slice.call(document.querySelectorAll('.cl video')));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(calmo&&!v.dataset.g)return;if(!v.src)v.src=v.dataset.s;if(!v.dataset.p)v.play().catch(function(){})}else if(v.src)v.pause()})},{threshold:.3});
+cs.forEach(function(v){io.observe(v);(v===h?v:v.parentNode).addEventListener('click',function(){v.dataset.g=1;if(!v.src)v.src=v.dataset.s;if(v.paused){delete v.dataset.p;v.play().catch(function(){})}else{v.dataset.p=1;v.pause()}})});
+// a aplicação só carrega no computador e quando está quase à vista
+var f=document.getElementById('app'),m=matchMedia('(min-width:900px)');function ve(){if(!m.matches||f.src)return;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){f.src=f.dataset.src;o.disconnect()}},{rootMargin:'300px'}).observe(f)}ve();m.addEventListener('change',ve);
+})();
+</script>
+</body></html>
