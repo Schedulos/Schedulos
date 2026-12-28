@@ -1,7 +1,7 @@
 /* The page of one aircraft: photograph, figures, cabin plan by day and by night, how far it goes, and whether you fit. */
-import{S,save,ac,trip,km,eur,mil,clamp,esc,calm,HOOK,flyOn,go}from'./app.js?v=6';
-import{AP,AC,GR}from'./data.js?v=6';
-import{T as tr,mudaLingua}from'./idioma.js?v=6';
+import{S,save,ac,trip,km,eur,mil,clamp,esc,calm,HOOK,flyOn,go}from'./app.js?v=7';
+import{AP,AC,GR}from'./data.js?v=7';
+import{T as tr,mudaLingua}from'./idioma.js?v=7';
 const $=s=>document.querySelector(s),R=Math.PI/180,D=$('#ficha'),C=$('#fcorpo');
 export const MALAS=[['Mala de cabine',.045],['Mala grande',.13],['Tacos de golfe',.16],['Esquis',.09],['Bicicleta em caixa',.38],['Carrinho de bebé',.16],['Prancha de surf',.2]];
 let P=null,noite=false,LAND=null;
@@ -58,9 +58,17 @@ function monta(){const p=P,q=prox(1),l=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></
 <button class="fprox" data-ficha="${q.id}"><img src="/v/alisio/img/f-${q.id}.webp" alt="" loading="lazy" style="object-position:${q.fo}% 45%"><span><small>A seguir na frota</small><b>${q.n}</b></span></button>
 <div class="fcta"><p><small>Preço por hora, exemplo</small><b>${eur(p.eur)}</b></p><button class="btn" data-voar>Voar no ${p.n}</button></div>`;
   pl();corpo();malas();requestAnimationFrame(mapa);if(!LAND)fetch('/v/alisio/land.json').then(r=>r.json()).then(j=>{LAND=j;if(D.open)mapa()}).catch(()=>{});document.fonts?.ready.then(()=>D.open&&mapa())}
-export function abre(id){P=AC.find(a=>a.id===id)||AC[1];noite=false;monta();if(!D.open){D.showModal();try{history.pushState({f:1},'')}catch{}}D.scrollTop=0}
+/* the photograph that was touched grows until it is the page (view transition); elsewhere it simply opens */
+const VT=!calm&&!!document.startViewTransition,pronta=()=>{const i=C.querySelector('.fh>img');return Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,250))])};
+function mostra(id){P=AC.find(a=>a.id===id)||AC[1];noite=false;monta();if(!D.open){D.showModal();try{history.pushState({f:1},'')}catch{}}D.scrollTop=0}
+let vindo=null;
+export function abre(id,de){const dentro=D.open;if(!VT){vindo=null;return mostra(id)}if(!dentro)vindo=de||null;if(de)de.style.viewTransitionName='foto';D.classList.add('vt');
+  const v=document.startViewTransition(async()=>{if(de)de.style.viewTransitionName='';mostra(id);const h=C.querySelector('.fh');if(de)h.style.viewTransitionName='foto';await pronta()});
+  v.finished.finally(()=>{D.classList.remove('vt');const h=C.querySelector('.fh');if(h)h.style.viewTransitionName=''})}
+function sai(){const h=C.querySelector('.fh'),o=vindo?.isConnected&&vindo.closest(`[data-ficha="${P.id}"]`)?vindo:null;if(!VT||D.scrollTop>innerHeight*.5)return D.close();if(o)h.style.viewTransitionName='foto';
+  const v=document.startViewTransition(()=>{h.style.viewTransitionName='';if(o)o.style.viewTransitionName='foto';D.close()});v.finished.finally(()=>{if(o)o.style.viewTransitionName=''})}
 let depois=null;const corre=()=>{const g=depois;depois=null;g?.()};
 D.addEventListener('close',()=>{let volta=false;try{if(history.state?.f){volta=true;history.back()}}catch{}setTimeout(corre,volta?260:0)});addEventListener('popstate',()=>{if(D.open)D.close();else corre()});
-D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.fecha!==undefined)D.close();else if(d.n!==undefined){noite=d.n==='1';pl()}else if(d.ficha)abre(d.ficha);else if(d.ml!==undefined){if(d.ml==='x')S.mala={};else S.mala[d.ml]=((S.mala[d.ml]||0)+1)%7;save();malas()}else if(d.voar!==undefined){const id=P.id;depois=()=>flyOn(id);D.close()}});
+D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.fecha!==undefined)sai();else if(d.n!==undefined){noite=d.n==='1';pl()}else if(d.ficha)abre(d.ficha,b);else if(d.ml!==undefined){if(d.ml==='x')S.mala={};else S.mala[d.ml]=((S.mala[d.ml]||0)+1)%7;save();malas()}else if(d.voar!==undefined){const id=P.id;depois=()=>flyOn(id);D.close()}});
 D.addEventListener('input',e=>{if(e.target.id==='falt'){S.alt=+e.target.value;save();corpo()}});
 addEventListener('resize',()=>D.open&&mapa());mudaLingua(()=>D.open&&mapa());HOOK.ficha=abre;

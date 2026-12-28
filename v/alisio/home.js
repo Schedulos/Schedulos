@@ -1,10 +1,11 @@
 /* The four reading sections. Each is an ordinary page: nothing is pinned and nothing moves by itself.
    Skies are drawn once per block by the same renderer that runs the Voar tab. */
-import{S,save,ac,trip,fits,justo,flight,sunLine,lightBar,near,sol,light,css,km,along,mins,hm,mm,dayShort,plus,eur,mil,dur,clamp,pad,esc,calm,load,legs,dk2,sunDay,SHEET,HOOK,TABS,start,go,change,takeLeg,flyOn,cabTxt}from'./app.js?v=6';
-import{abre}from'./ficha.js?v=6';
-import{makeSky}from'./sky.js?v=6';
-import{AP,AC,GR}from'./data.js?v=6';
-import{T as tr,mudaLingua}from'./idioma.js?v=6';
+import{S,save,ac,trip,fits,justo,flight,sunLine,lightBar,near,sol,light,css,km,along,mins,hm,mm,dayShort,plus,eur,mil,dur,clamp,pad,esc,calm,load,legs,dk2,sunDay,SHEET,HOOK,TABS,start,go,change,takeLeg,flyOn,cabTxt}from'./app.js?v=7';
+import{abre}from'./ficha.js?v=7';
+import{cartao}from'./cartao.js?v=7';
+import{makeSky}from'./sky.js?v=7';
+import{AP,AC,GR}from'./data.js?v=7';
+import{T as tr,mudaLingua}from'./idioma.js?v=7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let vw=innerWidth,vh=innerHeight,big=vw>=900;
 
@@ -93,7 +94,7 @@ $('#lzr').addEventListener('input',()=>requestAnimationFrame(look));
 let made=false,wish=false;
 function fill(){const n=dest().filter(a=>fits({...S,pax:1,to:a.id,leg:null}).length).length;$('#sub').textContent=`Doze aeronaves e ${n} cidades sem escala a partir de ${AP[S.from].n}. Chega ao aeroporto 15 minutos antes.`;$('#munt').textContent=`${n} cidades sem escala`;const q=sunDay(S.from,plus(0));$('#pen').textContent=`Hoje, em ${AP[S.from].n}, o sol nasce às ${mm(q.up||0)} e põe-se às ${mm(q.dn||0)}. Aviões, imagens, números, preços e serviços são exemplos, para adaptar a cada empresa.`;
   booker();counter();hours();seatFlight();if(G.sel===S.from){G.sel=S.from==='LIS'?'FAB':'LIS';aim(G.sel)}card();clocks();board();detail()}
-HOOK.show=v=>{if(!made){build();made=true;const m=along(AP[S.from],AP[G.sel],.5);G.tla=G.la=m.la;G.tlo=G.lo=m.lo;fetch('/v/alisio/dots.json').then(r=>r.json()).then(d=>{G.dots=d;spin()}).catch(()=>{});}
+HOOK.cartao=cartao;HOOK.show=v=>{if(!made){build();made=true;const m=along(AP[S.from],AP[G.sel],.5);G.tla=G.la=m.la;G.tlo=G.lo=m.lo;fetch('/v/alisio/dots.json').then(r=>r.json()).then(d=>{G.dots=d;spin()}).catch(()=>{});}
   vw=document.documentElement.clientWidth;vh=innerHeight;big=vw>=900;fill();DRAW[v]();if(v==='inicio')spin()};
 HOOK.update=()=>{if(TABS.includes(S.v))HOOK.show(S.v);if(wish){wish=false;go('voar')}};HOOK.brand=()=>{if(made&&S.v==='inicio')DRAW.inicio()};
 /* the globe only redraws while someone turns it or a new city is chosen */
@@ -107,7 +108,7 @@ setInterval(()=>{if(S.v==='regressos'&&!document.hidden){board();const b=$('[dat
 function ir(v){if(v==='voar'||v==='frota')go(v);else if(v==='janela'){go('voar');if(!trip().bad)go('janela')}else if(v==='dizer'){wish=true;SHEET.escrever()}}
 $('#folha').addEventListener('close',()=>setTimeout(()=>wish=false,60));
 document.addEventListener('click',e=>{const b=e.target.closest('.vista button');if(!b)return;const d=b.dataset;
-  if(d.ir)ir(d.ir);else if(d.f)SHEET[d.f]();else if(d.ficha)abre(d.ficha);else if(d.gr!==undefined){gru=d.gr;frota()}else if(b.id==='sv'){serve=!serve;frota()}
+  if(d.ir)ir(d.ir);else if(d.f)SHEET[d.f]();else if(d.ficha)abre(d.ficha,b.querySelector('.im')||(b.closest('#tira')?b:null));else if(d.gr!==undefined){gru=d.gr;frota()}else if(b.id==='sv'){serve=!serve;frota()}
   else if(d.pl){S.cab.luz=d.pl;save();prep()}else if(d.pt){S.cab.temp=clamp(S.cab.temp+ +d.pt,18,25);save();prep()}else if(d.pk){S.cab[d.pk]=d.pv;save();prep()}
   else if(d.lg!==undefined){sel=+d.lg;$$('#qd button').forEach((x,i)=>x.setAttribute('aria-pressed',i===sel));detail()}else if(d.lev!==undefined)takeLeg(legs()[sel]);
   else if(d.para){const f=justo({...S,to:d.para,leg:null});Object.assign(S,{to:d.para,leg:null,seats:[],...(f?{ac:f.id}:{})});save();go('voar')}else if(d.prox!==undefined){aim(next());spin()}

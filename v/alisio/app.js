@@ -1,6 +1,6 @@
-import{makeSky,light,css}from'./sky.js?v=6';
-import{AP,AC,PL,ALIAS}from'./data.js?v=6';
-import{T as tr,lingua,LINGUAS,poeLingua,mudaLingua}from'./idioma.js?v=6';import{emPT}from'./frase.js?v=6';
+import{makeSky,light,css}from'./sky.js?v=7';
+import{AP,AC,PL,ALIAS}from'./data.js?v=7';
+import{T as tr,lingua,LINGUAS,poeLingua,mudaLingua}from'./idioma.js?v=7';import{emPT}from'./frase.js?v=7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.PI/180;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -63,7 +63,7 @@ function sunLine(F,lg=1){if(!F.pts.length)return'';const e=F.ev[0],o=F.T.a;
 const lightBar=F=>`linear-gradient(90deg,${F.pts.filter((_,i)=>i%4===0||i===F.pts.length-1).map(p=>{const L=light(p.see-1);return`${css(L.hor.map((v,i)=>v*.6+L.mid[i]*.4))} ${(p.t*100).toFixed(1)}%`}).join(',')})`;
 
 /* ---------- sky loop ---------- */
-const cv=$('#sky'),SK=makeSky(cv);export const HOOK={show(){},update(){},brand(){},ficha(){}},TABS=['inicio','frota','servicos','regressos'];
+const cv=$('#sky'),SK=makeSky(cv);export const HOOK={show(){},update(){},brand(){},ficha(){},cartao(){}},TABS=['inicio','frota','servicos','regressos'];
 const V={fog:0,hz:.45,sx:.5,sy:.3,mx:.2,my:.16,g:[1,0,0],L:light(10),dim:1};export const W={...V,g:[1,0,0]},poke=()=>{dirty=true};
 let dirty=true,last=0,slow=0,frames=0;
 function paintVars(){const L=V.L,s=document.documentElement.style;for(const k of['top','mid','hor','near'])s.setProperty('--'+k,css(L[k]))}
@@ -193,7 +193,7 @@ viagens(el){if(!S.trips.length){el.innerHTML=`<div class="in vz"><h1>Ainda não 
   el.innerHTML=`<div class="in">${S.trips.map((t,i)=>{const F=flight(t),T={...F.T,price:t.price},left=T.t0-Date.now(),dd=left/864e5|0,hh=(left%864e5)/36e5|0;return`<article class="passe"><img src="/v/alisio/img/f-${T.p.id}.webp" alt=""><div class="lz" style="background:${lightBar(F)}"></div><div class="c">${own()?'<svg class="sl" aria-hidden="true"><use href="#simb"/></svg>':''}<h1 style="font-size:26px">${left>0?`${dd===1||(!dd&&hh===1)?'Falta':'Faltam'} ${dd?`${dd} ${dd>1?'dias':'dia'}`:''}${dd&&hh?' e ':''}${hh||!dd?`${hh} h`:''}`:'Voo realizado'}</h1><div class="rt"><span><b>${t.from}</b>${T.a.n}</span><i></i><span style="text-align:end"><b>${t.to}</b>${T.b.n}</span></div>
 <dl class="num"><div><dt>Partida</dt><dd>${dayShort(t.day)}, ${mm(t.min)}</dd></div><div><dt>Chegada, hora local</dt><dd>${hm(T.t1,T.b.tz)}</dd></div>${T.v?`<div><dt>Regresso</dt><dd>${dayShort(t.volta.day)}, ${mm(t.volta.min)}</dd></div><div><dt>Chega de volta</dt><dd>${hm(T.v.t1,T.a.tz)}</dd></div>`:''}<div><dt>Avião</dt><dd>${T.p.n}</dd></div><div><dt>Lugares</dt><dd>${t.seats.join(', ')||t.pax+' pessoas'}</dd></div><div><dt>Preço${t.leg?'':' estimado'}</dt><dd>${eur(t.price)}</dd></div><div><dt>Pedido</dt><dd>${t.id}${t.nome?', '+esc(t.nome):''}</dd></div></dl>${t.cab?`<p class="cb"><b>A sua cabine</b> <span>${cabTxt(t.cab)}</span></p>`:''}<p>${sunLine(F)}</p>
 <ol class="num"><li class="ok"><b>Agora</b>Pedido criado${t.ex.length?`, com ${t.ex.map(k=>EX[k].toLowerCase()).join(', ')}`:''}</li><li><b>A seguir</b>Envie-o por WhatsApp para confirmar avião e preço</li><li><b>${mm((t.min-15+1440)%1440)}</b>${t.ex.includes('carro')?'O carro deixa-o junto à escada':'Chegada ao terminal privado'}</li><li><b>${mm(t.min)}</b>Descolagem</li></ol>
-<div class="ac"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${S.brand.w.replace(/\D/g,'')}?text=${encodeURIComponent(msg(t,T))}">Enviar por WhatsApp</a><button class="btn lt" data-cal="${i}">Pôr no calendário</button><button class="btn lt" data-copy="${i}">Copiar</button><button class="btn lt" data-del="${i}">Cancelar</button></div><p class="nota">O pedido está guardado só neste aparelho até o enviar.</p></div></article>`}).join('')}</div>`;
+<div class="ac"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${S.brand.w.replace(/\D/g,'')}?text=${encodeURIComponent(msg(t,T))}">Enviar por WhatsApp</a><button class="btn lt" data-cartao="${i}">Ver o cartão do voo</button><button class="btn lt" data-cal="${i}">Pôr no calendário</button><button class="btn lt" data-copy="${i}">Copiar</button><button class="btn lt" data-del="${i}">Cancelar</button></div><p class="nota">O pedido está guardado só neste aparelho até o enviar.</p></div></article>`}).join('')}</div>`;
   const F=flight(S.trips[0]),z=light(F.pts[0].alt);W.L=z;W.hz=.62;W.g=[0,1,0];W.sx=.78;W.sy=F.pts[0].alt>-1?.62-Math.pow(clamp(F.pts[0].alt/76,0,1),.68)*.5:.8;W.mx=.8;W.my=.16;W.dim=1;paintVars2();dirty=true}};
 const msg=(t,T)=>tr(`Pedido de voo ${S.brand.n} ${t.id}\n${T.a.n} (${t.from}) para ${T.b.n} (${t.to})\n${dayTxt(t.day)}, ${mm(t.min)}${T.v?`\nRegresso: ${dayTxt(t.volta.day)}, ${mm(t.volta.min)}`:''}\n${T.p.n}, ${t.pax} ${t.pax===1?'pessoa':'pessoas'}${t.seats.length?', lugares '+t.seats.join(', '):''}\n${t.leg?'Preço do regresso':t.volta?'Ida e volta':'Estimativa'}: ${eur(t.price)}${t.cab?'\nCabine: '+cabTxt(t.cab):''}${t.ex.length?'\nA bordo: '+t.ex.map(k=>EX[k]).join(', '):''}${t.nome?'\nEm nome de '+t.nome:''}`);
 
@@ -209,7 +209,7 @@ const price=(l,t)=>Math.round((l.start-(l.start-l.floor)*clamp((t-l.t0)/(l.t1-l.
 export function takeLeg(l){Object.assign(S,{from:l.from,to:l.to,day:l.day,min:l.min,ac:l.ac,pax:Math.min(S.pax,ac(l.ac).pax),seats:[],volta:null,leg:{price:l.now}});save();go('voar')}
 export function flyOn(id){S.ac=id;S.seats=[];S.leg=null;const T=trip();if(T.bad==='range'||T.bad==='rw'){const r=reach(ac());if(T.a.rw<ac().m)S.from='LIS';if(trip().bad&&r)S.to=['GVA','NCE','FAB','MAD','FAO','OPO'].find(x=>!trip({...S,to:x}).bad)||r.id}if(S.pax>ac().pax)S.pax=ac().pax;save();go('voar')}
 $('#pagina').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.go)go(d.go);else if(d.cal)ics(S.trips[d.cal]);else if(d.copy){const t=S.trips[d.copy],x=msg(t,{...trip(t),price:t.price});try{await navigator.clipboard.writeText(x);toast('Pedido copiado.')}catch{toast('Este navegador não deixou copiar. Use o WhatsApp.')}}
+  if(d.go)go(d.go);else if(d.cartao)HOOK.cartao(S.trips[d.cartao]);else if(d.cal)ics(S.trips[d.cal]);else if(d.copy){const t=S.trips[d.copy],x=msg(t,{...trip(t),price:t.price});try{await navigator.clipboard.writeText(x);toast('Pedido copiado.')}catch{toast('Este navegador não deixou copiar. Use o WhatsApp.')}}
   else if(d.del){if(b.dataset.sure){S.trips.splice(d.del,1);save();go('viagens');toast('Pedido cancelado.')}else{b.dataset.sure=1;b.textContent='Cancelar mesmo?'}}});
 
 const soma=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return dk(d)};
@@ -275,4 +275,4 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.s
 export function start(h){let k={};try{k=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}const hot=h&&h.from,n=hot?h:k,ok=v=>TABS.includes(v)||v==='voar'||v==='viagens';S={...boot(),...n,brand:{...boot().brand,...n.brand}};if(!AP[S.from])S.from='LIS';if(!AP[S.to])S.to='FAB';if(!ac())S.ac='boreas';S.trips=S.trips.filter(t=>ac(t.ac));if(S.volta&&S.volta.day<plus(0))S.volta=null;if(!(S.day>=plus(0))){S.day=plus(2);S.leg=null}
   window.claude?.hot?.snapshot(()=>S);const st=hot?S.step:'',hs=location.hash.slice(1),v=hot&&ok(S.v)?S.v:ok(hs)?hs:'inicio';W.L=light(6);paintVars2();if(st&&!hot)S.step='';S.v=v;go(v);if(st)go(st);snap();requestAnimationFrame(frame);document.fonts?.ready.then(()=>{if(S.v==='voar'&&!S.step)stage();else if(TABS.includes(S.v))HOOK.show(S.v)})}
 export const snap=()=>{Object.assign(V,{fog:W.fog,hz:W.hz,sx:W.sx,sy:W.sy,mx:W.mx,my:W.my,dim:W.dim,g:[...W.g],L:W.L})};
-export{S,save,ac,trip,fits,flight,sunLine,lightBar,near,sol,light,css,km,along,mins,hm,mm,dayShort,plus,eur,mil,dur,clamp,pad,esc,calm,load,legs,price,dk2,sunDay,SHEET,EX,RATIO,zone,toUTC,offs,justo,cities,soma};
+export{S,save,ac,trip,fits,flight,sunLine,lightBar,near,sol,light,css,km,along,mins,hm,mm,dayShort,plus,eur,mil,dur,clamp,pad,esc,calm,load,legs,price,dk2,sunDay,SHEET,EX,RATIO,zone,toUTC,offs,justo,cities,soma,open as folha,dayTxt as dataLonga};

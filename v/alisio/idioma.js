@@ -1,5 +1,5 @@
 /* Languages. The app is written in Portuguese; this layer rewrites what reaches the screen, so the rest of the code never has to know. */
-import{DIC}from'./textos.js?v=6';
+import{DIC}from'./textos.js?v=7';
 export const LINGUAS={pt:'Português',en:'English',fr:'Français',es:'Español',it:'Italiano',pl:'Polski'};
 const LOC={pt:'pt-PT',en:'en-GB',fr:'fr-FR',es:'es-ES',it:'it-IT',pl:'pl-PL'},ORD=['en','fr','es','it','pl'];
 const guarda=v=>{try{if(v)localStorage.setItem('lingua',v);return localStorage.getItem('lingua')}catch{return null}};
