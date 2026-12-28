@@ -1,5 +1,5 @@
 /* Languages. The app is written in Portuguese; this layer rewrites what reaches the screen, so the rest of the code never has to know. */
-import{DIC}from'./textos.js?v=5';
+import{DIC}from'./textos.js?v=6';
 export const LINGUAS={pt:'Português',en:'English',fr:'Français',es:'Español',it:'Italiano',pl:'Polski'};
 const LOC={pt:'pt-PT',en:'en-GB',fr:'fr-FR',es:'es-ES',it:'it-IT',pl:'pl-PL'},ORD=['en','fr','es','it','pl'];
 const guarda=v=>{try{if(v)localStorage.setItem('lingua',v);return localStorage.getItem('lingua')}catch{return null}};
@@ -26,7 +26,9 @@ function um(s){if(memo.has(s))return memo.get(s);let r=EX.get(s);
  if(r===undefined&&/[.,:]$/.test(s)){const b=s.slice(0,-1),u=EX.get(b);if(u!==undefined)r=u+s.slice(-1)}
  if(r===undefined)for(const p of PAD){const m=s.match(p.re);if(!m)continue;const g={},tp={};p.tp.forEach(([i,t],j)=>{g[i]=m[j+1];tp[i]=t});r=p.t.replace(/\{(\d+)(?::(\w))?((?:\|[^|}]*)*)\}/g,(_,i,f,pl)=>pl?plural(num(g[i]),pl.slice(1).split('|')):valor(g[i],f||tp[i]));break}
  if(r===undefined)r=s;memo.set(s,r);if(memo.size>4000)memo.clear();return r}
-const fim=s=>{if(lingua==='en')s=s.replace(/(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)[ \u00a0]€/g,(_,n)=>'€'+(+n.replace(/[ \u00a0]/g,'')).toLocaleString('en-GB')).replace(/(?<![\d \u00a0])(\d{1,3})[ \u00a0](\d{3})(?=[ \u00a0](?:km|m)\b)/g,'$1,$2');return s.replace(/(\d) (?=\d{3} (?:€|km|m)(?![a-z]))/g,'$1\u00a0').replace(/(\d) (?=(?:€|km|min|NM|h|m)(?![a-zà-ż]))/g,'$1\u00a0').replace(/(\d\u00a0h) (?=\d\d(?!\d|:))/g,'$1\u00a0').replace(/ (?=[?!:;](?: |$))/g,'\u00a0')};
+/* the article before an aircraft name that starts with a vowel or z */
+const art=s=>lingua==='fr'?s.replace(/\b([Ll])e (?=Austro|Ábrego)/g,'$1’').replace(/\bdu (?=Austro|Ábrego)/g,'de l’').replace(/\bau (?=Austro|Ábrego)/g,'à l’'):lingua==='it'?s.replace(/\b([Ii])l (?=Austro|Ábrego)/g,(_,i)=>i==='I'?'L’':'l’').replace(/\b(da|de|a|su)l (?=Austro|Ábrego)/g,'$1ll’').replace(/\bil (?=Zéfiro)/g,'lo ').replace(/\bIl (?=Zéfiro)/g,'Lo ').replace(/\b(da|de|a|su)l (?=Zéfiro)/g,'$1llo '):s;
+const fim=s=>{s=art(s);if(lingua==='en')s=s.replace(/(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)[ \u00a0]€/g,(_,n)=>'€'+(+n.replace(/[ \u00a0]/g,'')).toLocaleString('en-GB')).replace(/(?<![\d \u00a0])(\d{1,3})[ \u00a0](\d{3})(?=[ \u00a0](?:km|m)\b)/g,'$1,$2');return s.replace(/(\d) (?=\d{3} (?:€|km|m)(?![a-z]))/g,'$1\u00a0').replace(/(\d) (?=(?:€|km|min|NM|h|m)(?![a-zà-ż]))/g,'$1\u00a0').replace(/(\d\u00a0h) (?=\d\d(?!\d|:))/g,'$1\u00a0').replace(/ (?=[?!:;](?: |$))/g,'\u00a0')};
 /* one piece of text; lines are translated one by one */
 export function T(s){if(lingua==='pt'||!s||!/[\p{L}€\d]/u.test(s))return s;if(s.includes('\n')&&s.trim().includes('\n'))return s.split('\n').map(T).join('\n');const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2].replace(/[\s\u00a0]+/g,' ').replace(/\u2011/g,'-');return m[1]+fim(um(k))+m[3]}
 
